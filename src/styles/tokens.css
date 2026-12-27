@@ -1,0 +1,268 @@
+/* Tokens do Lavini UI. O tema claro usa os valores do blog; o escuro nasce do ameixa do rodapé. */
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/cormorant-garamond-latin-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/cormorant-garamond-latin-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root,
+[data-lavini-theme='light'] {
+  color-scheme: light;
+
+  /* Fundo da página: rosado, nunca branco puro nem cinza */
+  --lavini-canvas: #fbf2f5;
+  --lavini-canvas-art:
+    radial-gradient(ellipse 28% 17rem at 44% -5%, #e0c8e5 0%, transparent 74%),
+    radial-gradient(ellipse 43% 17rem at 89% 6%, #e6cde9a6 0%, transparent 78%),
+    radial-gradient(ellipse 12rem 9rem at -3% 62%, #f0d8f2 28%, transparent 75%),
+    linear-gradient(145deg, #fbf0f2, #faf1f5 42%, #fbf2f4 70%, #fdf5f7);
+
+  /* Superfícies: do vidro (mais leve) ao ameixa profundo (mais pesado) */
+  --lavini-glass: linear-gradient(115deg, #fffafdba, #fff8fa7a);
+  --lavini-surface: linear-gradient(135deg, #fffcfef2, #fdf3fbde);
+  --lavini-surface-solid: #fffafd;
+  --lavini-surface-sunken: #f8ecf6;
+  --lavini-tint: linear-gradient(145deg, #f3e4f7, #ebd3f1);
+  --lavini-tint-soft: linear-gradient(140deg, #fcf4fa, #f0dff4);
+  --lavini-deep:
+    radial-gradient(ellipse 24% 130% at 60% 81%, #a65e9b 0%, #683a75 65%, transparent),
+    radial-gradient(ellipse 24% 115% at 0% -14%, #99559b 0%, transparent),
+    linear-gradient(112deg, #48275e, #58336a 57%, #442159);
+  --lavini-deep-solid: #4d2c61;
+  --lavini-ribbon: #c383bb33;
+  --lavini-wave: #e4c3ee66;
+  --lavini-scrim: #2b153c7a;
+
+  /* Tinta */
+  --lavini-ink: #351b44;
+  --lavini-ink-strong: #281642;
+  --lavini-ink-soft: #675e76;
+  --lavini-ink-on-plum: #fff9ff;
+  --lavini-ink-on-plum-soft: #e8d3ee;
+
+  /* Ameixa, orquídea e lilás */
+  --lavini-plum: #77318e;
+  --lavini-plum-strong: #5c2472;
+  --lavini-orchid: #a760b0;
+  --lavini-lilac: #f2dff7;
+  --lavini-lilac-deep: #e3c3eb;
+  --lavini-lilac-wash: #fcf2fa;
+  --lavini-emphasis: #8b469f;
+
+  /* Linhas */
+  --lavini-line: #e9d9e6;
+  --lavini-line-strong: #d9badf;
+  --lavini-line-control: #b78fc6;
+  --lavini-highlight: #fffc;
+
+  /* Ação principal: ameixa com luz de orquídea no canto superior esquerdo */
+  --lavini-action: radial-gradient(ellipse at top left, #bc77c1 0%, transparent 65%), linear-gradient(144deg, #894b99, #4d265f 96%);
+  --lavini-action-hover: radial-gradient(ellipse at top left, #cb8bd0 0%, transparent 65%), linear-gradient(144deg, #9a51ad, #4d265f 96%);
+  --lavini-action-light: inset 1px 2px 5px #eab8ed67;
+  --lavini-selected: linear-gradient(145deg, #8d4ba5, #63317d);
+  --lavini-focus: #876abd;
+  --lavini-focus-halo: #a760b033;
+
+  /* Tons semânticos: -ink texto, -soft fundo, -line contorno, -fill preenchimento com texto claro */
+  --lavini-success-ink: #196a58;
+  --lavini-success-soft: #e6f4ee;
+  --lavini-success-line: #b5dccd;
+  --lavini-success-fill: linear-gradient(145deg, #2a8a72, #145646);
+  --lavini-warning-ink: #7d4e08;
+  --lavini-warning-soft: #fbf0da;
+  --lavini-warning-line: #ecd3a0;
+  --lavini-warning-fill: linear-gradient(145deg, #a86c17, #7a4a0c);
+  --lavini-danger-ink: #a12450;
+  --lavini-danger-soft: #fde8ee;
+  --lavini-danger-line: #f0bccb;
+  --lavini-danger-fill: linear-gradient(145deg, #c4416b, #861d43);
+  --lavini-info-ink: #5140a0;
+  --lavini-info-soft: #eeeafa;
+  --lavini-info-line: #cfc6ee;
+  --lavini-info-fill: linear-gradient(145deg, #7159b8, #46318a);
+  --lavini-neutral-ink: #5f566e;
+  --lavini-neutral-soft: #f4ecf4;
+  --lavini-neutral-line: #e0d0e0;
+  --lavini-neutral-fill: linear-gradient(145deg, #857a94, #5b5169);
+
+  /* Sombras sempre tingidas de ameixa */
+  --lavini-shadow-card: 0 13px 22px #6b365414, 0 1px 2px #61324e14, inset 0 1px 2px #fffc;
+  --lavini-shadow-pill: 0 12px 25px #51266219, 0 2px 6px #5126620a;
+  --lavini-shadow-float: 0 18px 32px #62356130, 0 3px 8px #733d6e1a;
+  --lavini-shadow-action: 0 8px 16px #522b7138, inset 1px 2px 5px #eab8ed67;
+  --lavini-shadow-press: inset 0 2px 5px #5126622e;
+
+  /* Gráficos: ordem fixa, validada para daltonismo sobre a superfície clara */
+  --lavini-chart-1: #8b46a3;
+  --lavini-chart-2: #b87314;
+  --lavini-chart-3: #0f8a6c;
+  --lavini-chart-4: #5866cf;
+  --lavini-chart-5: #cf5480;
+  --lavini-chart-grid: #ead9e8;
+  --lavini-chart-axis: #b9a5bf;
+
+  /* Código */
+  --lavini-code-surface: linear-gradient(135deg, #3b2150, #2c173d);
+  --lavini-code-ink: #f6e9fb;
+  --lavini-code-muted: #bca4c9;
+  --lavini-code-keyword: #e3a6f0;
+  --lavini-code-string: #f0c988;
+  --lavini-code-number: #9fdcc6;
+  --lavini-code-tag: #b9b0ff;
+
+  /* Letra */
+  --lavini-font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lavini-font-display: 'Cormorant Garamond', Georgia, serif;
+  --lavini-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --lavini-display-xl: 400 clamp(2.9rem, 5.5vw, 5.2rem) / .96 var(--lavini-font-display);
+  --lavini-display-lg: 400 clamp(2.2rem, 3.4vw, 3.2rem) / 1 var(--lavini-font-display);
+  --lavini-display-md: 400 clamp(1.6rem, 2vw, 2rem) / 1.05 var(--lavini-font-display);
+  --lavini-display-sm: 400 1.4rem / 1.12 var(--lavini-font-display);
+  --lavini-text-lg: 1.12rem;
+  --lavini-text-xs: .79rem;
+
+  /* Raios concêntricos: filho = pai menos recuo */
+  --lavini-radius-pill: 2.2rem;
+  --lavini-radius-panel: 1.9rem;
+  --lavini-radius-card: 1.38rem;
+  --lavini-radius-photo: .85rem;
+  --lavini-radius-tile: .8rem;
+  --lavini-radius-check: .34rem;
+
+  /* Movimento */
+  --lavini-ease: cubic-bezier(.22, .8, .3, 1);
+  --lavini-fast: .16s;
+  --lavini-slow: .32s;
+
+  --lavini-z-float: 60;
+  --lavini-z-modal: 80;
+  --lavini-z-toast: 100;
+}
+
+[data-lavini-theme='dark'] {
+  color-scheme: dark;
+
+  --lavini-canvas: #1e1129;
+  --lavini-canvas-art:
+    radial-gradient(ellipse 34% 18rem at 46% -6%, #5a2f6b8c 0%, transparent 74%),
+    radial-gradient(ellipse 46% 20rem at 92% 4%, #6b3a6f6b 0%, transparent 78%),
+    radial-gradient(ellipse 14rem 10rem at -3% 62%, #4a2560a6 20%, transparent 75%),
+    linear-gradient(145deg, #1d1027, #241430 45%, #1f1129);
+
+  --lavini-glass: linear-gradient(115deg, #4a2b5cba, #2f1a3d7a);
+  --lavini-surface: linear-gradient(135deg, #3a2149f5, #2b1738e8);
+  --lavini-surface-solid: #2f1a3c;
+  --lavini-surface-sunken: #251431;
+  --lavini-tint: linear-gradient(145deg, #5a3570, #472659);
+  --lavini-tint-soft: linear-gradient(140deg, #4b2c5d, #3a2049);
+  --lavini-deep:
+    radial-gradient(ellipse 24% 130% at 60% 81%, #8f4f88 0%, #5a3168 65%, transparent),
+    radial-gradient(ellipse 24% 115% at 0% -14%, #84478a 0%, transparent),
+    linear-gradient(112deg, #3f2153, #4e2c60 57%, #3a1b4d);
+  --lavini-deep-solid: #45265a;
+  --lavini-ribbon: #d79ad033;
+  --lavini-wave: #7d4a9133;
+  --lavini-scrim: #0f0717b8;
+
+  --lavini-ink: #f8ecfa;
+  --lavini-ink-strong: #fff9ff;
+  --lavini-ink-soft: #cbb6d6;
+  --lavini-ink-on-plum: #fff9ff;
+  --lavini-ink-on-plum-soft: #e8d3ee;
+
+  --lavini-plum: #dba6ea;
+  --lavini-plum-strong: #efcdf6;
+  --lavini-orchid: #c583d2;
+  --lavini-lilac: #4a2b5b;
+  --lavini-lilac-deep: #683f7c;
+  --lavini-lilac-wash: #351e43;
+  --lavini-emphasis: #dfa6ec;
+
+  --lavini-line: #513263;
+  --lavini-line-strong: #6d4682;
+  --lavini-line-control: #8f68a5;
+  --lavini-highlight: #ffffff1f;
+
+  --lavini-action: radial-gradient(ellipse at top left, #d795e057 0%, transparent 62%), linear-gradient(144deg, #9a54ae, #5f2f78 96%);
+  --lavini-action-hover: radial-gradient(ellipse at top left, #e5a9ec66 0%, transparent 62%), linear-gradient(144deg, #a45eb8, #6a3785 96%);
+  --lavini-action-light: inset 1px 2px 5px #f0c4f33d;
+  --lavini-selected: linear-gradient(145deg, #a05bb6, #6e3888);
+  --lavini-focus: #d5a8f0;
+  --lavini-focus-halo: #d5a8f038;
+
+  --lavini-success-ink: #8fd8bf;
+  --lavini-success-soft: #1f3a37;
+  --lavini-success-line: #34655a;
+  --lavini-success-fill: linear-gradient(145deg, #2a8a72, #17604f);
+  --lavini-warning-ink: #f0c77f;
+  --lavini-warning-soft: #43321e;
+  --lavini-warning-line: #76582c;
+  --lavini-warning-fill: linear-gradient(145deg, #a86c17, #7f5010);
+  --lavini-danger-ink: #ffabc4;
+  --lavini-danger-soft: #4c1e36;
+  --lavini-danger-line: #843858;
+  --lavini-danger-fill: linear-gradient(145deg, #c4416b, #8f2249);
+  --lavini-info-ink: #c3b8ff;
+  --lavini-info-soft: #332b5e;
+  --lavini-info-line: #574b96;
+  --lavini-info-fill: linear-gradient(145deg, #7159b8, #4b3692);
+  --lavini-neutral-ink: #cdbcd6;
+  --lavini-neutral-soft: #3a2548;
+  --lavini-neutral-line: #5c4270;
+  --lavini-neutral-fill: linear-gradient(145deg, #7a6b8c, #57496a);
+
+  --lavini-shadow-card: 0 14px 26px #0c04144d, 0 1px 2px #0c041466, inset 0 1px 1px #ffffff14;
+  --lavini-shadow-pill: 0 14px 28px #0c041459, 0 2px 6px #0c04143d, inset 0 1px 1px #ffffff17;
+  --lavini-shadow-float: 0 22px 40px #0c041480, 0 3px 9px #0c041452, inset 0 1px 1px #ffffff17;
+  --lavini-shadow-action: 0 8px 18px #0c041466, inset 1px 2px 5px #f0c4f33d;
+  --lavini-shadow-press: inset 0 2px 5px #0c041466;
+
+  --lavini-chart-1: #bd78d6;
+  --lavini-chart-2: #c4852a;
+  --lavini-chart-3: #22a07f;
+  --lavini-chart-4: #7787ea;
+  --lavini-chart-5: #e0668f;
+  --lavini-chart-grid: #4b2f5b;
+  --lavini-chart-axis: #80608f;
+
+  --lavini-code-surface: linear-gradient(135deg, #190c24, #24122f);
+}
+
+/* Uma troca de paleta preserva a densidade do escopo pai. */
+:root,
+[data-lavini-density='comfortable'] {
+  --lavini-control-sm: 2.25rem;
+  --lavini-control-md: 2.85rem;
+  --lavini-control-lg: 3.45rem;
+  --lavini-gap: 1rem;
+  --lavini-text-md: .96rem;
+  --lavini-text-sm: .875rem;
+}
+
+[data-lavini-density='compact'] {
+  --lavini-control-sm: 1.95rem;
+  --lavini-control-md: 2.4rem;
+  --lavini-control-lg: 2.9rem;
+  --lavini-gap: .75rem;
+  --lavini-text-md: .9rem;
+  --lavini-text-sm: .82rem;
+}

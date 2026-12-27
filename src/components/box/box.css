@@ -1,0 +1,209 @@
+/* Cada caixa reinicia a sequência para que as medidas do pai não vazem nos filhos.
+   Quando uma faixa não é informada, a cascata reaproveita a anterior. */
+.lavini-box {
+  --lavini-box-w: auto;
+  --lavini-box-w-sm: var(--lavini-box-w);
+  --lavini-box-w-md: var(--lavini-box-w-sm);
+  --lavini-box-w-lg: var(--lavini-box-w-md);
+  --lavini-box-w-xl: var(--lavini-box-w-lg);
+  --lavini-box-min-w: 0;
+  --lavini-box-min-w-sm: var(--lavini-box-min-w);
+  --lavini-box-min-w-md: var(--lavini-box-min-w-sm);
+  --lavini-box-min-w-lg: var(--lavini-box-min-w-md);
+  --lavini-box-min-w-xl: var(--lavini-box-min-w-lg);
+  --lavini-box-max-w: none;
+  --lavini-box-max-w-sm: var(--lavini-box-max-w);
+  --lavini-box-max-w-md: var(--lavini-box-max-w-sm);
+  --lavini-box-max-w-lg: var(--lavini-box-max-w-md);
+  --lavini-box-max-w-xl: var(--lavini-box-max-w-lg);
+  --lavini-box-h: auto;
+  --lavini-box-h-sm: var(--lavini-box-h);
+  --lavini-box-h-md: var(--lavini-box-h-sm);
+  --lavini-box-h-lg: var(--lavini-box-h-md);
+  --lavini-box-h-xl: var(--lavini-box-h-lg);
+  --lavini-box-min-h: auto;
+  --lavini-box-min-h-sm: var(--lavini-box-min-h);
+  --lavini-box-min-h-md: var(--lavini-box-min-h-sm);
+  --lavini-box-min-h-lg: var(--lavini-box-min-h-md);
+  --lavini-box-min-h-xl: var(--lavini-box-min-h-lg);
+  --lavini-box-max-h: none;
+  --lavini-box-max-h-sm: var(--lavini-box-max-h);
+  --lavini-box-max-h-md: var(--lavini-box-max-h-sm);
+  --lavini-box-max-h-lg: var(--lavini-box-max-h-md);
+  --lavini-box-max-h-xl: var(--lavini-box-max-h-lg);
+  width: var(--lavini-box-w);
+  min-width: var(--lavini-box-min-w);
+  max-width: var(--lavini-box-max-w);
+  height: var(--lavini-box-h);
+  min-height: var(--lavini-box-min-h);
+  max-height: var(--lavini-box-max-h);
+}
+.lavini-box-flow {
+  --lavini-flow-axis: column;
+  --lavini-flow-axis-sm: var(--lavini-flow-axis);
+  --lavini-flow-axis-md: var(--lavini-flow-axis-sm);
+  --lavini-flow-axis-lg: var(--lavini-flow-axis-md);
+  --lavini-flow-axis-xl: var(--lavini-flow-axis-lg);
+  --lavini-flow-align: stretch;
+  --lavini-flow-align-sm: var(--lavini-flow-align);
+  --lavini-flow-align-md: var(--lavini-flow-align-sm);
+  --lavini-flow-align-lg: var(--lavini-flow-align-md);
+  --lavini-flow-align-xl: var(--lavini-flow-align-lg);
+  --lavini-flow-justify: flex-start;
+  --lavini-flow-justify-sm: var(--lavini-flow-justify);
+  --lavini-flow-justify-md: var(--lavini-flow-justify-sm);
+  --lavini-flow-justify-lg: var(--lavini-flow-justify-md);
+  --lavini-flow-justify-xl: var(--lavini-flow-justify-lg);
+  --lavini-flow-wrap: nowrap;
+  --lavini-flow-wrap-sm: var(--lavini-flow-wrap);
+  --lavini-flow-wrap-md: var(--lavini-flow-wrap-sm);
+  --lavini-flow-wrap-lg: var(--lavini-flow-wrap-md);
+  --lavini-flow-wrap-xl: var(--lavini-flow-wrap-lg);
+  --lavini-flow-gap: var(--lavini-gap);
+  --lavini-flow-gap-sm: var(--lavini-flow-gap);
+  --lavini-flow-gap-md: var(--lavini-flow-gap-sm);
+  --lavini-flow-gap-lg: var(--lavini-flow-gap-md);
+  --lavini-flow-gap-xl: var(--lavini-flow-gap-lg);
+  --lavini-flow-grow: 0;
+  --lavini-flow-grow-sm: var(--lavini-flow-grow);
+  --lavini-flow-grow-md: var(--lavini-flow-grow-sm);
+  --lavini-flow-grow-lg: var(--lavini-flow-grow-md);
+  --lavini-flow-grow-xl: var(--lavini-flow-grow-lg);
+  flex-direction: var(--lavini-flow-axis);
+  align-items: var(--lavini-flow-align);
+  justify-content: var(--lavini-flow-justify);
+  flex-wrap: var(--lavini-flow-wrap);
+  gap: var(--lavini-flow-gap);
+  flex-grow: var(--lavini-flow-grow);
+}
+
+@media (min-width: 36rem) {
+  .lavini-box {
+    width: var(--lavini-box-w-sm);
+    min-width: var(--lavini-box-min-w-sm);
+    max-width: var(--lavini-box-max-w-sm);
+    height: var(--lavini-box-h-sm);
+    min-height: var(--lavini-box-min-h-sm);
+    max-height: var(--lavini-box-max-h-sm);
+  }
+  .lavini-box-flow {
+    flex-direction: var(--lavini-flow-axis-sm);
+    align-items: var(--lavini-flow-align-sm);
+    justify-content: var(--lavini-flow-justify-sm);
+    flex-wrap: var(--lavini-flow-wrap-sm);
+    gap: var(--lavini-flow-gap-sm);
+    flex-grow: var(--lavini-flow-grow-sm);
+  }
+}
+
+@media (min-width: 48rem) {
+  .lavini-box {
+    width: var(--lavini-box-w-md);
+    min-width: var(--lavini-box-min-w-md);
+    max-width: var(--lavini-box-max-w-md);
+    height: var(--lavini-box-h-md);
+    min-height: var(--lavini-box-min-h-md);
+    max-height: var(--lavini-box-max-h-md);
+  }
+  .lavini-box-flow {
+    flex-direction: var(--lavini-flow-axis-md);
+    align-items: var(--lavini-flow-align-md);
+    justify-content: var(--lavini-flow-justify-md);
+    flex-wrap: var(--lavini-flow-wrap-md);
+    gap: var(--lavini-flow-gap-md);
+    flex-grow: var(--lavini-flow-grow-md);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lavini-box {
+    width: var(--lavini-box-w-lg);
+    min-width: var(--lavini-box-min-w-lg);
+    max-width: var(--lavini-box-max-w-lg);
+    height: var(--lavini-box-h-lg);
+    min-height: var(--lavini-box-min-h-lg);
+    max-height: var(--lavini-box-max-h-lg);
+  }
+  .lavini-box-flow {
+    flex-direction: var(--lavini-flow-axis-lg);
+    align-items: var(--lavini-flow-align-lg);
+    justify-content: var(--lavini-flow-justify-lg);
+    flex-wrap: var(--lavini-flow-wrap-lg);
+    gap: var(--lavini-flow-gap-lg);
+    flex-grow: var(--lavini-flow-grow-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  .lavini-box {
+    width: var(--lavini-box-w-xl);
+    min-width: var(--lavini-box-min-w-xl);
+    max-width: var(--lavini-box-max-w-xl);
+    height: var(--lavini-box-h-xl);
+    min-height: var(--lavini-box-min-h-xl);
+    max-height: var(--lavini-box-max-h-xl);
+  }
+  .lavini-box-flow {
+    flex-direction: var(--lavini-flow-axis-xl);
+    align-items: var(--lavini-flow-align-xl);
+    justify-content: var(--lavini-flow-justify-xl);
+    flex-wrap: var(--lavini-flow-wrap-xl);
+    gap: var(--lavini-flow-gap-xl);
+    flex-grow: var(--lavini-flow-grow-xl);
+  }
+}
+.lavini-box-flow { display: flex; }
+.lavini-box[data-surface='glass'] {
+  background: var(--lavini-glass);
+  color: var(--lavini-ink);
+}
+.lavini-box[data-surface='tint'] {
+  background: var(--lavini-tint);
+  color: var(--lavini-plum-strong);
+}
+.lavini-box[data-surface='deep'] {
+  --lavini-ribbon-color: var(--lavini-ribbon);
+  background: var(--lavini-deep);
+  color: var(--lavini-ink-on-plum);
+}
+
+@media (width < 36rem) {
+  .lavini-box[data-visible-from='sm'] { display: none; }
+}
+@media (min-width: 36rem) {
+  .lavini-box[data-hidden-from='sm'] { display: none; }
+}
+@media (width < 48rem) {
+  .lavini-box[data-visible-from='md'] { display: none; }
+}
+@media (min-width: 48rem) {
+  .lavini-box[data-hidden-from='md'] { display: none; }
+}
+@media (width < 64rem) {
+  .lavini-box[data-visible-from='lg'] { display: none; }
+}
+@media (min-width: 64rem) {
+  .lavini-box[data-hidden-from='lg'] { display: none; }
+}
+@media (width < 80rem) {
+  .lavini-box[data-visible-from='xl'] { display: none; }
+}
+@media (min-width: 80rem) {
+  .lavini-box[data-hidden-from='xl'] { display: none; }
+}
+
+.lavini-box-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--lavini-gap);
+}
+.lavini-box-visit {
+  display: grid;
+  align-content: center;
+  gap: .75rem;
+}
+.lavini-box-schedule {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}

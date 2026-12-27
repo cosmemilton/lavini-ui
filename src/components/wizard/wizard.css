@@ -1,0 +1,193 @@
+.lavini-wizard {
+  width: 100%;
+  min-width: 0;
+  container: lavini-wizard / inline-size;
+  color: var(--lavini-ink);
+  font: 450 var(--lavini-text-md)/1.5 var(--lavini-font-sans);
+  --lavini-wizard-axis: 1.85rem;
+  --lavini-wizard-side: calc(2 * var(--lavini-wizard-axis));
+}
+.lavini-wizard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.45rem;
+}
+.lavini-wizard-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  align-items: start;
+}
+.lavini-wizard-step {
+  --lavini-wizard-arm: 1.05rem;
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+/* Os braços vizinhos compartilham a emenda na borda da etapa. */
+.lavini-wizard-step:not(:first-child)::before,
+.lavini-wizard-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: var(--lavini-wizard-axis);
+  width: calc(50% - var(--lavini-wizard-arm));
+  height: .55rem;
+  border-bottom: 1px solid var(--lavini-line-control);
+}
+.lavini-wizard-step::before {
+  left: 0;
+  border-right: 1px solid var(--lavini-line-control);
+  border-bottom-right-radius: .5rem;
+}
+.lavini-wizard-step::after {
+  right: 0;
+  border-left: 1px solid var(--lavini-line-control);
+  border-bottom-left-radius: .5rem;
+}
+.lavini-wizard-choice {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lavini-radius-tile);
+  background: transparent;
+  color: var(--lavini-ink-soft);
+  font: 550 var(--lavini-text-sm)/1.35 var(--lavini-font-sans);
+  cursor: pointer;
+}
+.lavini-wizard-choice:disabled { cursor: default; }
+.lavini-wizard-choice[aria-current] { color: var(--lavini-plum-strong); font-weight: 760; cursor: default; }
+.lavini-wizard-choice > .lavini-button-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+}
+.lavini-wizard-summary { min-width: 0; padding-inline: .2rem; overflow-wrap: anywhere; }
+.lavini-wizard-hint {
+  display: block;
+  font: 500 var(--lavini-text-xs)/1.45 var(--lavini-font-sans);
+  margin-top: .12rem;
+}
+.lavini-wizard-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--lavini-wizard-side);
+  height: var(--lavini-wizard-side);
+  flex: none;
+  color: var(--lavini-plum);
+  transition: transform var(--lavini-fast) var(--lavini-ease);
+}
+.lavini-wizard-flower {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--lavini-lilac-wash);
+  stroke: currentColor;
+}
+.lavini-wizard-number {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: inherit;
+  border-radius: 50%;
+  border: 1px solid var(--lavini-line-strong);
+  background: var(--lavini-surface-solid);
+  position: relative;
+  font: var(--lavini-display-md);
+}
+.lavini-wizard-flower + .lavini-wizard-number { border: 0; background: none; }
+.lavini-wizard-step[data-state='done'] .lavini-wizard-flower {
+  color: color-mix(in srgb, var(--lavini-deep-solid) 70%, var(--lavini-orchid));
+  fill: currentColor;
+  stroke: currentColor;
+}
+.lavini-wizard-step[data-state='done'] .lavini-wizard-number { color: var(--lavini-ink-on-plum); }
+.lavini-wizard-step[data-state='done'] .lavini-wizard-summary { color: var(--lavini-ink); }
+.lavini-wizard-step[data-state='error'] :is(.lavini-wizard-choice, .lavini-wizard-node) { color: var(--lavini-danger-ink); }
+.lavini-wizard-choice:disabled .lavini-wizard-node { color: var(--lavini-ink-soft); }
+.lavini-wizard-choice:disabled .lavini-wizard-number { border-style: dashed; }
+.lavini-wizard-choice:not(:disabled, [aria-current]):hover { color: var(--lavini-plum); }
+.lavini-wizard-choice:not(:disabled, [aria-current]):hover .lavini-wizard-node { transform: scale(1.06); }
+.lavini-wizard-choice:not(:disabled, [aria-current]):active .lavini-wizard-node { transform: scale(.96); }
+.lavini-wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  justify-content: end;
+  padding-block-start: .5rem;
+}
+.lavini-wizard-cancel { margin-inline-end: auto; }
+@container lavini-wizard (width < 28rem) {
+  .lavini-wizard-actions:has(> :nth-child(3)) { gap: .35rem; }
+  .lavini-wizard-actions:has(> :nth-child(3)) > .lavini-button {
+    padding-inline: .8rem;
+    font-size: var(--lavini-text-sm);
+  }
+  .lavini-wizard-actions:has(> :nth-child(3)) :is(.lavini-button-icon, .lavini-button-end) { display: none; }
+}
+.lavini-wizard-panel .lavini-card-title {
+  font: var(--lavini-display-md);
+  font-size: clamp(1.6rem, 6cqi, 2rem);
+  letter-spacing: -.03em;
+}
+.lavini-wizard[data-presentation='plain'] .lavini-wizard-layout { gap: .7rem; }
+.lavini-wizard-panel:has(.lavini-wizard-body:empty) .lavini-card-content { display: none; }
+.lavini-wizard-body { margin-block-start: .5rem; }
+@container lavini-wizard (width >= 35rem) {
+  .lavini-wizard[data-orientation='vertical'] .lavini-wizard-layout:has(> ol) {
+    grid-template-columns: minmax(11rem, 30%) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@container lavini-wizard (width < 22rem) {
+  .lavini-wizard-steps { --lavini-wizard-axis: 1.58rem; --lavini-wizard-side: 3.16rem; }
+
+  .lavini-wizard-choice { font-size: var(--lavini-text-xs); }
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-steps {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-choice > .lavini-button-content {
+  flex-direction: row;
+  padding-inline-start: .8rem;
+  text-align: start;
+  gap: .6rem;
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-step::before,
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-step::after {
+  left: 1px;
+  right: auto;
+  width: calc(var(--lavini-wizard-axis) + .8rem - var(--lavini-wizard-arm));
+  height: auto;
+  border: 0 solid var(--lavini-line-control);
+  border-left-width: 1px;
+  border-radius: 0;
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-step::before {
+  top: 0;
+  bottom: 50%;
+  border-bottom-width: 1px;
+  border-bottom-left-radius: .65rem;
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-step::after {
+  top: 0;
+  bottom: -1rem;
+}
+.lavini-wizard[data-orientation='vertical'] .lavini-wizard-step:first-child::after {
+  top: 50%;
+  border-top-width: 1px;
+  border-top-left-radius: .65rem;
+}

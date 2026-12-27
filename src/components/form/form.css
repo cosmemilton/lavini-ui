@@ -1,0 +1,108 @@
+.lavini-form {
+  container: lavini-form / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--lavini-ink);
+  font: 450 var(--lavini-text-md) / 1.5 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+.lavini-form[data-surface='card'] {
+  --lavini-form-inset: .375rem;
+  padding: var(--lavini-form-inset);
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-panel);
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+}
+.lavini-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.lavini-form-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--lavini-radius-card);
+  min-block-size: 7rem;
+  block-size: clamp(7rem, 39cqi, 11rem);
+  background: var(--lavini-tint-soft);
+}
+.lavini-form[data-surface='card'] > .lavini-form-layout > .lavini-form-art {
+  border-radius: calc(var(--lavini-radius-panel) - var(--lavini-form-inset) - 1px);
+}
+.lavini-form-art > :is(img, picture, svg, video), .lavini-form-art > picture > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.lavini-form-content {
+  container: lavini-form-content / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-inline-size: 0;
+  gap: calc(var(--lavini-gap) * 1.35);
+  padding: clamp(.75rem, 4cqi, calc(var(--lavini-gap) * 2));
+}
+.lavini-form[data-surface='plain'] > .lavini-form-layout > .lavini-form-content { padding: 0; }
+.lavini-form[data-surface='plain'] > .lavini-form-layout { gap: var(--lavini-gap); }
+.lavini-form-header { display: grid; gap: .55rem; }
+.lavini-form-header .lavini-kicker { margin-block-end: .22rem; }
+.lavini-form[data-lavini-density='compact'] .lavini-form-header .lavini-text[data-family='heading'] {
+  font: var(--lavini-display-md);
+}
+.lavini-form-fields {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lavini-gap);
+}
+.lavini-form-fields > * { min-inline-size: 0; }
+.lavini-form-fields[data-layout='grid'] {
+  --lavini-form-cols: var(--lavini-form-base, 1);
+  grid-template-columns: repeat(var(--lavini-form-cols), minmax(0, 1fr));
+}
+.lavini-form-buttons {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lavini-gap) * .6);
+  flex-wrap: wrap;
+  justify-content: end;
+}
+.lavini-form-buttons[data-align='start'] { justify-content: start; }
+.lavini-form-buttons[data-align='between'] { justify-content: space-between; }
+.lavini-form-buttons[data-align='stretch'] > * { flex: 1 0 auto; }
+@container lavini-form (min-width: 40rem) {
+  .lavini-form-layout:has(> .lavini-form-art) { grid-template-columns: 43% minmax(0, 1fr); }
+  .lavini-form-art { block-size: auto; }
+  .lavini-form-art + .lavini-form-content {
+    padding: clamp(2rem, 5cqi, 3.5rem) clamp(1.5rem, 4.3cqi, 3rem);
+  }
+  .lavini-form-art + .lavini-form-content .lavini-text[data-family='heading'] {
+    font-size: clamp(2.3rem, 9cqi, 3.2rem);
+  }
+  .lavini-form-art + .lavini-form-content .lavini-text[data-tone='soft'] {
+    font-size: var(--lavini-text-lg);
+    line-height: 1.45;
+  }
+}
+@container lavini-form-content (max-width: 20rem) {
+  .lavini-form-header .lavini-text[data-family='heading'] { font-size: clamp(1.8rem, 10cqi, 2.1rem); }
+  .lavini-form-header .lavini-kicker { gap: .7rem; font-size: var(--lavini-text-xs); }
+  .lavini-form-header .lavini-kicker::before { width: 1.8rem; }
+  .lavini-form-buttons > .lavini-button { --lavini-btn-padding: 1rem; }
+}
+@container lavini-form-content (min-width: 28rem) {
+  .lavini-form-fields[data-layout='grid'] { --lavini-form-cols: var(--lavini-form-sm, var(--lavini-form-base, 1)); }
+}
+@container lavini-form-content (min-width: 40rem) {
+  .lavini-form-fields[data-layout='grid'] { --lavini-form-cols: var(--lavini-form-md, var(--lavini-form-sm, var(--lavini-form-base, 1))); }
+}
+@container lavini-form-content (min-width: 54rem) {
+  .lavini-form-fields[data-layout='grid'] { --lavini-form-cols: var(--lavini-form-lg, var(--lavini-form-md, var(--lavini-form-sm, var(--lavini-form-base, 1)))); }
+}
+@container lavini-form-content (min-width: 68rem) {
+  .lavini-form-fields[data-layout='grid'] { --lavini-form-cols: var(--lavini-form-xl, var(--lavini-form-lg, var(--lavini-form-md, var(--lavini-form-sm, var(--lavini-form-base, 1))))); }
+}

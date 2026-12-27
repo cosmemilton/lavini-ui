@@ -1,0 +1,162 @@
+.lavini-grid-container {
+  /* Uma grade aninhada começa com suas próprias medidas. */
+  --lavini-grid-cols: 12;
+  --lavini-grid-cols-sm: var(--lavini-grid-cols);
+  --lavini-grid-cols-md: var(--lavini-grid-cols-sm);
+  --lavini-grid-cols-lg: var(--lavini-grid-cols-md);
+  --lavini-grid-cols-xl: var(--lavini-grid-cols-lg);
+  --lavini-grid-min: 14rem;
+  --lavini-grid-min-sm: var(--lavini-grid-min);
+  --lavini-grid-min-md: var(--lavini-grid-min-sm);
+  --lavini-grid-min-lg: var(--lavini-grid-min-md);
+  --lavini-grid-min-xl: var(--lavini-grid-min-lg);
+  --lavini-grid-template: initial;
+  --lavini-grid-template-sm: var(--lavini-grid-template);
+  --lavini-grid-template-md: var(--lavini-grid-template-sm);
+  --lavini-grid-template-lg: var(--lavini-grid-template-md);
+  --lavini-grid-template-xl: var(--lavini-grid-template-lg);
+  --lavini-grid-gap: var(--lavini-gap);
+  --lavini-grid-gap-sm: var(--lavini-grid-gap);
+  --lavini-grid-gap-md: var(--lavini-grid-gap-sm);
+  --lavini-grid-gap-lg: var(--lavini-grid-gap-md);
+  --lavini-grid-gap-xl: var(--lavini-grid-gap-lg);
+  --lavini-grid-col-gap: var(--lavini-grid-current-gap);
+  --lavini-grid-col-gap-sm: var(--lavini-grid-col-gap);
+  --lavini-grid-col-gap-md: var(--lavini-grid-col-gap-sm);
+  --lavini-grid-col-gap-lg: var(--lavini-grid-col-gap-md);
+  --lavini-grid-col-gap-xl: var(--lavini-grid-col-gap-lg);
+  --lavini-grid-row-gap: var(--lavini-grid-current-gap);
+  --lavini-grid-row-gap-sm: var(--lavini-grid-row-gap);
+  --lavini-grid-row-gap-md: var(--lavini-grid-row-gap-sm);
+  --lavini-grid-row-gap-lg: var(--lavini-grid-row-gap-md);
+  --lavini-grid-row-gap-xl: var(--lavini-grid-row-gap-lg);
+
+  --lavini-grid-current-cols: var(--lavini-grid-cols);
+  --lavini-grid-current-min: var(--lavini-grid-min);
+  --lavini-grid-current-template: var(--lavini-grid-template);
+  --lavini-grid-current-gap: var(--lavini-grid-gap);
+  --lavini-grid-current-col-gap: var(--lavini-grid-col-gap);
+  --lavini-grid-current-row-gap: var(--lavini-grid-row-gap);
+}
+
+@media (min-width: 36rem) {
+  .lavini-grid-container {
+    --lavini-grid-current-cols: var(--lavini-grid-cols-sm);
+    --lavini-grid-current-min: var(--lavini-grid-min-sm);
+    --lavini-grid-current-template: var(--lavini-grid-template-sm);
+    --lavini-grid-current-gap: var(--lavini-grid-gap-sm);
+    --lavini-grid-current-col-gap: var(--lavini-grid-col-gap-sm);
+    --lavini-grid-current-row-gap: var(--lavini-grid-row-gap-sm);
+  }
+}
+
+@media (min-width: 48rem) {
+  .lavini-grid-container {
+    --lavini-grid-current-cols: var(--lavini-grid-cols-md);
+    --lavini-grid-current-min: var(--lavini-grid-min-md);
+    --lavini-grid-current-template: var(--lavini-grid-template-md);
+    --lavini-grid-current-gap: var(--lavini-grid-gap-md);
+    --lavini-grid-current-col-gap: var(--lavini-grid-col-gap-md);
+    --lavini-grid-current-row-gap: var(--lavini-grid-row-gap-md);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lavini-grid-container {
+    --lavini-grid-current-cols: var(--lavini-grid-cols-lg);
+    --lavini-grid-current-min: var(--lavini-grid-min-lg);
+    --lavini-grid-current-template: var(--lavini-grid-template-lg);
+    --lavini-grid-current-gap: var(--lavini-grid-gap-lg);
+    --lavini-grid-current-col-gap: var(--lavini-grid-col-gap-lg);
+    --lavini-grid-current-row-gap: var(--lavini-grid-row-gap-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  .lavini-grid-container {
+    --lavini-grid-current-cols: var(--lavini-grid-cols-xl);
+    --lavini-grid-current-min: var(--lavini-grid-min-xl);
+    --lavini-grid-current-template: var(--lavini-grid-template-xl);
+    --lavini-grid-current-gap: var(--lavini-grid-gap-xl);
+    --lavini-grid-current-col-gap: var(--lavini-grid-col-gap-xl);
+    --lavini-grid-current-row-gap: var(--lavini-grid-row-gap-xl);
+  }
+}
+
+.lavini-grid-container {
+  display: grid;
+  min-width: 0;
+  --lavini-grid-default: repeat(var(--lavini-grid-current-cols), minmax(0, 1fr));
+  grid-template-columns: var(--lavini-grid-current-template, var(--lavini-grid-default));
+  gap: var(--lavini-grid-current-row-gap) var(--lavini-grid-current-col-gap);
+}
+
+.lavini-grid-container[data-layout='autoFit'] {
+  --lavini-grid-default: repeat(auto-fit, minmax(min(100%, var(--lavini-grid-current-min)), 1fr));
+}
+
+.lavini-grid-container[data-layout='autoFill'] {
+  --lavini-grid-default: repeat(auto-fill, minmax(min(100%, var(--lavini-grid-current-min)), 1fr));
+}
+
+.lavini-grid-container[data-layout='row'] {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lavini-grid-container-proof {
+  isolation: isolate;
+  position: relative;
+  padding-block: 2.8rem;
+}
+
+.lavini-grid-container-guides {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lavini-grid-container-guides > i {
+  background: var(--lavini-lilac);
+  border-radius: var(--lavini-radius-check);
+  opacity: .72;
+}
+
+.lavini-grid-container-sheet, .lavini-grid-container-metric {
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  background: var(--lavini-surface);
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+  box-shadow: var(--lavini-shadow-card);
+  padding: 1rem;
+}
+
+.lavini-grid-container-metric {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 1rem;
+  background: var(--lavini-glass);
+}
+
+.lavini-grid-container-proof[data-small] {
+  width: min(100%, 18rem);
+  padding-block: 2rem;
+}
+
+.lavini-grid-container-proof[data-small] img {
+  display: block;
+  width: 100%;
+  height: 5.75rem;
+  object-fit: cover;
+  border-radius: var(--lavini-radius-photo);
+  box-shadow: var(--lavini-shadow-card);
+}
+
+.lavini-grid-container-proof[data-small] .lavini-grid-container-sheet {
+  padding: .5rem;
+  border-radius: var(--lavini-radius-photo);
+}

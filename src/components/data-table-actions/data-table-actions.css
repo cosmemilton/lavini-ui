@@ -1,0 +1,73 @@
+.lavini-data-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  max-width: 100%;
+  font: 600 var(--lavini-text-sm) / 1.45 var(--lavini-font-sans);
+}
+
+.lavini-data-table-actions > .lavini-button:not([data-icon-only]) {
+  border-radius: var(--lavini-radius-pill);
+}
+
+.lavini-data-table-actions[data-selection] {
+  --lavini-ribbon-color: var(--lavini-ribbon);
+  width: 100%;
+  padding: .65rem .8rem .65rem 1.2rem;
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-deep);
+  border-radius: var(--lavini-radius-card);
+  box-shadow: var(--lavini-shadow-pill);
+}
+
+.lavini-data-table-actions-count {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-inline-end: auto;
+}
+
+.lavini-data-table-actions-count strong {
+  font: var(--lavini-display-md);
+  font-variant-numeric: lining-nums;
+}
+
+.lavini-data-table-actions[data-selection] > .lavini-button[data-variant] {
+  --lavini-btn-soft: color-mix(in srgb, var(--lavini-ink-on-plum) 9%, transparent);
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-btn-soft);
+  border-color: color-mix(in srgb, var(--lavini-ink-on-plum) 22%, transparent);
+  box-shadow: none;
+}
+
+.lavini-data-table-actions[data-selection] > .lavini-button:enabled:hover {
+  background: color-mix(in srgb, var(--lavini-deep-solid) 65%, transparent);
+  border-color: var(--lavini-ink-on-plum-soft);
+}
+
+.lavini-data-table-actions[data-selection] > .lavini-button:focus-visible {
+  outline-color: var(--lavini-ink-on-plum);
+}
+
+.lavini-data-table > .lavini-data-table-actions[data-selection] {
+  position: sticky;
+  z-index: 1;
+  bottom: .65rem;
+  order: 3;
+  margin: .7rem 0 0;
+  flex-basis: 100%;
+  border-radius: calc(var(--lavini-radius-panel) - var(--lavini-data-table-inset));
+}
+
+@media (max-width: 40rem) {
+  .lavini-data-table-actions .lavini-button[data-size] { --lavini-btn-height: 44px; }
+  .lavini-data-table-actions[data-selection] { padding-inline: .85rem; }
+}
+
+@container lavini-data-table (max-width: 36rem) {
+  .lavini-data-table-actions:not([data-selection]) {
+    padding-inline: .4rem;
+    margin: .2rem 0 .7rem;
+  }
+}

@@ -1,0 +1,69 @@
+.lavini-toast-provider.lavini-portal[data-position] {
+  --lavini-stack-direction: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .65rem;
+  padding: 0;
+  border: none;
+  width: 27rem;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  z-index: var(--lavini-z-toast);
+}
+.lavini-toast-provider.lavini-portal[data-position]::before { display: none; }
+.lavini-toast-provider.lavini-portal[data-position^='bottom'] {
+  --lavini-stack-direction: -1;
+  flex-direction: column-reverse;
+}
+.lavini-toast-provider.lavini-portal[data-expanded='true'] {
+  max-height: calc(100dvh - 2 * var(--lavini-portal-offset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .65rem;
+  margin: -.65rem;
+  width: calc(27rem + 1.3rem);
+  max-width: calc(100vw - 2 * var(--lavini-portal-offset) + 1.3rem);
+}
+.lavini-toast-provider.lavini-portal[data-position$='center'][data-expanded='true'] {
+  margin-inline: 0;
+}
+.lavini-toast-provider-entry {
+  position: relative;
+  flex: none;
+  display: flex;
+  transition: translate var(--lavini-slow) var(--lavini-ease), scale var(--lavini-slow) var(--lavini-ease);
+  animation: lavini-toast-provider-enter var(--lavini-fast) var(--lavini-ease);
+}
+.lavini-toast-provider-entry[data-closing] {
+  animation: lavini-toast-provider-exit var(--lavini-fast) var(--lavini-ease) forwards;
+  pointer-events: none;
+}
+.lavini-toast-provider[data-expanded='false'] .lavini-toast-provider-entry:not(:first-child) {
+  position: absolute;
+  inset: 0;
+  scale: calc(1 - min(3, var(--lavini-stack-index)) * .05);
+  translate: 0 calc(var(--lavini-stack-direction) * min(3, var(--lavini-stack-index)) * .8rem);
+  pointer-events: none;
+}
+.lavini-toast-provider[data-expanded='false'] .lavini-toast-provider-entry:not(:first-child) .lavini-toast-notice {
+  min-height: 0;
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-toast-provider[data-expanded='false'] .lavini-toast-provider-entry:not(:first-child) .lavini-toast-notice > * {
+  opacity: 0;
+}
+@keyframes lavini-toast-provider-enter {
+  from { opacity: 0; transform: translateY(calc(-.55rem * var(--lavini-stack-direction))); }
+}
+@keyframes lavini-toast-provider-exit {
+  to { opacity: 0; transform: scale(.95); }
+}
+.lavini-toast-provider.lavini-portal[data-preview] {
+  position: relative;
+  inset: auto;
+  width: 18rem;
+  margin-top: 1.5rem;
+}
+.lavini-toast-provider[data-preview] .lavini-toast-notice-timer { transform: scaleX(.58); }

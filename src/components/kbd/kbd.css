@@ -1,0 +1,36 @@
+.lavini-kbd {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  min-inline-size: 2.1em;
+  min-block-size: 2.1em;
+  max-inline-size: 100%;
+  padding: .25em .62em;
+  border: 1px solid var(--lavini-line-strong);
+  border-block-end: .27em solid var(--lavini-lilac-deep);
+  border-radius: .58em;
+  background: var(--lavini-surface);
+  color: var(--lavini-plum-strong);
+  box-shadow: inset 0 1px var(--lavini-highlight), 0 1px var(--lavini-line-control), 0 .24em .46em var(--lavini-focus-halo);
+  font: 700 var(--lavini-text-sm) / 1.25 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+
+.lavini-kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  gap: .48em;
+  font: 500 var(--lavini-text-sm) / 1 var(--lavini-font-sans);
+}
+
+.lavini-kbd-combo > .lavini-kbd { font-size: inherit; }
+
+.lavini-kbd-plus {
+  color: var(--lavini-ink-soft);
+  font-size: .94em;
+}
+
+.lavini-kbd > svg { width: 1.1em; height: 1.1em; }

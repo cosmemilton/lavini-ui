@@ -1,0 +1,120 @@
+.lavini-metric-card {
+  --lavini-metric-subtle: var(--lavini-ink-soft);
+  --lavini-metric-title: var(--lavini-plum);
+  --lavini-metric-icon: var(--lavini-tint-soft);
+  --lavini-metric-size: clamp(3rem, 17cqi, 5rem);
+}
+
+.lavini-metric-card[data-saturated] {
+  --lavini-metric-subtle: var(--lavini-ink-on-plum-soft);
+  --lavini-metric-title: var(--lavini-ink-on-plum);
+  --lavini-metric-icon: color-mix(in srgb, var(--lavini-ink-on-plum) 15%, transparent);
+}
+
+.lavini-metric-card[data-lavini-density='compact'] { --lavini-metric-size: clamp(2.6rem, 15cqi, 4rem); }
+
+.lavini-metric-card-heading, .lavini-metric-card-line, .lavini-metric-card-trend, .lavini-metric-card-loading {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.lavini-metric-card-heading { justify-content: space-between; }
+
+.lavini-metric-card-heading .lavini-kicker {
+  color: var(--lavini-metric-title);
+  letter-spacing: .19em;
+  gap: .72rem;
+  font-size: .75rem;
+}
+
+.lavini-metric-card-heading .lavini-kicker::before { width: clamp(1.4rem, 9cqi, 2.8rem); }
+.lavini-metric-card[data-accent='top'] .lavini-kicker { flex-direction: column; align-items: start; }
+.lavini-metric-card[data-accent='none'] .lavini-kicker::before { display: none; }
+
+.lavini-metric-card-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.55rem;
+  height: 2.55rem;
+  background: var(--lavini-metric-icon);
+  color: var(--lavini-metric-title);
+  border-radius: var(--lavini-radius-tile);
+}
+
+.lavini-metric-card-icon .lavini-icon { color: inherit; }
+
+.lavini-metric-card-line {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem .7rem;
+  margin-block: calc(.65 * var(--lavini-gap));
+}
+
+.lavini-metric-card-number {
+  min-width: 0;
+  font: 400 var(--lavini-metric-size)/.98 var(--lavini-font-display);
+  letter-spacing: -.04em;
+}
+
+.lavini-metric-card-unit {
+  font: italic 400 clamp(1.35rem, 7cqi, 1.85rem)/1.1 var(--lavini-font-display);
+  color: var(--lavini-metric-title);
+  letter-spacing: -.02em;
+}
+
+.lavini-metric-card-trend, .lavini-metric-card-description, .lavini-metric-card-loading {
+  font-size: var(--lavini-text-sm);
+  color: var(--lavini-metric-subtle);
+}
+
+.lavini-metric-card-trend { flex-wrap: wrap; row-gap: .35rem; }
+.lavini-metric-card-description { margin-top: .5rem; }
+.lavini-metric-card-loading { min-height: 6rem; }
+
+.lavini-metric-card-spark {
+  margin-top: var(--lavini-gap);
+  height: clamp(2.75rem, 14cqi, 4.25rem);
+}
+
+.lavini-metric-card-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--lavini-chart-1);
+  overflow: visible;
+}
+
+.lavini-metric-card-area {
+  fill: currentColor;
+  opacity: .18;
+  mask-image: linear-gradient(var(--lavini-chart-1), transparent);
+}
+.lavini-metric-card-point {
+  position: absolute;
+  width: .58rem;
+  height: .58rem;
+  background: var(--lavini-chart-1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lavini-chart-1) 15%, transparent);
+}
+
+.lavini-metric-card[data-saturated] .lavini-metric-card-spark::before {
+  content: '';
+  position: absolute;
+  inset: -.2rem -.8rem;
+  z-index: -1;
+  background: var(--lavini-surface-solid);
+  border-radius: var(--lavini-radius-tile);
+}
+
+.lavini-metric-card[data-saturated] .lavini-metric-card-spark { isolation: isolate; }
+
+/* Na grade, o próprio grupo já fornece vidro e fios entre indicadores. */
+.lavini-metric-grid-cells > .lavini-metric-card[data-variant='surface'] > .lavini-card-inner {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}

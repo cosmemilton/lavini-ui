@@ -1,0 +1,46 @@
+.lavini-input:has(> .lavini-input-group) {
+  gap: clamp(.52rem, 2.5vw, .85rem);
+}
+
+.lavini-input[data-size='lg']:has(> .lavini-input-group) {
+  --lavini-input-height: max(var(--lavini-control-lg), 3.85rem);
+  --lavini-input-inset: .32rem;
+}
+
+.lavini-input-group-prefix,
+.lavini-input-group-suffix {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-block-size: 1.32em;
+  color: var(--lavini-plum-strong);
+  font-weight: 600;
+  font-size: .95em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.lavini-input-group-prefix {
+  padding-inline-end: .9em;
+  border-inline-end: 1px solid var(--lavini-line-strong);
+}
+
+.lavini-input-group-suffix {
+  padding-inline-start: .9em;
+  border-inline-start: 1px solid var(--lavini-line-strong);
+}
+
+.lavini-input-group-prefix > svg,
+.lavini-input-group-suffix > svg {
+  width: 1.26em;
+  height: 1.26em;
+  stroke-width: 1.75;
+  color: var(--lavini-plum);
+}
+
+@media (max-width: 40rem) {
+  .lavini-input:has(> .lavini-input-group) { --lavini-input-edge: .9rem; }
+  .lavini-input-group-prefix { padding-inline-end: .62em; }
+  .lavini-input-group-suffix { padding-inline-start: .62em; }
+  .lavini-input:has(> .lavini-input-group) > .lavini-button:not([data-icon-only]) { padding-inline: 1rem; }
+}

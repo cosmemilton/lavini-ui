@@ -1,0 +1,87 @@
+.lavini-card.lavini-panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--lavini-radius-panel);
+}
+.lavini-panel > .lavini-card-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.lavini-panel[data-elevated='false'] > .lavini-card-inner { box-shadow: none; }
+.lavini-panel > .lavini-card-inner > .lavini-card-photo {
+  height: var(--lavini-panel-height);
+  border-radius: calc(var(--lavini-radius-panel) - var(--lavini-card-inset) - 1px);
+}
+.lavini-panel > .lavini-card-inner > .lavini-card-main,
+.lavini-panel > .lavini-card-inner > .lavini-card-main > .lavini-card-body {
+  flex: 1;
+  align-items: stretch;
+}
+.lavini-panel .lavini-card-copy:has(> .lavini-card-content > .lavini-panel-body) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.lavini-panel .lavini-card-content:has(> .lavini-panel-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.lavini-panel-header {
+  position: relative;
+  margin: 0;
+  padding: var(--lavini-panel-pad) var(--lavini-panel-pad) 0;
+}
+/* O destaque é um fio curto no topo, central ou alinhado à esquerda. */
+.lavini-panel-header:not([data-accent='none'])::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--lavini-panel-pad);
+  width: 3rem;
+  height: 3px;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-orchid);
+}
+.lavini-panel-header[data-accent='top']::before {
+  inset-inline-start: calc(50% - 1.5rem);
+}
+.lavini-panel-header[data-inverse] {
+  --lavini-ink: var(--lavini-ink-on-plum);
+  --lavini-emphasis: var(--lavini-ink-on-plum-soft);
+  --lavini-ink-soft: var(--lavini-ink-on-plum-soft);
+}
+.lavini-panel-body {
+  flex: 1;
+  display: flex;
+  align-items: start;
+  gap: calc(1.5 * var(--lavini-gap));
+  min-width: 0;
+  padding: var(--lavini-panel-pad);
+}
+.lavini-panel-content { flex: 1; min-width: 0; }
+.lavini-panel-aside { min-width: 0; max-width: 44%; }
+.lavini-panel-footer {
+  padding: var(--lavini-gap) var(--lavini-panel-pad);
+  margin: 0;
+  border-radius: 0 0 calc(var(--lavini-radius-panel) - 1px) calc(var(--lavini-radius-panel) - 1px);
+  background: var(--lavini-lilac-wash);
+  color: var(--lavini-plum-strong);
+  font-size: var(--lavini-text-sm);
+}
+@container lavini-card (max-width: 33.125rem) {
+  .lavini-panel-body { flex-direction: column; align-items: stretch; }
+  .lavini-panel-aside { max-width: none; }
+}
+.lavini-panel-example-photo {
+  display: block;
+  width: 12rem;
+  height: 7.25rem;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: var(--lavini-radius-photo);
+}
+@container lavini-card (max-width: 33.125rem) {
+  .lavini-panel-example-photo { width: 100%; height: 8.5rem; }
+}

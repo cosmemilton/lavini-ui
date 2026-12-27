@@ -1,0 +1,63 @@
+.lavini-menubar {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  padding: .38rem;
+  font: 600 var(--lavini-text-md) / 1.35 var(--lavini-font-sans);
+  color: var(--lavini-ink-soft);
+  border: 1px solid var(--lavini-highlight);
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-surface);
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-menubar-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem;
+  min-width: 0;
+}
+.lavini-menubar-button {
+  position: relative;
+  font: inherit;
+  min-height: max(44px, var(--lavini-control-md));
+  min-width: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-inline: 1.1rem;
+  border-radius: var(--lavini-radius-pill);
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--lavini-fast), background-color var(--lavini-fast);
+}
+.lavini-menubar-button .lavini-button-content {
+  display: flex;
+  gap: .36rem;
+  align-items: center;
+  justify-content: center;
+}
+.lavini-menubar-button svg { transition: transform var(--lavini-fast); }
+.lavini-menubar-button[aria-expanded='true'] svg { transform: rotate(180deg); }
+.lavini-menubar-button:enabled:is(:hover,:focus-visible) { color: var(--lavini-plum); background: var(--lavini-tint-soft); }
+.lavini-menubar-button[aria-expanded='true'] { background: var(--lavini-tint); color: var(--lavini-plum-strong); }
+.lavini-menubar-button[aria-current] { color: var(--lavini-plum); }
+.lavini-menubar-button[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 1.15rem .2rem;
+  height: 3px;
+  border-radius: var(--lavini-radius-pill);
+  background: currentColor;
+}
+.lavini-menubar-button:disabled { opacity: .6; cursor: not-allowed; }
+.lavini-menubar-button:enabled:active { box-shadow: var(--lavini-shadow-press); }
+.lavini-menubar-trailing { margin-inline-start: auto; }
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-menubar { column-gap: .4rem; font-size: var(--lavini-text-sm); }
+  .lavini-menubar-button { min-height: 44px; padding-inline: .75rem; }
+}

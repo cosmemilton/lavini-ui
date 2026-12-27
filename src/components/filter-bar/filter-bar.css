@@ -1,0 +1,93 @@
+.lavini-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(.625 * var(--lavini-gap));
+  min-inline-size: 0;
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-sm) / 1.45 var(--lavini-font-sans);
+}
+
+.lavini-filter-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: inherit;
+}
+
+.lavini-filter-bar[data-wrap='false'] > .lavini-filter-bar-controls { flex-wrap: nowrap; }
+.lavini-filter-bar[data-align='start'] > .lavini-filter-bar-controls { align-items: flex-start; }
+.lavini-filter-bar[data-align='end'] > .lavini-filter-bar-controls { align-items: flex-end; }
+.lavini-filter-bar[data-align='stretch'] > .lavini-filter-bar-controls { align-items: stretch; }
+.lavini-filter-bar[data-justify='end'] > .lavini-filter-bar-controls { justify-content: flex-end; }
+.lavini-filter-bar[data-justify='between'] > .lavini-filter-bar-controls { justify-content: space-between; }
+.lavini-filter-bar[data-inset] { padding: var(--lavini-gap); }
+.lavini-filter-bar[data-within-card] { padding-inline: 0; }
+
+.lavini-filter-bar-controls > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.lavini-filter-bar-option.lavini-button {
+  flex: none;
+  --lavini-btn-padding: .95rem;
+  --lavini-btn-fill: var(--lavini-selected);
+  min-block-size: max(var(--lavini-btn-height), var(--lavini-control-md));
+  white-space: nowrap;
+}
+
+.lavini-filter-bar .lavini-filter-bar-option[aria-pressed='true']:not(:hover, :active) {
+  box-shadow: var(--lavini-action-light);
+}
+
+.lavini-filter-bar-option:has(.lavini-filter-bar-count) {
+  padding-inline-end: .6rem;
+}
+
+.lavini-filter-bar-count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding-inline: .28rem;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-tint);
+  color: var(--lavini-plum-strong);
+  font: 700 var(--lavini-text-xs) / 1 var(--lavini-font-sans);
+}
+
+.lavini-filter-bar-option[aria-pressed='true'] .lavini-filter-bar-count {
+  background: var(--lavini-ink-on-plum);
+  color: var(--lavini-deep-solid);
+}
+
+.lavini-filter-bar-search {
+  flex: 1 1 16rem;
+  max-inline-size: 26rem;
+  margin-inline-start: auto;
+}
+
+.lavini-filter-bar-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  color: var(--lavini-ink-soft);
+}
+
+.lavini-filter-bar-summary > span {
+  overflow-wrap: anywhere;
+}
+
+.lavini-filter-bar-summary > span::before {
+  display: inline-block;
+  content: '';
+  width: 1.6rem;
+  height: 1.5px;
+  border-radius: var(--lavini-radius-pill);
+  margin-inline-end: .65rem;
+  background: var(--lavini-orchid);
+  vertical-align: middle;
+}
+
+.lavini-filter-bar-summary > span:empty { display: none; }

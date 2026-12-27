@@ -1,0 +1,29 @@
+.lavini-icon {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -.18em;
+  line-height: 1;
+  font-size: var(--lavini-icon-size, 1.25em);
+  color: var(--lavini-icon-color, var(--lavini-plum));
+}
+.lavini-icon > svg { width: 100%; height: 100%; }
+.lavini-icon > svg[stroke] { stroke-width: 1.75; }
+.lavini-icon[data-shadow]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -.09em;
+  bottom: -.08em;
+  width: .62em;
+  height: .72em;
+  border-radius: 12% 72% 60% 74%;
+  transform: rotate(-8deg);
+  background: var(--lavini-tint);
+}
+.lavini-icon-wait { color: var(--lavini-plum); }

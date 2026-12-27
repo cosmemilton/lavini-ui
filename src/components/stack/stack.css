@@ -1,0 +1,26 @@
+.lavini-stack > .lavini-box-rule {
+  flex: 0 0 1px;
+  align-self: stretch;
+  background: var(--lavini-line-strong);
+  list-style: none;
+}
+.lavini-stack-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.lavini-stack-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  color: var(--lavini-plum);
+  font-size: var(--lavini-text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.lavini-stack-link:hover { text-decoration: underline; text-underline-offset: .25em; }

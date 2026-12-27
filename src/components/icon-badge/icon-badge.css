@@ -1,0 +1,56 @@
+.lavini-icon-badge {
+  --lavini-icon-color: currentColor;
+  --lavini-icon-size: 1em;
+  --lavini-icon-badge-side: 3rem;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--lavini-icon-badge-side);
+  height: var(--lavini-icon-badge-side);
+  position: relative;
+  isolation: isolate;
+  color: var(--lavini-badge-ink);
+  font-size: calc(.52 * var(--lavini-icon-badge-side));
+  border-radius: min(30%, var(--lavini-radius-tile));
+  vertical-align: middle;
+  background: var(--lavini-badge-soft);
+}
+.lavini-icon-badge:is([data-tone='primary'],[data-tone='plum']) { background: var(--lavini-badge-solid); }
+.lavini-icon-badge:is([data-tone='default'],[data-tone='primary'],[data-tone='plum']) { color: var(--lavini-plum); }
+.lavini-icon-badge[data-size='xs'] { --lavini-icon-badge-side: 1.8rem; }
+.lavini-icon-badge[data-size='sm'] { --lavini-icon-badge-side: 2.35rem; }
+.lavini-icon-badge[data-size='lg'] { --lavini-icon-badge-side: 3.8rem; }
+.lavini-icon-badge[data-shape='circle'] { border-radius: 50%; }
+.lavini-icon-badge[data-shape='flower'] { background: none; }
+.lavini-icon-badge-corolla {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  fill: var(--lavini-badge-soft);
+  z-index: -1;
+}
+.lavini-icon-badge:is([data-tone='primary'], [data-tone='plum'], [data-tone='default']) .lavini-icon-badge-corolla {
+  fill: var(--lavini-lilac);
+}
+.lavini-icon-badge-glyph { display: flex; align-items: center; justify-content: center; }
+.lavini-icon-badge-glyph > svg { width: 1em; height: 1em; stroke-width: 1.75; }
+.lavini-icon-badge[data-shape='circle'] .lavini-icon-badge-count {
+  top: calc(14.6% - .71rem);
+  right: calc(14.6% - .71rem);
+}
+.lavini-icon-badge-count {
+  position: absolute;
+  top: -.3rem;
+  right: -.3rem;
+  display: grid;
+  place-content: center;
+  min-width: 1.42rem;
+  min-height: 1.42rem;
+  padding-inline: .22rem;
+  color: var(--lavini-ink-on-plum);
+  font: 750 .72rem/1 var(--lavini-font-sans);
+  font-variant-numeric: tabular-nums;
+  background: var(--lavini-selected);
+  border: 2px solid var(--lavini-surface-solid);
+  border-radius: var(--lavini-radius-pill);
+}

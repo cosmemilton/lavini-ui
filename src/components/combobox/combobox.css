@@ -1,0 +1,4 @@
+.lavini-combobox .lavini-select-entry { min-width: 3rem; }
+.lavini-combobox .lavini-select-entry:has(.lavini-select-display) {
+  min-height: calc(var(--lavini-input-height) - 2 * var(--lavini-input-inset));
+}

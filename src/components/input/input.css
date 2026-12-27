@@ -1,0 +1,103 @@
+.lavini-input {
+  --lavini-icon-color: currentColor;
+  --lavini-icon-size: 1em;
+  --lavini-input-height: var(--lavini-control-md);
+  --lavini-input-inset: .25rem;
+  --lavini-input-edge: 1.2rem;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--lavini-input-height);
+  min-inline-size: 0;
+  gap: .8em;
+  border-radius: var(--lavini-radius-pill);
+  padding: calc(var(--lavini-input-inset) - 1px) var(--lavini-input-edge);
+  border: 1px solid var(--lavini-line-control);
+  background: var(--lavini-glass);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), 0 .24rem .68rem color-mix(in srgb, var(--lavini-plum) 8%, transparent);
+  color: var(--lavini-plum);
+  font: 450 var(--lavini-text-md) / 1.4 var(--lavini-font-sans);
+  transition: box-shadow var(--lavini-fast), border-color var(--lavini-fast);
+}
+.lavini-input[data-size='sm'] {
+  --lavini-input-height: var(--lavini-control-sm);
+  --lavini-input-edge: .86rem;
+  font-size: var(--lavini-text-sm);
+}
+.lavini-input[data-size='lg'] {
+  --lavini-input-height: var(--lavini-control-lg);
+  --lavini-input-edge: 1.38rem;
+  font-size: var(--lavini-text-lg);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), var(--lavini-shadow-pill);
+}
+.lavini-input:not([data-disabled], [data-readonly], [data-status]):hover { border-color: var(--lavini-orchid); }
+.lavini-input[data-size]:focus-within {
+  border-color: var(--lavini-orchid);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), 0 0 0 3px var(--lavini-focus-halo);
+}
+.lavini-input[data-size][data-status='error'] { border-color: var(--lavini-danger-ink); }
+.lavini-input[data-size][data-status='success'] { border-color: var(--lavini-success-ink); }
+.lavini-input[data-status='success'] > .lavini-input-icon { color: var(--lavini-success-ink); }
+.lavini-input[data-size][data-disabled] { opacity: .62; cursor: not-allowed; box-shadow: none; }
+.lavini-input[data-readonly] { background: var(--lavini-surface-sunken); }
+.lavini-input-control {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: calc(var(--lavini-input-height) - 2 * var(--lavini-input-inset));
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--lavini-ink);
+  caret-color: var(--lavini-plum);
+  cursor: text;
+}
+.lavini-input-control:disabled { cursor: not-allowed; }
+.lavini-input-control::placeholder { color: var(--lavini-ink-soft); opacity: 1; }
+.lavini-input-control[type='number'] {
+  appearance: textfield;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.lavini-input-control::-webkit-outer-spin-button,
+.lavini-input-control::-webkit-inner-spin-button,
+.lavini-input-control:has(~ .lavini-input-clear)::-webkit-search-cancel-button { appearance: none; margin: 0; }
+.lavini-input-control:placeholder-shown ~ .lavini-input-clear { visibility: hidden; }
+.lavini-input-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.32em;
+}
+.lavini-input-icon > svg { inline-size: 1em; block-size: 1em; stroke-width: 1.75; }
+.lavini-input:has(> button:first-child) { padding-inline-start: var(--lavini-input-inset); }
+.lavini-input:has(> button:last-child) { padding-inline-end: var(--lavini-input-inset); }
+.lavini-input:has(> button[data-variant='ghost']:last-child) { padding-inline-end: .66rem; }
+.lavini-input > .lavini-button[data-size] {
+  --lavini-btn-height: calc(var(--lavini-input-height) - 2 * var(--lavini-input-inset));
+  flex: none;
+  margin: 0;
+  box-shadow: none;
+  padding-block: 0;
+}
+.lavini-input > .lavini-button[data-icon-only] {
+  font-size: 1em;
+}
+.lavini-input > .lavini-button[data-icon-only]:not([data-variant='primary'], [data-active]) { color: var(--lavini-plum); }
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-input[data-size] {
+    --lavini-input-height: max(calc(44px + 2 * var(--lavini-input-inset)), var(--lavini-control-md));
+    font-size: max(1rem, var(--lavini-text-md));
+  }
+  .lavini-input[data-size='lg'] {
+    --lavini-input-height: max(calc(44px + 2 * var(--lavini-input-inset)), var(--lavini-control-lg));
+    font-size: var(--lavini-text-lg);
+  }
+}
+@media (forced-colors: active) {
+  .lavini-input:focus-within { outline: 2px solid Highlight; }
+}

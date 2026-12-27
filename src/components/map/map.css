@@ -1,0 +1,137 @@
+.lavini-map {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  min-height: 9rem;
+  background: var(--lavini-tint-soft);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-card);
+  border-radius: var(--lavini-radius-card);
+  overflow: hidden;
+  font: 500 var(--lavini-text-sm) / 1.5 var(--lavini-font-sans);
+}
+.lavini-map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--lavini-plum);
+}
+.lavini-map-grid {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--lavini-line-strong) .8px, transparent 1px) 0 0 / 20px 20px;
+  color: var(--lavini-ink-soft);
+  font-size: var(--lavini-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.lavini-map-meridian, .lavini-map-parallel { position: absolute; white-space: nowrap; }
+.lavini-map-meridian {
+  inset-block: 0;
+  border-left: 1px solid var(--lavini-line-strong);
+  padding: .4rem 0 0 .38rem;
+}
+.lavini-map-parallel {
+  inset-inline: 0;
+  text-align: right;
+  border-top: 1px solid var(--lavini-line-strong);
+  padding: .25rem .6rem 0 0;
+}
+.lavini-map .lavini-map-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+  font: inherit;
+}
+.lavini-map .lavini-map-canvas:focus-visible {
+  outline: 3px solid var(--lavini-focus);
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+.lavini-map .leaflet-tile-pane { filter: grayscale(.7) sepia(.32) hue-rotate(238deg) saturate(1.25) brightness(1.03); }
+.lavini-map-canvas::after {
+  content: '';
+  position: absolute;
+  z-index: 201;
+  inset: 0;
+  background: var(--lavini-orchid);
+  opacity: .12;
+  pointer-events: none;
+}
+[data-lavini-theme='dark'] .lavini-map:not([data-dark-tiles='false']) .leaflet-tile-pane,
+.lavini-map[data-dark-tiles='true'] .leaflet-tile-pane {
+  filter: grayscale(1) invert(.92) sepia(.7) hue-rotate(238deg) saturate(1.7) brightness(.8);
+}
+.lavini-map-marker:focus-visible { outline: 3px solid var(--lavini-focus); border-radius: var(--lavini-radius-tile); }
+.lavini-map-pin {
+  display: block;
+  filter: drop-shadow(0 3px 3px var(--lavini-scrim));
+  color: var(--lavini-plum);
+  transform-origin: 50% 96%;
+  transition: transform var(--lavini-fast) var(--lavini-ease);
+}
+.lavini-map-marker:is(:hover, :focus-visible) .lavini-map-pin { transform: scale(1.1); }
+.lavini-map-pin[data-tone='success'] { color: var(--lavini-success-ink); }
+.lavini-map-pin[data-tone='danger'] { color: var(--lavini-danger-ink); }
+.lavini-map-pin[data-tone='info'] { color: var(--lavini-info-ink); }
+.lavini-map-pin[data-tone='warning'] { color: var(--lavini-warning-ink); }
+.lavini-map-pin[data-tone='neutral'] { color: var(--lavini-neutral-ink); }
+.lavini-map-controls { position: absolute; top: .8rem; left: .8rem; display: grid; gap: .38rem; }
+.lavini-map-controls .lavini-button {
+  border-color: var(--lavini-line);
+  background: var(--lavini-surface-solid);
+  box-shadow: var(--lavini-shadow-card);
+}
+.lavini-map-crosshair {
+  display: none;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--lavini-plum-strong);
+  outline: 2px solid var(--lavini-surface-solid);
+  border-radius: 50%;
+  box-shadow: var(--lavini-shadow-float);
+  pointer-events: none;
+}
+.lavini-map-canvas:focus-visible + .lavini-map-crosshair { display: block; }
+.lavini-map .lavini-map-popup .leaflet-popup-content-wrapper,
+.lavini-map .lavini-map-popup .leaflet-popup-tip {
+  background: var(--lavini-surface-solid);
+  color: var(--lavini-ink);
+  box-shadow: var(--lavini-shadow-float);
+}
+.lavini-map .lavini-map-popup .leaflet-popup-content-wrapper {
+  border-radius: var(--lavini-radius-card);
+  border: 1px solid var(--lavini-line);
+}
+.lavini-map .lavini-map-popup .leaflet-popup-content { margin: 0; font: inherit; }
+.lavini-map-balloon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .8rem .8rem .8rem 1rem;
+  overflow-wrap: anywhere;
+  font-size: var(--lavini-text-sm);
+}
+.lavini-map-balloon > div { align-self: center; }
+.lavini-map-balloon strong {
+  font: var(--lavini-display-sm);
+  letter-spacing: -.02em;
+}
+.lavini-map-balloon .lavini-button { flex: none; }
+.lavini-map-credit {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: .18rem .8rem .22rem .7rem;
+  max-width: 100%;
+  border-radius: var(--lavini-radius-tile) 0 0;
+  background: var(--lavini-surface-solid);
+  color: var(--lavini-ink-soft);
+  font-size: var(--lavini-text-xs);
+}
+.lavini-map-credit a { color: var(--lavini-plum-strong); text-underline-offset: .14em; }

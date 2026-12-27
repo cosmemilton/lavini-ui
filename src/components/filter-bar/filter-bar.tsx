@@ -1,0 +1,66 @@
+import { createElement, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react';
+import { cx } from '../../internal/cx';
+import { LaviniButton, type LaviniButtonProps } from '../button';
+
+type Tag = 'div' | 'footer' | 'form' | 'header' | 'section';
+
+type Options<T extends Tag> = {
+  as?: T;
+  align?: 'center' | 'start' | 'end' | 'stretch';
+  justify?: 'start' | 'end' | 'between';
+  gap?: CSSProperties['gap'];
+  compact?: boolean;
+  density?: 'comfortable' | 'compact';
+  inset?: boolean;
+  withinCard?: boolean;
+  wrap?: boolean;
+  search?: ReactNode;
+  summary?: ReactNode;
+  clear?: ReactNode;
+};
+
+export type LaviniFilterBarProps<T extends Tag = 'div'> = Options<T> & Omit<ComponentPropsWithRef<T>, keyof Options<T>>;
+
+export type LaviniFilterOptionProps = LaviniButtonProps & { count?: ReactNode };
+
+/** Aceita filtros livres ou FilterOption. O formulário da aplicação mantém os valores. */
+export function LaviniFilterBar<T extends Tag = 'div'>({
+  as, align = 'center', justify = 'start', gap, compact, density, inset, withinCard, wrap = true,
+  search, summary, clear, children, className, style, ...props
+}: LaviniFilterBarProps<T>) {
+  return createElement(as ?? 'div', {
+    ...props,
+    className: cx('lavini-filter-bar', className),
+    'data-lavini-density': density ?? (compact ? 'compact' : undefined),
+    'data-align': align,
+    'data-justify': justify,
+    'data-inset': inset || undefined,
+    'data-within-card': withinCard || undefined,
+    'data-wrap': wrap,
+    style: { gap, ...style },
+  },
+    <div className="lavini-filter-bar-controls">
+      {children}
+      {search != null && <div className="lavini-filter-bar-search">{search}</div>}
+    </div>,
+    (summary != null || clear != null) && (
+      <div className="lavini-filter-bar-summary">
+        <span aria-live="polite">{summary}</span>
+        {clear}
+      </div>
+    ),
+  );
+}
+
+/** O contador faz parte do nome acessível do botão. */
+export function LaviniFilterOption({
+  active = false, size = 'sm', count, children, className, ...props
+}: LaviniFilterOptionProps) {
+  return (
+    <LaviniButton variant={active ? 'primary' : 'secondary'} aria-pressed={active}
+      size={size} {...props} className={cx('lavini-filter-bar-option', className)}>
+      {children}
+      {count != null && <span className="lavini-filter-bar-count">{count}</span>}
+    </LaviniButton>
+  );
+}

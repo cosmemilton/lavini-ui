@@ -1,0 +1,20 @@
+/** Rótulos de fábrica em pt-BR. Use como valores padrão das props. */
+export const strings = {
+  close: 'Fechar',
+  popover: 'Detalhes',
+  loading: 'Carregando',
+  clear: 'Limpar',
+  required: 'Obrigatório',
+  optional: 'opcional',
+  showPassword: 'Mostrar senha',
+  hidePassword: 'Ocultar senha',
+  increment: 'Aumentar',
+  decrement: 'Diminuir',
+  theme: 'Tema',
+  light: 'Claro',
+  dark: 'Escuro',
+  system: 'Sistema',
+  comfortable: 'Confortável',
+  compact: 'Compacto',
+  density: 'Densidade',
+} as const;

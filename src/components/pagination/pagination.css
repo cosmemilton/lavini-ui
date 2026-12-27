@@ -1,0 +1,87 @@
+.lavini-pagination {
+  container: lavini-pagination / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--lavini-ink);
+}
+
+.lavini-pagination-controls,
+.lavini-pagination-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+
+.lavini-pagination-controls { gap: .75rem; }
+
+.lavini-pagination-summary {
+  margin-block-end: .9rem;
+  color: var(--lavini-ink-soft);
+  text-align: center;
+  font: 500 var(--lavini-text-sm) / 1.5 var(--lavini-font-sans);
+}
+
+.lavini-pagination .lavini-pagination-number.lavini-button {
+  min-inline-size: var(--lavini-btn-height);
+  inline-size: auto;
+  padding-inline: .5rem;
+  border-radius: var(--lavini-radius-pill);
+  color: var(--lavini-plum-strong);
+  font: var(--lavini-display-sm);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.lavini-pagination .lavini-pagination-number[aria-current] {
+  color: var(--lavini-ink-on-plum);
+}
+
+.lavini-pagination-ellipsis {
+  min-inline-size: 1.5rem;
+  color: var(--lavini-ink-soft);
+  text-align: center;
+  font: var(--lavini-display-sm);
+}
+
+.lavini-pagination-counter {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-block-size: var(--lavini-control-md);
+  padding-inline: 1.35rem;
+  border-radius: var(--lavini-radius-pill);
+  border: 1px solid var(--lavini-line);
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-pill);
+  font: var(--lavini-display-sm);
+}
+
+.lavini-pagination-counter > [aria-current] { color: var(--lavini-plum); }
+
+.lavini-pagination-counter > :last-child {
+  color: var(--lavini-ink-soft);
+  font: 600 var(--lavini-text-sm) / 1 var(--lavini-font-sans);
+}
+
+.lavini-pagination[data-mode='compact'] .lavini-pagination-counter { display: inline-flex; }
+
+@container lavini-pagination (max-width: 30rem) {
+  .lavini-pagination[data-long] .lavini-pagination-pages { display: none; }
+  .lavini-pagination[data-long] .lavini-pagination-counter { display: inline-flex; }
+  .lavini-pagination-controls { gap: .35rem; }
+  .lavini-pagination-pages { gap: .1rem; }
+  .lavini-pagination .lavini-button[data-size] { --lavini-btn-height: 44px; }
+}
+
+@container lavini-pagination (max-width: 20.5rem) {
+  .lavini-pagination-controls { gap: .25rem; }
+  .lavini-pagination-pages { gap: 1px; }
+}
+
+@container lavini-pagination (max-width: 19.99rem) {
+  .lavini-pagination-pages { display: none; }
+  .lavini-pagination .lavini-pagination-counter { display: inline-flex; }
+}

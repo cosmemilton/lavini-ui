@@ -1,0 +1,60 @@
+.lavini-status-dot {
+  --lavini-dot-size: .66rem;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: .38em;
+  max-inline-size: 100%;
+  color: var(--lavini-ink);
+  font: 600 var(--lavini-text-sm) / 1.45 var(--lavini-font-sans);
+}
+.lavini-status-dot[data-size='sm'] { --lavini-dot-size: .5rem; font-size: var(--lavini-text-xs); }
+.lavini-status-dot[data-size='lg'] { --lavini-dot-size: .84rem; font-size: var(--lavini-text-md); }
+.lavini-status-dot-text { min-inline-size: 0; overflow-wrap: anywhere; }
+.lavini-status-dot-halo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  inline-size: calc(var(--lavini-dot-size) * 2.45);
+  aspect-ratio: 1;
+  color: var(--lavini-badge-ink);
+}
+.lavini-status-dot-halo > svg {
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+}
+.lavini-status-dot[data-pulse] .lavini-status-dot-halo > svg {
+  animation: lavini-status-dot-breathe 2.5s ease-in-out infinite;
+}
+@keyframes lavini-status-dot-breathe {
+  0%, 100% { transform: scale(.86); opacity: .13; }
+  50% { transform: scale(1.2); opacity: .28; }
+}
+.lavini-status-dot-core {
+  inline-size: var(--lavini-dot-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lavini-status-dot:is([data-tone='neutral'], [data-tone='secondary'], [data-tone='default']) .lavini-status-dot-core {
+  background: var(--lavini-badge-soft);
+  border: 2px solid;
+}
+.lavini-status-dot:is([data-tone='primary'], [data-tone='plum']) .lavini-status-dot-core {
+  border-radius: 24%;
+}
+.lavini-status-dot[data-tone='info'] .lavini-status-dot-core {
+  border-radius: 22%;
+  transform: rotate(45deg) scale(.91);
+}
+.lavini-status-dot[data-tone='warning'] .lavini-status-dot-core {
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 100% 92%, 0% 92%);
+  transform: scale(1.22) translateY(-5%);
+}
+.lavini-status-dot[data-tone='danger'] .lavini-status-dot-core {
+  border-radius: 0;
+  clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%);
+}

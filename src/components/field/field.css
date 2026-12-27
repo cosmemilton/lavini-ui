@@ -1,0 +1,97 @@
+.lavini-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .43rem var(--lavini-gap);
+  color: var(--lavini-ink);
+  font: 400 var(--lavini-text-md) / 1.45 var(--lavini-font-sans);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.lavini-field-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem .6rem;
+  padding-inline: .2rem;
+}
+.lavini-field-hint {
+  margin-inline-start: auto;
+  color: var(--lavini-emphasis);
+  font: italic 400 1.25rem / 1.1 var(--lavini-font-display);
+}
+.lavini-field-body { position: relative; min-inline-size: 0; }
+.lavini-field-message {
+  display: flex;
+  align-items: flex-start;
+  gap: .4em;
+  padding: .38rem .25rem 0;
+  color: var(--lavini-ink-soft);
+  font-size: var(--lavini-text-sm);
+  line-height: 1.4;
+}
+.lavini-field-message[data-reserve] { min-block-size: calc(1.4em + .38rem); }
+.lavini-field-message > svg {
+  flex: none;
+  margin-block-start: .2em;
+}
+.lavini-field[data-status='error'] > .lavini-field-body > .lavini-field-message {
+  color: var(--lavini-danger-ink);
+  font-weight: 600;
+}
+.lavini-field[data-status='success'] > .lavini-field-body > .lavini-field-message { color: var(--lavini-success-ink); }
+.lavini-field[data-layout='inline']:has(> .lavini-field-heading) {
+  grid-template-columns: fit-content(38%) minmax(0, 1fr);
+}
+.lavini-field[data-layout='inline'] > .lavini-field-heading { min-block-size: var(--lavini-control-md); }
+.lavini-field[data-control='native'] > .lavini-field-body > :where(input:not([type='checkbox'], [type='radio']), textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--lavini-control-md);
+  padding: .5em 1.1em;
+  border: 1px solid var(--lavini-line-control);
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-glass);
+  box-shadow: inset 0 1px 1px var(--lavini-highlight);
+  color: var(--lavini-ink);
+  font: inherit;
+}
+.lavini-field[data-control='native'] > .lavini-field-body > textarea { border-radius: var(--lavini-radius-tile); resize: vertical; }
+.lavini-field[data-control='native'] > .lavini-field-body > :is(input, textarea)::placeholder {
+  color: var(--lavini-ink-soft);
+  opacity: 1;
+}
+.lavini-field[data-control='native'] > .lavini-field-body > select:has(+ .lavini-field-chevron) {
+  appearance: none;
+  padding-inline-end: 2.8em;
+  cursor: pointer;
+}
+.lavini-field-chevron {
+  position: absolute;
+  inset-block-start: calc(var(--lavini-control-md) / 2);
+  inset-inline-end: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--lavini-plum);
+}
+.lavini-field[data-control='native'] > .lavini-field-body > :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--lavini-focus-halo);
+  border-color: var(--lavini-orchid);
+}
+.lavini-field[data-control='native'] > .lavini-field-body > :is(input, textarea, select)[aria-invalid='true'] {
+  border-color: var(--lavini-danger-ink);
+}
+.lavini-field[data-control='native'] > .lavini-field-body > :is(input, textarea, select):disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-field-chevron { inset-block-start: 22px; }
+  .lavini-field[data-layout='inline'] > .lavini-field-heading { min-block-size: 44px; }
+  .lavini-field[data-control='native'] > .lavini-field-body > :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
+    min-block-size: 44px;
+    font-size: 1rem;
+  }
+}

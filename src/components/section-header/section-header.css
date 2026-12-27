@@ -1,0 +1,51 @@
+.lavini-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(.65 * var(--lavini-gap)) var(--lavini-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lavini-section-header[data-padded] { padding: calc(1.25 * var(--lavini-gap)); }
+.lavini-section-header[data-bordered] {
+  padding-block-end: var(--lavini-gap);
+  border-block-end: 1px solid var(--lavini-line);
+}
+.lavini-section-header-main {
+  display: flex;
+  flex: 1 1 min(100%, 12rem);
+  align-items: center;
+  gap: var(--lavini-gap);
+  min-width: 0;
+}
+.lavini-section-header-copy { min-width: 0; }
+.lavini-section-header-main > .lavini-icon-badge { align-self: flex-start; }
+@media (width < 36rem) {
+  .lavini-section-header-title.lavini-text.lavini-kicker { gap: .55rem; letter-spacing: .16em; }
+}
+.lavini-section-header-title.lavini-kicker {
+  font-size: clamp(.76rem, 1.15vw, .94rem);
+  gap: clamp(.7rem, 1.45vw, 1.2rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.lavini-section-header-title.lavini-kicker::before { width: clamp(1.8rem, 3.8vw, 2.95rem); }
+.lavini-section-header-title.lavini-text[data-variant='title'] { font-size: clamp(1.65rem, 2.35vw, 2.15rem); }
+.lavini-section-header[data-lavini-density='compact'] .lavini-section-header-title.lavini-text[data-variant='title'] {
+  font: var(--lavini-display-sm);
+}
+.lavini-section-header-description.lavini-text {
+  max-width: 66ch;
+  margin-block-start: calc(.34 * var(--lavini-gap));
+  text-wrap: pretty;
+}
+.lavini-section-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(.5 * var(--lavini-gap));
+  max-width: 100%;
+  min-width: 0;
+}

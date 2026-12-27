@@ -1,0 +1,38 @@
+.lavini-multi-select-ring {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: var(--lavini-lilac-deep);
+  stroke-width: 3;
+  transform: rotate(-90deg);
+  flex: none;
+}
+.lavini-multi-select-ring circle + circle {
+  stroke: var(--lavini-plum);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--lavini-fast);
+}
+.lavini-multi-select-actions {
+  padding: .4rem .55rem;
+  border-bottom: 1px solid var(--lavini-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.lavini-multi-select-actions .lavini-button { font-size: var(--lavini-text-sm); }
+.lavini-multi-select[data-lavini-density='compact'] .lavini-select-panel:not(.lavini-layer) {
+  margin-top: .25rem;
+}
+.lavini-multi-select[data-lavini-density='compact'] .lavini-multi-select-actions { padding-block: 0; }
+.lavini-multi-select[data-lavini-density='compact'] .lavini-select-options {
+  gap: 0;
+  padding-block: .2rem;
+}
+.lavini-multi-select[data-lavini-density='compact'] .lavini-select-option {
+  padding-block: .4rem;
+  min-height: var(--lavini-control-sm);
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-multi-select[data-lavini-density='compact'] .lavini-select-option { min-height: 44px; }
+}

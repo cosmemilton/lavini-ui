@@ -1,0 +1,60 @@
+.lavini-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .85rem;
+  row-gap: .65rem;
+  width: 100%;
+  color: var(--lavini-plum);
+  font: 600 var(--lavini-text-md)/1.35 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+.lavini-progress-label { color: var(--lavini-ink); }
+.lavini-progress-value {
+  grid-column: 2;
+  font: var(--lavini-display-md);
+  letter-spacing: -.03em;
+  text-align: end;
+}
+.lavini-progress-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: var(--lavini-progress-height, .55rem);
+  border-radius: var(--lavini-radius-pill);
+  margin-block: max(0px, .7rem - var(--lavini-progress-height, .55rem) / 2);
+  background: var(--lavini-lilac);
+}
+.lavini-progress-fill {
+  height: 100%;
+  width: var(--lavini-progress-amount);
+  border-radius: inherit;
+  background: var(--lavini-action);
+  transition: width var(--lavini-slow) var(--lavini-ease);
+}
+.lavini-progress-tip {
+  position: absolute;
+  top: 50%;
+  left: clamp(.7rem, var(--lavini-progress-amount), 100% - .7rem);
+  translate: -50% -50%;
+  transition: left var(--lavini-slow) var(--lavini-ease);
+  color: var(--lavini-plum-strong);
+  paint-order: stroke fill;
+  stroke: var(--lavini-surface-solid);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+}
+.lavini-progress[data-tone='inherit'],
+.lavini-progress[data-tone='inherit'] :is(.lavini-progress-label, .lavini-progress-tip) { color: inherit; }
+.lavini-progress[data-tone='inherit'] .lavini-progress-track { background: color-mix(in srgb, currentColor 20%, transparent); }
+.lavini-progress[data-tone='inherit'] .lavini-progress-fill { background: currentColor; }
+.lavini-progress[data-tone='inherit'] .lavini-progress-tip { stroke: none; }
+.lavini-progress[data-indeterminate] .lavini-progress-track { overflow: hidden; }
+.lavini-progress[data-indeterminate] .lavini-progress-fill {
+  width: 55%;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  animation: lavini-progress-light 1.7s ease-in-out infinite alternate;
+}
+@keyframes lavini-progress-light {
+  from { transform: translateX(-30%); }
+  to { transform: translateX(110%); }
+}

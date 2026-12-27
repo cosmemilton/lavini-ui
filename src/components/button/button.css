@@ -1,0 +1,160 @@
+.lavini-button {
+  --lavini-icon-color: currentColor;
+  --lavini-icon-size: 1em;
+  --lavini-btn-height: var(--lavini-control-md);
+  --lavini-btn-padding: 1.5rem;
+  --lavini-btn-icon: 1.26em;
+  --lavini-btn-ink: var(--lavini-plum-strong);
+  --lavini-btn-soft: var(--lavini-tint);
+  --lavini-btn-border: var(--lavini-line-control);
+  --lavini-btn-fill: var(--lavini-action);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  min-block-size: var(--lavini-btn-height);
+  max-inline-size: 100%;
+  padding: .25rem var(--lavini-btn-padding);
+  border: 1px solid transparent;
+  border-radius: var(--lavini-radius-button, var(--lavini-radius-pill));
+  background: transparent;
+  color: var(--lavini-btn-ink);
+  font: 700 var(--lavini-text-md) / 1.3 var(--lavini-font-sans);
+  letter-spacing: -.015em;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--lavini-fast), transform var(--lavini-fast) var(--lavini-ease), border-color var(--lavini-fast);
+}
+.lavini-button[data-size='sm'] {
+  --lavini-btn-height: var(--lavini-control-sm);
+  --lavini-btn-padding: 1rem;
+  font-size: var(--lavini-text-sm);
+}
+.lavini-button[data-size='lg'] {
+  --lavini-btn-height: var(--lavini-control-lg);
+  --lavini-btn-padding: 2rem;
+  font-size: var(--lavini-text-lg);
+}
+.lavini-button[data-tone='danger'] {
+  --lavini-btn-ink: var(--lavini-danger-ink);
+  --lavini-btn-soft: var(--lavini-danger-soft);
+  --lavini-btn-border: var(--lavini-danger-line);
+  --lavini-btn-fill: var(--lavini-danger-fill);
+}
+.lavini-button[data-tone='success'] {
+  --lavini-btn-ink: var(--lavini-success-ink);
+  --lavini-btn-soft: var(--lavini-success-soft);
+  --lavini-btn-border: var(--lavini-success-line);
+  --lavini-btn-fill: var(--lavini-success-fill);
+}
+.lavini-button[data-tone='warning'] {
+  --lavini-btn-ink: var(--lavini-warning-ink);
+  --lavini-btn-soft: var(--lavini-warning-soft);
+  --lavini-btn-border: var(--lavini-warning-line);
+  --lavini-btn-fill: var(--lavini-warning-fill);
+}
+.lavini-button[data-tone='info'] {
+  --lavini-btn-ink: var(--lavini-info-ink);
+  --lavini-btn-soft: var(--lavini-info-soft);
+  --lavini-btn-border: var(--lavini-info-line);
+  --lavini-btn-fill: var(--lavini-info-fill);
+}
+.lavini-button:is([data-tone='neutral'], [data-tone='secondary']) {
+  --lavini-btn-ink: var(--lavini-neutral-ink);
+  --lavini-btn-soft: var(--lavini-neutral-soft);
+  --lavini-btn-border: var(--lavini-neutral-line);
+  --lavini-btn-fill: var(--lavini-neutral-fill);
+}
+.lavini-button[data-full-width] { inline-size: 100%; }
+.lavini-button[data-shape='pill'] { border-radius: var(--lavini-radius-pill); }
+.lavini-button:is([data-icon-only], [data-shape='square'], [data-shape='circle']) {
+  inline-size: var(--lavini-btn-height);
+  padding-inline: 0;
+}
+.lavini-button[data-shape='circle'] { border-radius: 50%; }
+.lavini-button[data-arrow] {
+  padding-inline-end: .3rem;
+  padding-inline-start: calc(var(--lavini-btn-padding) * .88);
+}
+.lavini-button > .lavini-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62em;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lavini-button :is(.lavini-button-icon, .lavini-button-end),
+.lavini-button[data-icon-only] .lavini-button-content {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-size: var(--lavini-btn-icon);
+}
+.lavini-button[data-icon-only] .lavini-button-icon { font-size: inherit; }
+.lavini-button :is(.lavini-button-icon, .lavini-button-end, .lavini-button-content) > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  stroke-width: 1.75;
+}
+.lavini-button[data-arrow] .lavini-button-end {
+  inline-size: calc(var(--lavini-btn-height) - .7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lavini-btn-soft);
+  transition: transform var(--lavini-fast) var(--lavini-ease);
+}
+.lavini-button-spinner { position: absolute; inset: 0; margin: auto; }
+.lavini-button[data-loading] .lavini-button-spinner { width: 1.6em; height: 1.6em; }
+.lavini-button[data-variant='secondary'] {
+  background: var(--lavini-glass);
+  border-color: var(--lavini-btn-border);
+  box-shadow: inset 0 1px 1px var(--lavini-highlight);
+}
+.lavini-button[data-variant='soft'] { background: var(--lavini-btn-soft); }
+.lavini-button[data-variant='ghost']:not([data-icon-only]) { padding-inline-start: .75em; }
+.lavini-button[data-variant='ghost']:not([data-icon-only], [data-arrow]) { padding-inline-end: .75em; }
+.lavini-button:is([data-variant='primary'], [data-active]) {
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-btn-fill) border-box;
+  border-color: transparent;
+  box-shadow: var(--lavini-shadow-action);
+}
+.lavini-button[data-active]:not([data-loading])::after {
+  position: absolute;
+  inset-block-end: .2em;
+  inline-size: min(28%, 1.7em);
+  block-size: 2px;
+  border-radius: var(--lavini-radius-pill);
+  background: currentColor;
+  content: '';
+}
+.lavini-button:is([data-variant='primary'], [data-active])[data-arrow] .lavini-button-end {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.lavini-button[data-variant='soft']:not([data-active])[data-arrow] .lavini-button-end {
+  background: var(--lavini-glass);
+}
+@media (hover: hover) {
+  .lavini-button:enabled:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--lavini-shadow-pill);
+  }
+  .lavini-button[data-variant='ghost']:enabled:not([data-active]):hover { background: var(--lavini-btn-soft); }
+  .lavini-button:is([data-tone='default'], [data-tone='primary']):enabled:hover {
+    --lavini-btn-fill: var(--lavini-action-hover);
+  }
+  .lavini-button[data-arrow]:enabled:hover .lavini-button-end { transform: translateX(2px); }
+}
+.lavini-button:enabled:active {
+  box-shadow: var(--lavini-shadow-press);
+  transform: scale(.98);
+}
+.lavini-button:disabled { cursor: not-allowed; }
+.lavini-button:disabled:not([data-loading]) { opacity: .64; box-shadow: none; }
+.lavini-button[data-loading] { cursor: progress; }
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-button[data-size] { --lavini-btn-height: max(44px, var(--lavini-control-md)); }
+  .lavini-button[data-size='lg'] { --lavini-btn-height: max(44px, var(--lavini-control-lg)); }
+  .lavini-button[data-size='sm'] { --lavini-btn-height: max(44px, var(--lavini-control-sm)); }
+}

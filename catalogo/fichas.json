@@ -1,0 +1,1272 @@
+[
+ {
+  "n": 1,
+  "slug": "accordion",
+  "nome": "LaviniAccordion",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Lista de seções expansivas para perguntas frequentes, filtros e detalhes progressivos.",
+  "ideia": "Cartões-pílula com número em Cormorant ou azulejo, título e círculo com mais que gira para fechar. Aberto fica lilás e um galho leva do número ao texto."
+ },
+ {
+  "n": 2,
+  "slug": "alert",
+  "nome": "LaviniAlert",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Mensagem contextual com tom semântico, ação opcional e modo descartável.",
+  "ideia": "Superfície no tom suave com azulejo grande, título Cormorant e onda do próprio tom no canto direito. Ação e fechar. Sem tarja lateral."
+ },
+ {
+  "n": 3,
+  "slug": "alert-dialog",
+  "nome": "LaviniAlertDialog",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Confirmação acionada por trigger render-prop para ações destrutivas ou sensíveis.",
+  "ideia": "Painel estreito com um azulejo vinho apoiado metade para fora da borda superior, pergunta em Cormorant e saída segura em destaque."
+ },
+ {
+  "n": 4,
+  "slug": "app-shell",
+  "nome": "LaviniAppShell",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Casca de aplicação com sidebar, topbar e área principal responsiva.",
+  "ideia": "Aplicação inteira: cabeçalho em pílula flutuante, lateral em vidro e conteúdo sobre o fundo com fitas. No celular a lateral vira gaveta."
+ },
+ {
+  "n": 5,
+  "slug": "aspect-ratio",
+  "nome": "LaviniAspectRatio",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "estrutura",
+  "proposito": "Container de proporção fixa para mídia, gráficos e previews.",
+  "ideia": "Foto embutida com raio concêntrico e etiqueta da proporção no canto. Exemplo com 1:1, 4:3, 16:9 e 21:9 alinhadas como contato de fotógrafo."
+ },
+ {
+  "n": 6,
+  "slug": "avatar",
+  "nome": "LaviniAvatar",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Avatar com imagem, fallback e tamanhos padronizados.",
+  "ideia": "Retrato com anel duplo branco e lilás; sem foto, iniciais em Cormorant sobre lilás; presença com forma própria; grupo sobreposto com o resto em número."
+ },
+ {
+  "n": 7,
+  "slug": "badge",
+  "nome": "LaviniBadge",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Marcador compacto para status, categorias e contadores leves.",
+  "ideia": "Etiqueta-pílula cheia em lilás ou só com contorno, ponto de tom, ícone à esquerda e contador redondo em Cormorant. Nunca quebra linha."
+ },
+ {
+  "n": 8,
+  "slug": "bar-chart",
+  "nome": "LaviniBarChart",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Gráfico de barras simples para comparações rápidas.",
+  "ideia": "Hastes com topo arredondado e degradê orquídea para ameixa, base em fio, valor em Cormorant sobre a maior. Vertical e horizontal."
+ },
+ {
+  "n": 9,
+  "slug": "box",
+  "nome": "LaviniBox",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Container polimórfico com superfície, borda, espaçamento e dimensões.",
+  "ideia": "Superfície que muda de peso: nenhuma, vidro, lilás ou ameixa profundo com fita. O exemplo mostra os quatro pesos lado a lado com o mesmo conteúdo."
+ },
+ {
+  "n": 10,
+  "slug": "breadcrumb",
+  "nome": "LaviniBreadcrumb",
+  "categoria": "Ações & navegação",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Trilha hierárquica com adaptador de link opcional.",
+  "ideia": "Caminho com divisas finas; a página atual em Cormorant itálico; os níveis do meio dobram em reticências que abrem menu."
+ },
+ {
+  "n": 11,
+  "slug": "button",
+  "nome": "LaviniButton",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "base",
+  "proposito": "Botão de ação com variantes, tons, tamanhos, ícones e loading.",
+  "ideia": "Pílula. Principal em ameixa com luz de orquídea; secundário em vidro com contorno; suave em lilás; discreto só texto. Seta opcional dentro de um círculo. Carregando: flor acende pétala por pétala sem mudar a largura."
+ },
+ {
+  "n": 12,
+  "slug": "button-group",
+  "nome": "LaviniButtonGroup",
+  "categoria": "Ações & navegação",
+  "entrada": "server",
+  "lote": "acoes",
+  "proposito": "Agrupa botões em orientação horizontal ou vertical.",
+  "ideia": "Cápsula única dividida por fios, na horizontal ou na vertical, com raio só nas pontas e item escolhido em lilás."
+ },
+ {
+  "n": 13,
+  "slug": "calendar",
+  "nome": "LaviniCalendar",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Calendário mensal com seleção de data.",
+  "ideia": "Mês em Cormorant itálico grande, dias em círculo, hoje com fio embaixo, escolhido em ameixa, intervalo como fita lilás contínua e pontos de evento."
+ },
+ {
+  "n": 14,
+  "slug": "canvas",
+  "nome": "LaviniCanvas",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Superfície para previews, diagramas e configuradores, com dimensões controladas.",
+  "ideia": "Mesa de trabalho com fundo de pétalas miúdas, grade fina ou liso, e folha central com sombra ameixa."
+ },
+ {
+  "n": 15,
+  "slug": "card",
+  "nome": "LaviniCard",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Superfície flexível para agrupar conteúdo, cabeçalho, rodapé e cover.",
+  "ideia": "Vidro com foto embutida em raio concêntrico, etiquetas, título Cormorant e círculo-seta. Versões: vertical, horizontal como a lista do blog, capa com foto sob véu ameixa e profundo com fita."
+ },
+ {
+  "n": 16,
+  "slug": "carousel",
+  "nome": "LaviniCarousel",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Carrossel de cards ou mídia com controles e dots opcionais.",
+  "ideia": "Cartão central inteiro e vizinhos espiando nas laterais, menores e apagados. Marcadores viram cápsula no atual. Setas em círculo."
+ },
+ {
+  "n": 17,
+  "slug": "chart-frame",
+  "nome": "LaviniChartFrame",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "dados",
+  "proposito": "Frame comum para gráficos com título, legenda, loading, vazio e fallback tabular.",
+  "ideia": "Folha de gráfico: título Cormorant, legenda em etiquetas, dica do dado principal e troca entre gráfico e tabela. Vazio, carregando e erro desenhados."
+ },
+ {
+  "n": 18,
+  "slug": "checkbox",
+  "nome": "LaviniCheckbox",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Checkbox com label, descrição e apresentações compactas.",
+  "ideia": "Quadradinho de canto suave que enche de ameixa com o visto desenhado; três estados; versão em pílula compacta e em linha com descrição."
+ },
+ {
+  "n": 19,
+  "slug": "choice-card",
+  "nome": "LaviniChoiceCard",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Cartão de escolha (rádio ou checkbox) com título, descrição, ícone e slot de destaque.",
+  "ideia": "Cartão de vidro com azulejo, título Cormorant e descrição; escolhido ganha contorno ameixa, fundo lilás e flor no canto. Etiqueta de destaque montada na borda."
+ },
+ {
+  "n": 20,
+  "slug": "choice-card-group",
+  "nome": "LaviniChoiceCardGroup",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Agrupa cartões de escolha com legenda e composição de opções.",
+  "ideia": "Legenda com fio e grade que se ajusta; os cartões têm a mesma altura e navegam por setas."
+ },
+ {
+  "n": 21,
+  "slug": "code-block",
+  "nome": "LaviniCodeBlock",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Bloco de código com linguagem, modo inline e botão de copiar.",
+  "ideia": "Folha ameixa escura com linguagem em versalete, nome do arquivo e copiar em círculo; cores de sintaxe em orquídea, ouro e verde-água; em linha, etiqueta lilás."
+ },
+ {
+  "n": 22,
+  "slug": "col",
+  "nome": "LaviniCol",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Composição vertical responsiva.",
+  "ideia": "Coluna responsiva com largura e respiro próprios. Exemplo como coluna de jornal com capitular em Cormorant."
+ },
+ {
+  "n": 23,
+  "slug": "collapsible",
+  "nome": "LaviniCollapsible",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Área expansível com trigger customizável.",
+  "ideia": "Gatilho livre e conteúdo que se desenrola com um fio crescendo à esquerda na mesma velocidade."
+ },
+ {
+  "n": 24,
+  "slug": "combobox",
+  "nome": "LaviniCombobox",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Seleção pesquisável com item, descrição e estado vazio.",
+  "ideia": "Digita e filtra; trecho encontrado em itálico ameixa; vazio com galho pequeno e sugestão de criar."
+ },
+ {
+  "n": 25,
+  "slug": "combobox-multi",
+  "nome": "LaviniComboboxMulti",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Combobox de seleção múltipla: filtro digitado com checkbox, sem fechar a lista.",
+  "ideia": "Escolhidos viram etiquetas dentro da própria pílula, que cresce em linhas; lista com caixas que não fecha."
+ },
+ {
+  "n": 26,
+  "slug": "command",
+  "nome": "LaviniCommand",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Paleta de comandos com trigger, busca, atalhos e itens.",
+  "ideia": "Paleta com busca grande em Cormorant itálico, grupos em versalete, item atual em lilás com círculo-seta e rodapé com as teclas."
+ },
+ {
+  "n": 27,
+  "slug": "comparison-line-chart",
+  "nome": "LaviniComparisonLineChart",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Compare séries em dois eixos, com curvas, legenda e tabela acessível.",
+  "ideia": "Dois canteiros empilhados com o mesmo eixo de tempo, cada série com sua escala, e um único cursor que lê os dois. Contínua e tracejada. Sem eixo duplo sobreposto."
+ },
+ {
+  "n": 28,
+  "slug": "confirm-dialog",
+  "nome": "LaviniConfirmDialog",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Diálogo controlado para confirmações com estado de submissão.",
+  "ideia": "Ícone à esquerda e texto à direita, resumo do que vai acontecer em uma ficha, botão com flor enquanto envia e campos travados."
+ },
+ {
+  "n": 29,
+  "slug": "container",
+  "nome": "LaviniContainer",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Limita a largura e organiza a superfície do conteúdo.",
+  "ideia": "Largura máxima com réguas: fios verticais nas margens e a medida em versalete no topo, visíveis só no exemplo."
+ },
+ {
+  "n": 30,
+  "slug": "context-menu",
+  "nome": "LaviniContextMenu",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Menu contextual aberto por clique secundário.",
+  "ideia": "Nasce no ponto do clique com um botão de flor marcando a origem. Mesmos itens do menu, com ação perigosa em vinho."
+ },
+ {
+  "n": 31,
+  "slug": "data-table",
+  "nome": "LaviniDataTable",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Tabela com ordenação, paginação, toolbar, empty state e painel de detalhe.",
+  "ideia": "Tabela em folha única com ordenar, paginar, barra, vazio e painel de detalhe que abre preso por galho à linha."
+ },
+ {
+  "n": 32,
+  "slug": "data-table-actions",
+  "nome": "LaviniDataTableActions",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Área de ações composta com a tabela de dados.",
+  "ideia": "Barra em ameixa profundo que surge sobre a base da tabela com a contagem e as ações da seleção; em repouso, ações da tabela em pílulas."
+ },
+ {
+  "n": 33,
+  "slug": "dialog",
+  "nome": "LaviniDialog",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "base",
+  "proposito": "Modal acessível com foco preso, scroll lock, tamanhos e rodapé.",
+  "ideia": "Painel sólido de raio grande com contorno branco fino, véu ameixa desfocado, etiqueta com fio, título Cormorant e fechar em círculo lilás. Opção de faixa de arte à esquerda, como a tela de entrar. No celular sobe da base."
+ },
+ {
+  "n": 34,
+  "slug": "disclosure",
+  "nome": "LaviniDisclosure",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Seção expansível nativa com título, metadados e conteúdo persistente.",
+  "ideia": "Título, dado à direita e círculo com divisa que gira. Aberto, um galho desce do círculo e abraça o conteúdo. Nativo, sem script."
+ },
+ {
+  "n": 35,
+  "slug": "donut-chart",
+  "nome": "LaviniDonutChart",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "dados",
+  "proposito": "Distribuição por categoria em anel, com total central e legenda opcional.",
+  "ideia": "Anel de segmentos com pontas redondas e respiro entre eles, total em Cormorant no centro e legenda com valor e porcentagem."
+ },
+ {
+  "n": 36,
+  "slug": "drawer",
+  "nome": "LaviniDrawer",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Painel lateral ou inferior para detalhes e edições contextuais.",
+  "ideia": "Gaveta solta das bordas da janela por um recuo, com raio grande nos quatro cantos; lateral ou inferior com puxador; rodapé fixo."
+ },
+ {
+  "n": 37,
+  "slug": "dropdown-menu",
+  "nome": "LaviniDropdownMenu",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Menu ancorado com itens, separadores, atalhos e alinhamento.",
+  "ideia": "Painel sólido com itens em pílula, ícone ameixa, atalho em tecla e grupos por fio com versalete. Itens de marcar com flor e submenu."
+ },
+ {
+  "n": 38,
+  "slug": "empty",
+  "nome": "LaviniEmpty",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Estado vazio com título, descrição, ícone e ação opcional.",
+  "ideia": "Ilustração em traço: galho com pétalas caindo em lilás. Título Cormorant, frase curta e uma ação."
+ },
+ {
+  "n": 39,
+  "slug": "field",
+  "nome": "LaviniField",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Wrapper de campo com label, dica, descrição, erro e densidade.",
+  "ideia": "Rótulo em Manrope 650 e, na mesma linha à direita, a dica em itálico Cormorant. Erro abaixo com pétala vinho e texto, sem deslocar o que vem depois quando possível."
+ },
+ {
+  "n": 40,
+  "slug": "file-upload",
+  "nome": "LaviniFileUpload",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Envio de arquivos com arrastar-e-soltar, preview, validação e callback onUpload.",
+  "ideia": "Área com contorno tracejado em curva de pétala e ícone que levanta ao arrastar; arquivos em linhas com miniatura, progresso e erro."
+ },
+ {
+  "n": 41,
+  "slug": "filter-bar",
+  "nome": "LaviniFilterBar",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Barra de filtros e controles de uma listagem.",
+  "ideia": "Filtros em pílula, o ativo em ameixa com contador; busca em pílula com botão embutido; resumo do que está filtrado e limpar."
+ },
+ {
+  "n": 42,
+  "slug": "form",
+  "nome": "LaviniForm",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Estrutura de formulário com título, descrição, grid e barra de ações.",
+  "ideia": "Folha grande como a tela de entrar: etiqueta com fio, título Cormorant, grade de duas colunas e ações na base; arte opcional ao lado."
+ },
+ {
+  "n": 43,
+  "slug": "form-actions",
+  "nome": "LaviniFormActions",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Ações de cancelar e enviar vinculadas ao formulário pelo identificador.",
+  "ideia": "Barra em cápsula com cancelar discreto e enviar em ameixa, ligada ao formulário pelo id; pode grudar na base."
+ },
+ {
+  "n": 44,
+  "slug": "frame",
+  "nome": "LaviniFrame",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Frame acessível com dimensões e borda fornecidas pela biblioteca.",
+  "ideia": "Documento emoldurado como quadro: margem leitosa larga, filete interno e plaqueta com o título em versalete embaixo."
+ },
+ {
+  "n": 45,
+  "slug": "gallery",
+  "nome": "LaviniGallery",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Grade de miniaturas com lightbox em tela cheia: teclado, miniaturas e legendas.",
+  "ideia": "Mosaico com a primeira foto maior, legenda que sobe do rodapé da foto e abertura em tela cheia."
+ },
+ {
+  "n": 46,
+  "slug": "gauge",
+  "nome": "LaviniGauge",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "dados",
+  "proposito": "Progresso radial / donut com tom, faixa, arco parcial e valor central.",
+  "ideia": "Arco com marcas finas como estames, preenchido em ameixa, ponteiro de flor na ponta e valor central em Cormorant."
+ },
+ {
+  "n": 47,
+  "slug": "grid",
+  "nome": "LaviniGrid",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Item responsivo com spans e tamanho no grid.",
+  "ideia": "Item com tamanhos por faixa de tela. Exemplo em mosaico de fotos e azulejos lilás, estilo mural de feira de ciências."
+ },
+ {
+  "n": 48,
+  "slug": "grid-container",
+  "nome": "LaviniGridContainer",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Grid responsivo com API curta container/size, auto-fit/auto-fill, templates e spans por breakpoint.",
+  "ideia": "Grade de 12 colunas ou de encaixe automático. Exemplo com as colunas desenhadas ao fundo em lilás bem claro."
+ },
+ {
+  "n": 49,
+  "slug": "hover-card",
+  "nome": "LaviniHoverCard",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Cartão de detalhe acionado por hover/foco.",
+  "ideia": "Cartão de prévia com foto no topo, assunto, resumo e autoria, ligado ao texto por haste."
+ },
+ {
+  "n": 50,
+  "slug": "icon",
+  "nome": "LaviniIcon",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Gateway para Iconify, usando nomes de ícones de 150+ bibliotecas.",
+  "ideia": "Traço de 1.75 em ameixa. Opção de sombra: uma pétala lilás deslocada atrás do ícone, no canto inferior direito. Enquanto o ícone carrega, uma flor apagada guarda o lugar."
+ },
+ {
+  "n": 51,
+  "slug": "icon-badge",
+  "nome": "LaviniIconBadge",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Badge circular para destacar um ícone ou símbolo curto.",
+  "ideia": "Três silhuetas para o fundo do símbolo: azulejo, círculo e corola de cinco pétalas. Tons semânticos e contador pequeno encaixado na borda."
+ },
+ {
+  "n": 52,
+  "slug": "input",
+  "nome": "LaviniInput",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "base",
+  "proposito": "Input com label, ajuda, erro, sucesso, adornos e modo numérico.",
+  "ideia": "Pílula leitosa com luz interna, ícone ameixa e foco com contorno orquídea e halo lilás. Modo numérico com círculos de menos e mais nas pontas. Senha com olho."
+ },
+ {
+  "n": 53,
+  "slug": "input-group",
+  "nome": "LaviniInputGroup",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Moldura para agrupar input com prefixo e sufixo.",
+  "ideia": "Uma pílula com prefixo e sufixo separados por fio vertical e botão embutido com recuo, igual à busca do blog."
+ },
+ {
+  "n": 54,
+  "slug": "input-otp",
+  "nome": "LaviniInputOTP",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Entrada segmentada para códigos curtos.",
+  "ideia": "Casas em azulejo com dígito grande em Cormorant, fio sob a casa atual e traço curto entre grupos. Aceita colar."
+ },
+ {
+  "n": 55,
+  "slug": "inspector",
+  "nome": "LaviniInspector",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Painel compacto para opções, propriedades e configurações.",
+  "ideia": "Propriedades em linhas rótulo e controle, seções abertas por fio com versalete, controles pequenos e alinhados na mesma coluna."
+ },
+ {
+  "n": 56,
+  "slug": "item",
+  "nome": "LaviniItem",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "conteudo",
+  "proposito": "Linha de item com título, descrição e metadado.",
+  "ideia": "Linha com azulejo ou foto, título, descrição, dado e círculo-seta. Em grupo, uma folha só com fios."
+ },
+ {
+  "n": 57,
+  "slug": "kbd",
+  "nome": "LaviniKbd",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "conteudo",
+  "proposito": "Representa teclas e atalhos de teclado.",
+  "ideia": "Tecla leitosa com base lilás mais grossa e letra em Manrope; combinações unidas por um mais discreto."
+ },
+ {
+  "n": 58,
+  "slug": "label",
+  "nome": "LaviniLabel",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Label acessível com indicador opcional.",
+  "ideia": "Rótulo com florzinha no lugar do asterisco para obrigatório e \"opcional\" em itálico Cormorant."
+ },
+ {
+  "n": 59,
+  "slug": "lightbox",
+  "nome": "LaviniLightbox",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Visualização ampliada de mídia com navegação e legendas.",
+  "ideia": "Sala escura ameixa: foto com filete claro, legenda em Cormorant itálico, tira de miniaturas e contador."
+ },
+ {
+  "n": 60,
+  "slug": "line-chart",
+  "nome": "LaviniLineChart",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Gráfico de linha simples para tendências.",
+  "ideia": "Curva ameixa de 2px com área lilás que se desfaz, último ponto como botão de flor com valor em bolha, cursor em fio."
+ },
+ {
+  "n": 61,
+  "slug": "link",
+  "nome": "LaviniLink",
+  "categoria": "Ações & navegação",
+  "entrada": "server",
+  "lote": "acoes",
+  "proposito": "Link com variantes, tons e adaptador para roteadores.",
+  "ideia": "Fio que nasce da esquerda ao passar o cursor. Versões no texto, avulso com seta e discreto. Externo com ícone e aviso para leitor de tela."
+ },
+ {
+  "n": 62,
+  "slug": "list-panel",
+  "nome": "LaviniListPanel",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Painel de listagem com cabeçalho, filtros responsivos e espaço para a tabela.",
+  "ideia": "Título Cormorant com o total ao lado em itálico, filtros logo abaixo e tabela sem moldura extra: tudo na mesma folha."
+ },
+ {
+  "n": 63,
+  "slug": "log-view",
+  "nome": "LaviniLogView",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Bloco de log de execução com estado por linha, rolagem automática e anúncio opcional.",
+  "ideia": "Folha ameixa escura com linhas em mono, hora apagada, símbolo por estado e cápsula \"ir para o fim\" quando se sobe a rolagem."
+ },
+ {
+  "n": 64,
+  "slug": "map",
+  "nome": "LaviniMap",
+  "categoria": "Dados & visualização",
+  "entrada": "map",
+  "lote": "dados",
+  "proposito": "Mapa Leaflet com markers tonais, popups React, picker de coordenada e tiles compatíveis com dark mode.",
+  "ideia": "Leaflet com alfinetes em gota de pétala por tom, balão leitoso, controles em círculos, ladrilhos tingidos de lilás e filtro no escuro. Escolha de coordenada."
+ },
+ {
+  "n": 65,
+  "slug": "mega-menu",
+  "nome": "LaviniMegaMenu",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Navegação com painéis ancorados, grupos em colunas, descrições, ícones e suporte a teclado.",
+  "ideia": "Painel largo com colunas tituladas em versalete, itens com azulejo e descrição, e à direita um destaque com foto sob véu ameixa."
+ },
+ {
+  "n": 66,
+  "slug": "mega-menu-search",
+  "nome": "LaviniMegaMenuSearch",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Campo de pesquisa real com sugestões agrupadas em um painel ancorado e seleção por teclado.",
+  "ideia": "A pílula de busca do blog, que se abre em painel com sugestões agrupadas; o trecho encontrado fica em itálico ameixa. Teclado completo."
+ },
+ {
+  "n": 67,
+  "slug": "menubar",
+  "nome": "LaviniMenubar",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Barra horizontal de itens de menu com ação trailing.",
+  "ideia": "Cápsula com menus que abrem em painel sólido; passar de um menu ao outro com as setas; ação em pílula na ponta."
+ },
+ {
+  "n": 68,
+  "slug": "metric-card",
+  "nome": "LaviniMetricCard",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "dados",
+  "proposito": "Card de KPI com valor, tendência, tom e acento.",
+  "ideia": "Etiqueta em versalete, número enorme em Cormorant, tendência em pílula com seta e minigráfico na base; versão ameixa profundo com fita."
+ },
+ {
+  "n": 69,
+  "slug": "metric-grid",
+  "nome": "LaviniMetricGrid",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Grade responsiva com nome acessível para agrupar indicadores.",
+  "ideia": "Uma única folha de vidro dividida por fios verticais em vez de vários cartões, com nome do grupo em versalete."
+ },
+ {
+  "n": 70,
+  "slug": "multi-select",
+  "nome": "LaviniMultiSelect",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Seleção múltipla compacta com dropdown.",
+  "ideia": "Compacto: o gatilho resume em \"3 de 8\" com um anel de proporção; painel com marcar todos e limpar."
+ },
+ {
+  "n": 71,
+  "slug": "native-input",
+  "nome": "LaviniNativeInput",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Campo nativo com rótulo associado e validação do navegador.",
+  "ideia": "Campo nativo com rótulo dentro da folha, acima do valor, e mensagem do navegador com estilo da casa. Data, hora, número."
+ },
+ {
+  "n": 72,
+  "slug": "native-select",
+  "nome": "LaviniNativeSelect",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Seleção nativa com rótulo, opções e envio em formulários.",
+  "ideia": "Seleção nativa em pílula com divisa dentro de círculo lilás e rótulo ligado."
+ },
+ {
+  "n": 73,
+  "slug": "navigation-menu",
+  "nome": "LaviniNavigationMenu",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Menu de navegação horizontal com item ativo.",
+  "ideia": "Texto com fio de 3px que desliza de um item ao outro. Versões simples e com contador."
+ },
+ {
+  "n": 74,
+  "slug": "option-row",
+  "nome": "LaviniOptionRow",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Linha de preferência com título, descrição e switch — ou outro controle no lugar dele.",
+  "ideia": "Preferências em uma folha só com fios entre as linhas; título, explicação e chave alinhada à direita, ou outro controle."
+ },
+ {
+  "n": 75,
+  "slug": "page",
+  "nome": "LaviniPage",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Container de página com padding, gap, largura máxima e scroll.",
+  "ideia": "Fundo do blog com fitas opcionais, largura e recuo prontos. Exemplo com página de artigos reduzida."
+ },
+ {
+  "n": 76,
+  "slug": "page-header",
+  "nome": "LaviniPageHeader",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Cabeçalho de página com título, descrição, meta, ícone e ações.",
+  "ideia": "Título Cormorant enorme com palavra em itálico, etiqueta com fio, descrição, dados e ações à direita, alinhadas pela base do título."
+ },
+ {
+  "n": 77,
+  "slug": "pagination",
+  "nome": "LaviniPagination",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Paginação em modo completo ou compacto.",
+  "ideia": "Números em Cormorant, atual em círculo ameixa, setas em círculos lilás nas pontas. Compacta: cápsula \"3 de 12\"."
+ },
+ {
+  "n": 78,
+  "slug": "panel",
+  "nome": "LaviniPanel",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Painel com título acessível, ícone, ações e rodapé.",
+  "ideia": "Painel com azulejo e título na mesma linha, corpo respirado e rodapé em lilás bem claro com o raio do painel."
+ },
+ {
+  "n": 79,
+  "slug": "password-strength",
+  "nome": "LaviniPasswordStrength",
+  "categoria": "Formulários",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Medidor de força de senha com estimador puro, rótulo de nível e dicas do que falta.",
+  "ideia": "Flor de cinco pétalas que abre conforme a senha melhora, nível em Cormorant e lista do que falta com vistos."
+ },
+ {
+  "n": 80,
+  "slug": "popover",
+  "nome": "LaviniPopover",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "base",
+  "proposito": "Conteúdo flutuante ancorado a um trigger.",
+  "ideia": "Painel sólido ligado ao gatilho por uma haste: linha curva curta com um botão de flor na ponta, no lugar do triângulo."
+ },
+ {
+  "n": 81,
+  "slug": "portal",
+  "nome": "LaviniPortal",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "base",
+  "proposito": "Renderização em document.body e painel posicionado em cantos da viewport.",
+  "ideia": "Cápsula encaixada em um dos seis cantos da janela, com recuo e fio de identificação. O exemplo mostra o canto escolhido em um mapa da janela."
+ },
+ {
+  "n": 82,
+  "slug": "portal-panel",
+  "nome": "LaviniPortalPanel",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Painel para conteúdo renderizado fora da árvore local.",
+  "ideia": "Painel de ajuda encaixado no canto, com cabeçalho em ameixa, conteúdo e campo; recolhe em uma cápsula."
+ },
+ {
+  "n": 83,
+  "slug": "progress",
+  "nome": "LaviniProgress",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Barra de progresso nativa estilizada.",
+  "ideia": "Trilho lilás com preenchimento ameixa e uma florzinha na ponta que acompanha o avanço; valor em Cormorant. Indeterminado: luz que corre."
+ },
+ {
+  "n": 84,
+  "slug": "progress-modal",
+  "nome": "LaviniProgressModal",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Modal de progresso com passos, status e barra agregada.",
+  "ideia": "Etapas ao longo de um galho: botão fechado, flor abrindo, flor aberta com visto, pétala vinho para falha. Barra geral e tempo no topo."
+ },
+ {
+  "n": 85,
+  "slug": "qr-code",
+  "nome": "LaviniQrCode",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "QR Code em SVG para compartilhar uma URL completa ou texto, gerado localmente.",
+  "ideia": "Módulos arredondados em ameixa sobre folha leitosa, olhos com raio, centro livre para uma flor e ações de copiar e baixar. Precisa ler no celular."
+ },
+ {
+  "n": 86,
+  "slug": "radio-group",
+  "nome": "LaviniRadioGroup",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Grupo de opções mutuamente exclusivas.",
+  "ideia": "O marcado é uma flor que abre dentro do círculo. Versões em lista, em cartão e em linha única."
+ },
+ {
+  "n": 87,
+  "slug": "ratio-bar",
+  "nome": "LaviniRatioBar",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Barra de proporção com segmentos rotulados e alça que divide o espaço entre dois vizinhos.",
+  "ideia": "Peças em cápsula com respiro, nome e valor dentro ou abaixo quando não cabe; alça em pérola entre duas peças com leitura do par."
+ },
+ {
+  "n": 88,
+  "slug": "resizable",
+  "nome": "LaviniResizable",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "estrutura",
+  "proposito": "Painel com largura ajustável por arraste.",
+  "ideia": "Divisa com um puxador em cápsula de três botões de flor. Ao arrastar, a medida aparece em uma etiqueta junto do puxador. Teclado completo."
+ },
+ {
+  "n": 89,
+  "slug": "rich-text-editor",
+  "nome": "LaviniRichTextEditor",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Editor de texto rico zero-dependência (contentEditable) com toolbar e saída em HTML.",
+  "ideia": "Barra em cápsula sobre a folha e texto com a tipografia do blog: títulos Cormorant, citação com fio, listas com pontos de flor."
+ },
+ {
+  "n": 90,
+  "slug": "row",
+  "nome": "LaviniRow",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Alinha conteúdo horizontalmente com gap e quebra de linha.",
+  "ideia": "Linha com alinhamento, espaço e quebra. Exemplo com assinatura de artigo: foto, nome, data e ação alinhados pela linha de base."
+ },
+ {
+  "n": 91,
+  "slug": "scheduler",
+  "nome": "LaviniScheduler",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "dados",
+  "proposito": "Agenda em visões dia/semana com eventos sobrepostos, slots clicáveis, toolbar e linha do horário atual.",
+  "ideia": "Agenda com horas em Cormorant, eventos em blocos tingidos com raio, sobrepostos lado a lado, linha do agora em fio ameixa com botão de flor. Dia e semana."
+ },
+ {
+  "n": 92,
+  "slug": "scroll-area",
+  "nome": "LaviniScrollArea",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "estrutura",
+  "proposito": "Área com altura controlada para conteúdo rolável.",
+  "ideia": "Barra fina em ameixa dentro de trilho lilás e bordas que se desfazem no fundo quando há mais conteúdo."
+ },
+ {
+  "n": 93,
+  "slug": "section-header",
+  "nome": "LaviniSectionHeader",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Cabeçalho de seção com descrição, ações, borda e padding.",
+  "ideia": "Fio com versalete como o do blog; versão com título Cormorant e descrição; ações discretas na ponta."
+ },
+ {
+  "n": 94,
+  "slug": "select",
+  "nome": "LaviniSelect",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Select customizado com label, estados, adornos, clear e ícones opcionais.",
+  "ideia": "Pílula com círculo-divisa; painel sólido com itens em pílula, ícone, descrição e flor no escolhido; limpar e estados."
+ },
+ {
+  "n": 95,
+  "slug": "separator",
+  "nome": "LaviniSeparator",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Separador horizontal ou vertical com espaçamento e comprimento.",
+  "ideia": "Fio simples, fio com texto no meio, galho levemente curvo com botão de flor no centro e fio vertical como o do rodapé."
+ },
+ {
+  "n": 96,
+  "slug": "sidebar",
+  "nome": "LaviniSidebar",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Layout de navegação lateral com grupos, colapso, marca e rodapé.",
+  "ideia": "Categorias do blog: azulejo mais texto grande, e subitens presos por galho. Item atual em lilás. Recolhida mostra só os azulejos com dica. Versão ameixa profundo com fita."
+ },
+ {
+  "n": 97,
+  "slug": "signal-bars",
+  "nome": "LaviniSignalBars",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "campos",
+  "proposito": "Barras de intensidade (Wi-Fi, qualidade de link) convertendo 0–100 em barras acesas.",
+  "ideia": "Cinco hastes que crescem com a ponta em botão de flor; acesas em ameixa, apagadas em lilás; tom por intensidade."
+ },
+ {
+  "n": 98,
+  "slug": "signal-list",
+  "nome": "LaviniSignalList",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Lista selecionável com cadeado e indicador de sinal, sobre rádios nativos.",
+  "ideia": "Redes em uma folha: nome, cadeado e hastes de sinal; a conectada em lilás com etiqueta. Rádios nativos."
+ },
+ {
+  "n": 99,
+  "slug": "signature-pad",
+  "nome": "LaviniSignaturePad",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Captura de assinatura manuscrita via canvas, com data URL PNG e integração com formulários.",
+  "ideia": "Folha creme com linha de base e a marca x; tinta ameixa com espessura pela velocidade; desfazer e limpar em círculos."
+ },
+ {
+  "n": 100,
+  "slug": "skeleton",
+  "nome": "LaviniSkeleton",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Conteúdo reservado com animação acessível e tamanho configurável.",
+  "ideia": "Silhuetas leitosas com um véu de luz orquídea que cruza todas na mesma direção. Modelos de texto, foto, círculo e cartão de publicação inteiro."
+ },
+ {
+  "n": 101,
+  "slug": "slider",
+  "nome": "LaviniSlider",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "selecao",
+  "proposito": "Controle de faixa sobre <input type=\"range\"> nativo, com marcas, tons e adornos.",
+  "ideia": "Fio grosso com preenchido em ameixa, pérola com miolo de flor, marcas como botões e valor em bolha Cormorant. Faixa nativa por baixo."
+ },
+ {
+  "n": 102,
+  "slug": "split-button",
+  "nome": "LaviniSplitButton",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Botão com dropdown de opções para escolher uma ação ou filtro.",
+  "ideia": "Ação principal com um círculo claro embutido na ponta direita que abre as opções, como o botão dentro da busca do blog."
+ },
+ {
+  "n": 103,
+  "slug": "stack",
+  "nome": "LaviniStack",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Primitivos de composição para alinhar, empilhar e limitar largura.",
+  "ideia": "Pilha com espaço regular e divisor opcional em fio. Exemplo com um cartão de publicação montado de verdade."
+ },
+ {
+  "n": 104,
+  "slug": "status-dot",
+  "nome": "LaviniStatusDot",
+  "categoria": "Feedback & overlays",
+  "entrada": "server",
+  "lote": "acoes",
+  "proposito": "Indicador de status tonal (online/atenção/offline) com tamanhos e halo pulsante.",
+  "ideia": "Ponto com halo que respira em forma de corola suave; três tamanhos, rótulo ao lado e formas distintas por estado, além da cor."
+ },
+ {
+  "n": 105,
+  "slug": "summary-list",
+  "nome": "LaviniSummaryList",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "conteudo",
+  "proposito": "Pares rótulo/valor de uma tela de revisão, em linhas ou empilhados, com tom por item.",
+  "ideia": "Rótulo e valor unidos por uma linha pontilhada, como sumário de livro; versão empilhada em grade; tom por valor."
+ },
+ {
+  "n": 106,
+  "slug": "switch",
+  "nome": "LaviniSwitch",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Alternador booleano com input oculto opcional para formulários.",
+  "ideia": "Trilho lilás que vira ameixa e pérola branca com sombra; no ligado, uma florzinha aparece dentro da pérola. Dois tamanhos."
+ },
+ {
+  "n": 107,
+  "slug": "table",
+  "nome": "LaviniTable",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Tabela semântica com densidade e rolagem responsiva.",
+  "ideia": "Cabeçalho em versalete miúdo, fios finos entre linhas, primeira coluna forte, linha sob o cursor em lilás com pontas arredondadas. Sem zebra."
+ },
+ {
+  "n": 108,
+  "slug": "tabs",
+  "nome": "LaviniTabs",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Abas compostas por Root, List, Trigger e Content.",
+  "ideia": "Três caras: fio que desliza sob o texto, cápsula com o atual em ameixa e trilho vertical como o \"Nesta página\" do blog."
+ },
+ {
+  "n": 109,
+  "slug": "tabs-content",
+  "nome": "LaviniTabsContent",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Conteúdo acessível relacionado a uma aba.",
+  "ideia": "Conteúdo que entra com um leve deslize na direção da aba escolhida e pode ficar montado."
+ },
+ {
+  "n": 110,
+  "slug": "tabs-list",
+  "nome": "LaviniTabsList",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Agrupa gatilhos de navegação das abas.",
+  "ideia": "A régua das abas: rolagem suave quando não cabe, bordas que se desfazem e indicador que desliza."
+ },
+ {
+  "n": 111,
+  "slug": "tabs-trigger",
+  "nome": "LaviniTabsTrigger",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Gatilho de seleção de uma aba.",
+  "ideia": "Gatilho com ícone, contador e estados; o atual ganha peso sem mudar a largura."
+ },
+ {
+  "n": 112,
+  "slug": "text",
+  "nome": "LaviniText",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "base",
+  "proposito": "Tipografia com elemento, tamanho, tom, peso, espaçamento e truncamento.",
+  "ideia": "Papéis prontos: título em Cormorant, corpo em Manrope, etiqueta com fio e versalete, nota. A palavra destacada vira itálico em ameixa. Trunca em uma ou várias linhas."
+ },
+ {
+  "n": 113,
+  "slug": "textarea",
+  "nome": "LaviniTextarea",
+  "categoria": "Formulários",
+  "entrada": "client",
+  "lote": "campos",
+  "proposito": "Área de texto com label, ajuda, erro, sucesso e adornos.",
+  "ideia": "Folha leitosa com raio de cartão, rodapé com contador em Cormorant e adornos; cresce com o texto."
+ },
+ {
+  "n": 114,
+  "slug": "theme-menu",
+  "nome": "LaviniThemeMenu",
+  "categoria": "Tema",
+  "entrada": "theme",
+  "lote": "base",
+  "proposito": "Troca de tema em uma apresentação compacta de menu.",
+  "ideia": "Menu com paisagens em miniatura para dia, noite e sistema, feitas de fitas e lua, com marca de flor no escolhido e densidade logo abaixo."
+ },
+ {
+  "n": 115,
+  "slug": "theme-provider",
+  "nome": "LaviniThemeProvider",
+  "categoria": "Tema",
+  "entrada": "theme",
+  "lote": "base",
+  "proposito": "Provider de tema, densidade e chrome para a aplicação.",
+  "ideia": "Miniaplicativo do blog que muda de dia para noite e de confortável para compacto na hora, mostrando o que cada ajuste alcança."
+ },
+ {
+  "n": 116,
+  "slug": "theme-scope",
+  "nome": "LaviniThemeScope",
+  "categoria": "Tema",
+  "entrada": "theme",
+  "lote": "base",
+  "proposito": "Fronteira de tema que usa as paletas oficiais sem estilos externos.",
+  "ideia": "A mesma composição em duas metades lado a lado, dia e noite, com o fio dividindo as duas."
+ },
+ {
+  "n": 117,
+  "slug": "theme-script",
+  "nome": "LaviniThemeScript",
+  "categoria": "Tema",
+  "entrada": "theme",
+  "lote": "base",
+  "proposito": "Inicializa tema e densidade antes da hidratação para evitar flashes.",
+  "ideia": "Linha do tempo do carregamento em três momentos (HTML, script, hidratação) mostrando que o tema já nasce certo, mais o código para colar."
+ },
+ {
+  "n": 118,
+  "slug": "theme-toggle",
+  "nome": "LaviniThemeToggle",
+  "categoria": "Tema",
+  "entrada": "theme",
+  "lote": "base",
+  "proposito": "Controle de troca de tema com apresentação normal ou compacta.",
+  "ideia": "Chave larga com céu: de dia, sol sobre lilás claro; à noite, lua sobre ameixa com pontos de luz. O botão desliza e se transforma. Compacto: azulejo com o ícone."
+ },
+ {
+  "n": 119,
+  "slug": "timeline",
+  "nome": "LaviniTimeline",
+  "categoria": "Dados & visualização",
+  "entrada": "server",
+  "lote": "conteudo",
+  "proposito": "Linha do tempo / feed de atividade com trilho vertical, marcadores tonais e horários.",
+  "ideia": "Galho vertical com datas em Cormorant itálico à esquerda e cartões à direita; o ramo muda de lado em telas largas quando pedido."
+ },
+ {
+  "n": 120,
+  "slug": "toast-notice",
+  "nome": "LaviniToastNotice",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Dispara uma notificação temporária dentro do provider.",
+  "ideia": "Cápsula com azulejo do tom, título, ação em texto e um fio na base que encolhe até o aviso sair; pausa com o cursor."
+ },
+ {
+  "n": 121,
+  "slug": "toast-provider",
+  "nome": "LaviniToastProvider",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "acoes",
+  "proposito": "Sistema de notificações temporárias com provider e hook.",
+  "ideia": "Pilha no canto com os avisos encaixados um atrás do outro, que se abre ao passar o cursor. Fila, posição e limite."
+ },
+ {
+  "n": 122,
+  "slug": "toolbar",
+  "nome": "LaviniToolbar",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "estrutura",
+  "proposito": "Barra flexível de controles com densidade, wrap e alinhamento.",
+  "ideia": "Cápsula flutuante igual ao cabeçalho do blog, com grupos separados por fio vertical. Densidades, quebra e alinhamento."
+ },
+ {
+  "n": 123,
+  "slug": "topbar",
+  "nome": "LaviniTopbar",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Barra superior com seções start, center e end.",
+  "ideia": "Pílula flutuante com início, centro e fim; marca com azulejo e subtítulo em versalete; item atual com fio."
+ },
+ {
+  "n": 124,
+  "slug": "tree-view",
+  "nome": "LaviniTreeView",
+  "categoria": "Dados & visualização",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Árvore de categorias/permissões com busca, expansão, seleção e drag opcional.",
+  "ideia": "Categorias do blog levadas a sério: cotovelos arredondados, pastas em azulejo, marcação em três estados, busca que realça e arraste opcional."
+ },
+ {
+  "n": 125,
+  "slug": "user-menu",
+  "nome": "LaviniUserMenu",
+  "categoria": "Ações & navegação",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Menu de usuário com avatar, cabeçalho e itens de dropdown.",
+  "ideia": "Gatilho em cápsula com retrato e nome; painel com cabeçalho em ameixa profundo e fita, retrato sobre a borda e itens embaixo."
+ },
+ {
+  "n": 126,
+  "slug": "wizard",
+  "nome": "LaviniWizard",
+  "categoria": "Feedback & overlays",
+  "entrada": "client",
+  "lote": "conteudo",
+  "proposito": "Fluxo em etapas com orientação horizontal ou vertical.",
+  "ideia": "Etapas como botões de flor ao longo do galho: número em Cormorant, atual aberta em contorno, concluída em flor cheia com visto. Horizontal e vertical."
+ },
+ {
+  "n": 127,
+  "slug": "workbench",
+  "nome": "LaviniWorkbench",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Área de trabalho com painel de ferramentas persistente e layout responsivo.",
+  "ideia": "Bancada: cabeçalho e barra em cápsula, folha no centro e inspetor à direita que recolhe sem perder o estado. Empilha no celular."
+ }
+]

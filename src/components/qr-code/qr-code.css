@@ -1,0 +1,51 @@
+.lavini-qr-code {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.lavini-qr-code-paper {
+  max-width: 100%;
+  min-width: 0;
+  padding: .3rem;
+  border-radius: var(--lavini-radius-photo);
+}
+
+.lavini-qr-code-share {
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: .55rem;
+  gap: .7rem;
+  background: var(--lavini-glass);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-card);
+  border-radius: var(--lavini-radius-card);
+}
+
+.lavini-qr-code-caption {
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  padding-block-end: .25rem;
+  min-width: 0;
+  width: 100%;
+  contain: inline-size;
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-sm) / 1.4 var(--lavini-font-sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lavini-qr-code-destination { min-width: 0; }
+.lavini-qr-code-destination strong {
+  display: block;
+  margin-bottom: .18rem;
+  font: var(--lavini-display-sm);
+  letter-spacing: -.025em;
+}
+.lavini-qr-code-destination em { color: var(--lavini-emphasis); }
+.lavini-qr-code-destination a { color: var(--lavini-plum); text-underline-offset: .18em; }
+.lavini-qr-code-actions { display: flex; gap: .55rem; }

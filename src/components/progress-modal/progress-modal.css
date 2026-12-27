@@ -1,0 +1,112 @@
+.lavini-progress-modal-total {
+  display: grid;
+  align-items: start;
+  margin-block: .25rem .5rem;
+}
+.lavini-progress-modal-total > * { grid-area: 1 / 1; }
+.lavini-progress-modal-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .45rem;
+  font-size: var(--lavini-text-sm);
+  font-weight: 600;
+  color: var(--lavini-ink-soft);
+  min-height: 1.75rem;
+  font-variant-numeric: tabular-nums lining-nums !important;
+}
+.lavini-progress-modal-steps {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--lavini-ink);
+}
+.lavini-progress-modal-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: .9rem;
+  padding-inline-start: 1.25rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+.lavini-progress-modal-steps li:not(:last-child) { padding-bottom: .95rem; }
+.lavini-progress-modal-steps li::before,
+.lavini-progress-modal-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: .1rem;
+  top: 1rem;
+  border-inline-start: 1.5px solid var(--lavini-line-control);
+  bottom: 0;
+}
+.lavini-progress-modal-steps li::before {
+  top: 0;
+  height: 1rem;
+  width: 1rem;
+  border-bottom: 1.5px solid var(--lavini-line-control);
+  border-end-start-radius: .65rem;
+}
+.lavini-progress-modal-steps li:first-child::before { content: none; }
+.lavini-progress-modal-steps li:not(:first-child, :last-child)::after { top: 0; }
+.lavini-progress-modal-steps li:first-child::after {
+  width: 1rem;
+  border-top: 1.5px solid var(--lavini-line-control);
+  border-start-start-radius: .65rem;
+}
+.lavini-progress-modal-mark {
+  position: relative;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  color: var(--lavini-plum);
+}
+.lavini-progress-modal-mark > .lucide-check {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 1.06rem;
+  height: 1.06rem;
+  padding: .07rem;
+  border: 1.5px solid var(--lavini-surface-solid);
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-success-fill);
+  border-radius: 50%;
+}
+.lavini-progress-modal-petal {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50% 50% 50% 12%;
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-danger-fill);
+}
+.lavini-progress-modal-steps li[data-status='pending'],
+.lavini-progress-modal-steps .lavini-bud { color: var(--lavini-ink-soft); }
+.lavini-progress-modal-steps li[data-status='running'] { color: var(--lavini-plum-strong); font-weight: 800; }
+.lavini-progress-modal-steps li[data-status='failed'] { color: var(--lavini-danger-ink); }
+.lavini-progress-modal-detail {
+  color: var(--lavini-ink-soft);
+  font-weight: 500;
+  font-size: var(--lavini-text-sm);
+  line-height: 1.4;
+}
+.lavini-progress-modal[data-preview] {
+  --lavini-dialog-pad: 1rem;
+  width: min(18rem, 100%);
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-progress-modal[data-preview] .lavini-dialog-content { gap: .45rem; padding-block: .8rem; }
+.lavini-progress-modal[data-preview] .lavini-progress-modal-mark { width: 1.75rem; height: 1.75rem; }
+.lavini-progress-modal[data-preview] .lavini-progress-modal-steps li {
+  font-size: var(--lavini-text-sm);
+  line-height: 1.75rem;
+  padding-bottom: 0;
+  gap: .5rem;
+}
+.lavini-progress-modal[data-preview] .lavini-progress-modal-steps { margin-inline-start: .25rem; }
+.lavini-progress-modal[data-preview] .lavini-progress { row-gap: .15rem; }

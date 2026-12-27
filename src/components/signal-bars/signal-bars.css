@@ -1,0 +1,30 @@
+.lavini-signal-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  flex: none;
+  vertical-align: middle;
+  height: var(--lavini-signal-bars-size);
+  color: var(--lavini-signal-bars-color, color-mix(in srgb, var(--lavini-plum-strong) var(--lavini-signal-bars-intensity), var(--lavini-orchid)));
+}
+.lavini-signal-bars-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--lavini-signal-bars-size) * .29);
+  color: var(--lavini-lilac-deep);
+  transition: color var(--lavini-fast);
+}
+.lavini-signal-bars-stem[data-lit] { color: inherit; }
+.lavini-signal-bars-stem > svg { height: auto; }
+.lavini-signal-bars-stem::after {
+  content: '';
+  width: 37%;
+  flex: 1;
+  margin-top: -19%;
+  border-radius: var(--lavini-radius-pill);
+  background: currentColor;
+}
+@media (forced-colors: active) {
+  .lavini-signal-bars-stem { color: GrayText; }
+  .lavini-signal-bars-stem[data-lit] { color: CanvasText; }
+}

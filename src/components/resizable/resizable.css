@@ -1,0 +1,75 @@
+.lavini-resizable { min-width: 0; }
+.lavini-resizable-track { display: flex; min-width: 0; }
+.lavini-resizable-pane { min-width: 0; overflow-wrap: anywhere; }
+.lavini-resizable-handle {
+  position: relative;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  min-height: 5.5rem;
+  color: var(--lavini-plum);
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.lavini-resizable-handle::before {
+  position: absolute;
+  inset-block: .125rem;
+  width: 1.5px;
+  content: '';
+  background: var(--lavini-line-control);
+  border-radius: 2px;
+}
+
+.lavini-resizable-grip {
+  position: relative;
+  display: grid;
+  gap: .25rem;
+  justify-items: center;
+  background: var(--lavini-surface);
+  border: 1px solid var(--lavini-line-strong);
+  padding: .7rem .35rem;
+  border-radius: var(--lavini-radius-pill);
+  box-shadow: var(--lavini-shadow-card);
+  font-size: .9rem;
+  transition: transform var(--lavini-fast) var(--lavini-ease), border-color var(--lavini-fast);
+}
+
+.lavini-resizable-handle[aria-disabled] { cursor: default; opacity: .55; touch-action: auto; }
+.lavini-resizable-handle:not([aria-disabled]):hover .lavini-resizable-grip {
+  border-color: var(--lavini-plum);
+  transform: scale(1.06);
+}
+
+.lavini-resizable-handle:focus-visible { outline: none; }
+.lavini-resizable-handle:focus-visible .lavini-resizable-grip {
+  outline: 3px solid var(--lavini-focus);
+  outline-offset: 3px;
+}
+
+.lavini-resizable[data-dragging] { user-select: none; }
+.lavini-resizable[data-dragging] .lavini-resizable-handle .lavini-resizable-grip {
+  transform: scale(.97);
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-action);
+  box-shadow: var(--lavini-shadow-action);
+}
+
+.lavini-resizable-measure {
+  position: absolute;
+  inset-inline-end: calc(100% + .5rem);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: var(--lavini-radius-pill);
+  padding: .32rem .8rem;
+  font: 700 var(--lavini-text-sm)/1.35 var(--lavini-font-sans);
+  white-space: nowrap;
+  background: var(--lavini-deep-solid);
+  color: var(--lavini-ink-on-plum);
+  box-shadow: var(--lavini-shadow-pill);
+  transition: opacity var(--lavini-fast);
+}
+
+.lavini-resizable[data-dragging] .lavini-resizable-measure,
+.lavini-resizable-handle:focus-visible .lavini-resizable-measure { opacity: 1; }

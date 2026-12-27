@@ -1,0 +1,50 @@
+.lavini-split-button {
+  --lavini-split-height: var(--lavini-control-md);
+  --lavini-split-gap: .32rem;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  vertical-align: middle;
+  max-width: 100%;
+  position: relative;
+}
+.lavini-split-button[data-size='lg'] { --lavini-split-height: var(--lavini-control-lg); }
+.lavini-split-button[data-size='sm'] { --lavini-split-height: var(--lavini-control-sm); --lavini-split-gap: .23rem; }
+.lavini-split-button .lavini-split-button-action.lavini-button {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  padding-inline: calc(var(--lavini-btn-padding) * .88) calc(var(--lavini-split-height) + .44rem);
+  min-height: var(--lavini-split-height);
+  border-radius: var(--lavini-radius-pill);
+}
+.lavini-split-button .lavini-split-button-toggle.lavini-button {
+  --lavini-btn-height: calc(var(--lavini-split-height) - 2 * var(--lavini-split-gap));
+  grid-column: 2;
+  grid-row: 1;
+  margin-inline-end: var(--lavini-split-gap);
+  box-shadow: none;
+}
+.lavini-split-button[data-variant='primary'] .lavini-split-button-toggle.lavini-button {
+  color: var(--lavini-ink-on-plum);
+  background: color-mix(in srgb, currentColor 17%, transparent);
+}
+.lavini-split-button[data-variant='soft'] .lavini-split-button-toggle.lavini-button { background: var(--lavini-surface-solid); }
+.lavini-split-button .lavini-split-button-toggle.lavini-button:is([aria-expanded='true'], :hover:enabled) {
+  background: var(--lavini-surface-solid);
+  color: var(--lavini-btn-ink);
+}
+.lavini-split-button[data-variant='primary'] .lavini-split-button-toggle.lavini-button:is([aria-expanded='true'], :hover:enabled) {
+  background: var(--lavini-ink-on-plum);
+  color: var(--lavini-deep-solid);
+}
+.lavini-split-button[data-variant='secondary'] .lavini-split-button-toggle.lavini-button[aria-expanded='true'] {
+  background: var(--lavini-tint);
+  color: var(--lavini-plum-strong);
+}
+.lavini-split-button-toggle svg { transition: rotate var(--lavini-fast) var(--lavini-ease); }
+.lavini-split-button-toggle[aria-expanded='true'] svg { rotate: 180deg; }
+.lavini-split-button-toggle:focus-visible { outline-offset: 0; }
+.lavini-split-button-action .lavini-button-spinner { margin-inline-end: calc(50% + var(--lavini-split-height) / 4); }
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-split-button[data-size] { --lavini-split-height: max(var(--lavini-control-lg), calc(44px + 2 * var(--lavini-split-gap))); }
+}

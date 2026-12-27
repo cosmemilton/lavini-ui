@@ -1,0 +1,123 @@
+.lavini-accordion {
+  container: lavini-accordion / inline-size;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: calc(var(--lavini-gap) * .8);
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-md) / 1.6 var(--lavini-font-sans);
+}
+.lavini-accordion-item {
+  --lavini-accordion-inset: .78rem;
+  --lavini-accordion-space: 1rem;
+  --lavini-accordion-tile: 2.35rem;
+  min-width: 0;
+  background: var(--lavini-glass);
+  border-radius: var(--lavini-radius-pill);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-card);
+  transition: border-radius var(--lavini-slow) var(--lavini-ease), border-color var(--lavini-fast);
+}
+.lavini-accordion-item[data-open='true'] {
+  background: var(--lavini-tint-soft);
+  border-color: var(--lavini-line-strong);
+  border-radius: var(--lavini-radius-card);
+}
+.lavini-accordion-heading {
+  margin: 0;
+  font: inherit;
+  border-radius: inherit;
+}
+.lavini-accordion-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  text-align: start;
+  cursor: pointer;
+  font: 650 var(--lavini-text-md) / 1.4 var(--lavini-font-sans);
+  color: var(--lavini-ink);
+  padding: .7rem var(--lavini-accordion-inset);
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  transition: color var(--lavini-fast);
+}
+.lavini-accordion-trigger > .lavini-button-content {
+  display: flex;
+  align-items: center;
+  gap: var(--lavini-accordion-space);
+}
+.lavini-accordion-trigger[aria-expanded='true'] { color: var(--lavini-plum-strong); }
+.lavini-accordion-trigger[aria-expanded='true']::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--lavini-accordion-inset) + var(--lavini-accordion-tile) / 2);
+  bottom: 0;
+  width: 1px;
+  height: .7rem;
+  background: var(--lavini-orchid);
+}
+.lavini-accordion-trigger:enabled:hover { color: var(--lavini-plum); }
+.lavini-accordion-trigger:disabled { opacity: .58; cursor: not-allowed; }
+.lavini-accordion-label { flex: 1; overflow-wrap: anywhere; }
+.lavini-accordion-number {
+  flex: none;
+  width: var(--lavini-accordion-tile);
+  text-align: center;
+  color: var(--lavini-plum);
+  font: 400 1.7rem / 1 var(--lavini-font-display);
+  letter-spacing: -.04em;
+}
+.lavini-accordion-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--lavini-tint);
+  color: var(--lavini-plum);
+  transition: box-shadow var(--lavini-fast), transform var(--lavini-slow) var(--lavini-ease);
+}
+.lavini-accordion-trigger[aria-expanded='true'] :is(.lavini-accordion-toggle,.lavini-icon-badge) {
+  background: var(--lavini-surface);
+}
+.lavini-accordion-trigger[aria-expanded='true'] .lavini-accordion-toggle { transform: rotate(45deg); }
+.lavini-accordion-trigger:enabled:hover .lavini-accordion-toggle { box-shadow: var(--lavini-shadow-pill); }
+.lavini-accordion-trigger:enabled:active .lavini-accordion-toggle { box-shadow: var(--lavini-shadow-press); }
+.lavini-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--lavini-slow) var(--lavini-ease);
+}
+.lavini-accordion-item[data-open='true'] > .lavini-accordion-panel { grid-template-rows: 1fr; }
+.lavini-accordion-clip {
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+}
+.lavini-accordion-body {
+  position: relative;
+  display: flow-root;
+  padding: 0 1.5rem 1.22rem calc(var(--lavini-accordion-inset) + var(--lavini-accordion-tile) + var(--lavini-accordion-space));
+  color: var(--lavini-ink-soft);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.lavini-accordion-body::before {
+  position: absolute;
+  content: '';
+  left: calc(var(--lavini-accordion-inset) + var(--lavini-accordion-tile) / 2);
+  top: 0;
+  width: calc(.75rem + var(--lavini-accordion-space));
+  height: .8em;
+  border: solid var(--lavini-orchid);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: .55rem;
+}
+@container lavini-accordion (width < 26rem) {
+  .lavini-accordion-item { --lavini-accordion-inset: .6rem; --lavini-accordion-space: .6rem; }
+  .lavini-accordion-trigger { font-size: var(--lavini-text-sm); }
+  .lavini-accordion-body { padding-right: 1rem; font-size: var(--lavini-text-sm); }
+}

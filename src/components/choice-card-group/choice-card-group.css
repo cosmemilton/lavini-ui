@@ -1,0 +1,30 @@
+.lavini-choice-card-group {
+  container: lavini-choice-group / inline-size;
+  min-width: 0;
+  width: 100%;
+}
+.lavini-choice-card-group-label {
+  margin-block-end: calc(var(--lavini-gap) + .2rem);
+  overflow-wrap: anywhere;
+}
+.lavini-choice-card-group-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--lavini-choice-columns), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--lavini-gap);
+}
+.lavini-choice-card-group-grid:has(.lavini-choice-card-meta) {
+  --lavini-choice-extra: .6rem;
+  padding-block-start: .875rem;
+}
+.lavini-choice-card-group-grid:has(.lavini-choice-card-meta) > .lavini-choice-card { margin-top: 0; }
+.lavini-choice-card-group-grid:has(.lavini-choice-card:not(:first-child) .lavini-choice-card-meta) {
+  row-gap: calc(var(--lavini-gap) + .875rem);
+}
+
+@media (width < 40rem) {
+  .lavini-choice-card-group-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container lavini-choice-group (width < 28rem) {
+  .lavini-choice-card-group-grid { grid-template-columns: minmax(0, 1fr); }
+}

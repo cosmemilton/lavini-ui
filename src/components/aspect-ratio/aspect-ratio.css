@@ -1,0 +1,70 @@
+.lavini-aspect-ratio {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lavini-aspect-ratio[data-surface='glass'] {
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+}
+
+.lavini-aspect-ratio[data-surface='tint'] {
+  background: var(--lavini-tint-soft);
+  color: var(--lavini-plum);
+}
+
+.lavini-aspect-ratio[data-surface='deep'] {
+  background: var(--lavini-deep);
+  color: var(--lavini-ink-on-plum);
+}
+
+.lavini-aspect-ratio-content {
+  position: absolute;
+  inset: 0;
+}
+
+.lavini-aspect-ratio[data-center] > .lavini-aspect-ratio-content {
+  display: grid;
+  place-items: center;
+}
+
+.lavini-aspect-ratio-content > :is(video, img, iframe, canvas, picture),
+.lavini-aspect-ratio-content > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lavini-aspect-ratio > .lavini-aspect-ratio-label {
+  position: absolute;
+  inset: auto .5rem .5rem auto;
+  padding-inline: .65rem;
+  color: var(--lavini-plum-strong);
+  background: var(--lavini-surface-solid);
+  box-shadow: var(--lavini-shadow-pill);
+  font-weight: 700;
+}
+
+/* A margem da prova fotográfica acompanha os raios do cartão e da foto. */
+.lavini-aspect-ratio-proof {
+  padding: .5rem;
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+}
+
+.lavini-aspect-ratio-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--lavini-gap);
+  align-items: end;
+}
+
+@media (min-width: 48rem) {
+  .lavini-aspect-ratio-strip { display: flex; }
+  .lavini-aspect-ratio-strip > .lavini-aspect-ratio-proof { flex-basis: 0; min-width: 0; }
+}

@@ -1,0 +1,100 @@
+.lavini-metric-grid {
+  container: lavini-metrics / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: calc(1.5 * var(--lavini-gap)) 0;
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+  color: var(--lavini-ink);
+}
+
+.lavini-metric-grid > .lavini-kicker {
+  padding-inline: clamp(1rem, 4cqi, 2rem);
+  margin-block-end: calc(1.25 * var(--lavini-gap));
+}
+
+.lavini-metric-grid-cells {
+  --lavini-metric-grid-size: var(--lavini-metric-grid-base);
+  display: grid;
+  grid-template-columns: repeat(var(--lavini-metric-grid-size), minmax(0, 1fr));
+  row-gap: calc(1.5 * var(--lavini-gap));
+  overflow: clip;
+}
+
+.lavini-metric-grid-cells > * {
+  position: relative;
+  min-inline-size: 0;
+  padding-inline: clamp(1rem, 4cqi, 2rem);
+  overflow-wrap: anywhere;
+}
+
+/* O fio do primeiro indicador de cada linha cai fora da folha. */
+.lavini-metric-grid-cells > *::before {
+  position: absolute;
+  inset-inline-start: -1px;
+  inset-block: .35rem;
+  inline-size: 1px;
+  background: var(--lavini-line-strong);
+  content: '';
+}
+
+.lavini-metric-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  font: 650 var(--lavini-text-md) / 1.4 var(--lavini-font-sans);
+}
+
+.lavini-metric-grid-value {
+  order: -1;
+  font: var(--lavini-display-lg);
+  font-size: clamp(2.35rem, 6cqi, 3.5rem);
+  letter-spacing: -.04em;
+}
+
+.lavini-metric-grid-value em {
+  color: var(--lavini-emphasis);
+  font-size: .65em;
+}
+
+.lavini-metric-grid-detail {
+  color: var(--lavini-ink-soft);
+  font: 500 var(--lavini-text-sm) / 1.45 var(--lavini-font-sans);
+}
+
+.lavini-metric-grid-cells > :focus-visible { outline-offset: -3px; }
+
+@container lavini-metrics (min-width: 17rem) and (max-width: 27.99rem) {
+  .lavini-metric-grid-cells[data-base='1'] { row-gap: var(--lavini-gap); }
+  .lavini-metric-grid-cells[data-base='1'] > .lavini-metric-grid-item {
+    display: grid;
+    grid-template-columns: 29% 1fr;
+    align-items: center;
+    gap: 0 1.3rem;
+  }
+  .lavini-metric-grid-cells[data-base='1'] .lavini-metric-grid-value {
+    grid-row: 1 / span 2;
+    border-inline-end: 1px solid var(--lavini-line-strong);
+    padding-inline-end: .65rem;
+    font-size: clamp(1.85rem, 10cqi, 2.35rem);
+  }
+  .lavini-metric-grid-cells[data-base='1'] .lavini-metric-grid-item:not(:has(.lavini-metric-grid-detail)) > .lavini-metric-grid-label { grid-row: span 2; }
+}
+
+@container lavini-metrics (min-width: 28rem) {
+  .lavini-metric-grid-cells { --lavini-metric-grid-size: var(--lavini-metric-grid-sm); }
+}
+
+@container lavini-metrics (min-width: 40rem) {
+  .lavini-metric-grid-cells { --lavini-metric-grid-size: var(--lavini-metric-grid-md); }
+}
+
+@container lavini-metrics (min-width: 52rem) {
+  .lavini-metric-grid-cells { --lavini-metric-grid-size: var(--lavini-metric-grid-lg); }
+}
+
+@container lavini-metrics (min-width: 60rem) {
+  .lavini-metric-grid-cells { --lavini-metric-grid-size: var(--lavini-metric-grid-xl); }
+}

@@ -1,0 +1,125 @@
+.lavini-native-input-label.lavini-label {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  align-items: center;
+  gap: .4rem .3em;
+  cursor: pointer;
+}
+.lavini-native-input-label > span:first-child { display: contents; }
+.lavini-native-input-heading { grid-area: 1 / 1; }
+.lavini-native-input-label > :is(.lavini-label-required, .lavini-label-optional) {
+  grid-area: 1 / 2;
+  max-inline-size: 100%;
+  justify-self: start;
+}
+.lavini-native-input-box {
+  position: relative;
+  grid-area: 2 / 1 / 3 / -1;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+}
+.lavini-native-input .lavini-native-input-label, .lavini-native-select-control {
+  border: 1px solid var(--lavini-line-control);
+  background: var(--lavini-glass);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), 0 .24rem .68rem color-mix(in srgb, var(--lavini-plum) 8%, transparent);
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+.lavini-native-input .lavini-native-input-label {
+  gap: .1rem .32rem;
+  min-block-size: calc(var(--lavini-control-md) + 1.75rem);
+  align-content: center;
+  padding: .55rem 1.18rem;
+  border-radius: var(--lavini-radius-card);
+  cursor: text;
+  color: var(--lavini-plum-strong);
+  font-size: var(--lavini-text-sm);
+}
+.lavini-native-input-control, .lavini-native-select-control {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-md) / 1.45 var(--lavini-font-sans);
+  accent-color: var(--lavini-plum);
+  caret-color: var(--lavini-plum);
+}
+.lavini-native-input-control {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  min-block-size: 1.6rem;
+}
+.lavini-native-input-control::placeholder { color: var(--lavini-ink-soft); opacity: 1; }
+.lavini-native-input-control::-webkit-datetime-edit { padding: 0; }
+.lavini-native-input-picker { display: none; }
+/* No navegador com indicador acessível por CSS, a área nativa permanece sobre o azulejo. */
+@supports selector(input::-webkit-calendar-picker-indicator) {
+  .lavini-native-input-label:has(.lavini-native-input-picker) {
+    position: relative;
+    padding-inline-end: 3.65rem;
+  }
+  .lavini-native-input-box:has(.lavini-native-input-picker) { position: static; }
+  .lavini-native-input-picker,
+  .lavini-native-input-control:has(+ .lavini-native-input-picker)::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    inset-inline-end: .8rem;
+    inset-block-start: 50%;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: 0;
+  }
+  .lavini-native-input-picker {
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    opacity: 1;
+    color: var(--lavini-plum);
+    background: var(--lavini-tint-soft);
+    border-radius: var(--lavini-radius-tile);
+  }
+}
+.lavini-native-input-field:has(:disabled:is(input, select)) .lavini-native-input-label,
+.lavini-native-input-box > :disabled {
+  color: var(--lavini-ink-soft);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.lavini-native-input .lavini-native-input-label:has(:disabled), .lavini-native-select-control:disabled {
+  border-color: var(--lavini-line-strong);
+  background: var(--lavini-surface-sunken);
+  box-shadow: none;
+}
+.lavini-native-input-box > :disabled { -webkit-text-fill-color: currentColor; }
+.lavini-native-input:has(input:enabled) .lavini-native-input-label:hover,
+.lavini-native-select-control:enabled:hover { border-color: var(--lavini-orchid); }
+.lavini-native-input .lavini-native-input-label:focus-within,
+.lavini-native-select-control:focus {
+  border-color: var(--lavini-orchid);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), 0 0 0 3px var(--lavini-focus-halo);
+}
+.lavini-native-input-control:focus, .lavini-native-select-control:focus { outline: none; }
+.lavini-native-input-field:has(:is(:user-invalid, [aria-invalid='true'])) :is(.lavini-native-input-label, .lavini-native-select-control) {
+  border-color: var(--lavini-danger-ink);
+}
+.lavini-native-input-validation {
+  display: none;
+  color: var(--lavini-danger-ink);
+  font-weight: 600;
+}
+.lavini-native-input-field:has(:user-invalid) .lavini-native-input-validation { display: inline; }
+.lavini-native-input-field:has(:user-invalid) .lavini-native-input-help { display: none; }
+.lavini-native-input-field:not(:has(:user-invalid)) .lavini-field-message:has(.lavini-native-input-validation:only-child) {
+  padding: 0;
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-native-input-control, .lavini-native-select-control { font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  .lavini-native-input-control:focus-visible, .lavini-native-select-control:focus-visible { outline: 2px solid CanvasText; }
+}

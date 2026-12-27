@@ -1,0 +1,55 @@
+.lavini-skeleton {
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.lavini-skeleton-fill {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-tint);
+  box-shadow: inset 0 1px 1px var(--lavini-highlight);
+}
+
+.lavini-skeleton[data-animated] .lavini-skeleton-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(107deg, transparent 20%, var(--lavini-highlight) 47%,
+    color-mix(in srgb, var(--lavini-orchid) 18%, transparent) 66%, transparent 80%);
+  animation: lavini-skeleton-light 2.15s ease-in-out infinite -.42s;
+}
+
+@keyframes lavini-skeleton-light {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.lavini-skeleton[data-variant='text'] { display: grid; gap: calc(var(--lavini-gap) * .6); }
+.lavini-skeleton[data-variant='text'] > span { height: .8em; }
+.lavini-skeleton[data-variant='text'] > span:last-child:not(:first-child) { width: 64%; }
+.lavini-skeleton[data-variant='circle'] { width: 3rem; aspect-ratio: 1; }
+.lavini-skeleton[data-variant='photo'] { width: 100%; aspect-ratio: 16 / 9; }
+.lavini-skeleton[data-variant='photo'] > span, .lavini-skeleton-photo { border-radius: var(--lavini-radius-photo); }
+.lavini-skeleton[data-variant='photo'] > span, .lavini-skeleton[data-variant='circle'] > span { height: 100%; }
+.lavini-skeleton-story {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 4cqi, 1.65rem);
+  padding-inline-end: .625rem;
+}
+
+.lavini-skeleton-photo { width: 30%; align-self: stretch; aspect-ratio: 2.16; }
+.lavini-skeleton-copy { flex: 1; display: grid; gap: .7rem; padding-block: .45rem; }
+.lavini-skeleton-tag { width: min(57%, 6.5rem); height: 1.4rem; }
+.lavini-skeleton-headline { width: min(70%, 15rem); height: 1.3rem; }
+.lavini-skeleton-summary { width: 92%; height: .75rem; }
+.lavini-skeleton-arrow { width: 2.2rem; aspect-ratio: 1; }
+
+@container lavini-card (max-width: 33.125rem) {
+  .lavini-skeleton-photo { width: 31.5%; aspect-ratio: 1; }
+  .lavini-skeleton-headline { height: 1rem; }
+  .lavini-skeleton-copy { gap: .55rem; }
+}

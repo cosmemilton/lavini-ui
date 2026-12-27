@@ -1,0 +1,67 @@
+.lavini-scroll-area {
+  --lavini-scroll-area-start: 0px;
+  --lavini-scroll-area-end: 0px;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-color: var(--lavini-plum) var(--lavini-lilac);
+  scrollbar-width: thin;
+  scroll-padding-block: 1.75rem;
+  color: var(--lavini-ink);
+}
+
+.lavini-scroll-area-content { display: flow-root; padding-inline-end: var(--lavini-gap); }
+
+.lavini-scroll-area-indicator {
+  position: sticky;
+  top: 0;
+  height: 0;
+  width: .375rem;
+  margin-inline-start: auto;
+  pointer-events: none;
+}
+
+.lavini-scroll-area-indicator::before,
+.lavini-scroll-area-indicator::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  border-radius: var(--lavini-radius-pill);
+}
+.lavini-scroll-area-indicator::before { background: var(--lavini-lilac); height: var(--lavini-scroll-area-track); }
+.lavini-scroll-area-indicator::after {
+  background: var(--lavini-plum);
+  height: var(--lavini-scroll-area-thumb);
+  transform: translateY(var(--lavini-scroll-area-offset));
+}
+
+@media (forced-colors: active) {
+  .lavini-scroll-area-indicator { display: none; }
+}
+.lavini-scroll-area[data-fade-start] { --lavini-scroll-area-start: min(2rem, 20%); }
+.lavini-scroll-area[data-fade-end] { --lavini-scroll-area-end: min(2rem, 20%); }
+.lavini-scroll-area:where([data-fade-start], [data-fade-end]) {
+  mask: linear-gradient(to bottom, transparent, var(--lavini-ink) var(--lavini-scroll-area-start),
+    var(--lavini-ink) calc(100% - var(--lavini-scroll-area-end)), transparent),
+    linear-gradient(var(--lavini-ink), var(--lavini-ink)) right / .5rem 100% no-repeat;
+}
+.lavini-scroll-area:dir(rtl) { mask-position: center, left; }
+.lavini-scroll-area:focus-visible {
+  mask-image: none;
+  outline-offset: 1px;
+}
+
+.lavini-scroll-area-demo-story {
+  display: flex;
+  align-items: center;
+  gap: calc(.85 * var(--lavini-gap));
+  padding-block: calc(.75 * var(--lavini-gap));
+}
+
+.lavini-scroll-area-demo-story:first-child { padding-top: 0; }
+.lavini-scroll-area-demo-story + .lavini-scroll-area-demo-story { border-top: 1px solid var(--lavini-line); }
+.lavini-scroll-area-demo-story img {
+  width: 28%;
+  aspect-ratio: 1.35;
+  border-radius: var(--lavini-radius-photo);
+  object-fit: cover;
+}

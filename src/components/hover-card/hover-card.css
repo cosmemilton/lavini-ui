@@ -1,0 +1,33 @@
+.lavini-hover-card {
+  inline-size: 20.5rem;
+  text-align: start;
+}
+.lavini-hover-card .lavini-hover-card-body { padding: .5rem; }
+.lavini-hover-card-image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+  border-radius: calc(var(--lavini-radius-card) - .5rem - 1px);
+}
+.lavini-hover-card-copy {
+  padding: .9rem .85rem .75rem;
+  display: grid;
+  gap: .5rem;
+}
+.lavini-hover-card .lavini-hover-card-subject {
+  gap: .75rem;
+  font-size: .72rem;
+  letter-spacing: .19em;
+}
+.lavini-hover-card-subject::before { width: 2rem; }
+.lavini-hover-card-author {
+  color: var(--lavini-plum-strong);
+  font-weight: 650;
+  font-size: var(--lavini-text-xs);
+  margin-block-start: .18rem;
+}
+.lavini-hover-card[data-preview] { width: 17rem; margin-block-start: 1.3rem; }
+.lavini-hover-card[data-preview] .lavini-hover-card-image { aspect-ratio: 4.2; object-position: center 34%; }
+.lavini-hover-card[data-preview] .lavini-hover-card-copy { gap: .2rem; padding: .56rem .68rem .32rem; }
+.lavini-hover-card[data-preview] .lavini-hover-card-author { margin: 0; }

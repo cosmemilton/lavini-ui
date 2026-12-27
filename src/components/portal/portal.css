@@ -1,0 +1,88 @@
+.lavini-portal[data-position] {
+  --lavini-portal-offset: clamp(.875rem, 2vw, 1.5rem);
+  position: fixed;
+  z-index: var(--lavini-z-float);
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--lavini-portal-offset));
+  padding: .55rem 1rem;
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-surface-solid);
+  color: var(--lavini-ink);
+  box-shadow: var(--lavini-shadow-float);
+  font: 600 var(--lavini-text-sm)/1.4 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+.lavini-portal[data-position]::before {
+  content: '';
+  width: 1.85rem;
+  height: 1.5px;
+  flex: none;
+  background: var(--lavini-plum);
+  border-radius: 1px;
+}
+.lavini-portal[data-position^='top'] { top: max(env(safe-area-inset-top), var(--lavini-portal-offset)); }
+.lavini-portal[data-position^='bottom'] { bottom: max(env(safe-area-inset-bottom), var(--lavini-portal-offset)); }
+.lavini-portal[data-position$='left'] { left: max(env(safe-area-inset-left), var(--lavini-portal-offset)); }
+.lavini-portal[data-position$='right'] { right: max(env(safe-area-inset-right), var(--lavini-portal-offset)); }
+.lavini-portal[data-position$='center'] { left: 50%; translate: -50% 0; }
+
+.lavini-portal-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: space-between;
+  height: 13rem;
+  padding: 1rem;
+  border-radius: var(--lavini-radius-panel);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-card);
+  background: var(--lavini-glass);
+  isolation: isolate;
+}
+.lavini-portal-map > :nth-child(3n + 2) { justify-self: center; }
+.lavini-portal-map > :nth-child(3n) { justify-self: end; }
+.lavini-portal-location {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+}
+.lavini-portal-map[data-preview] {
+  width: 18rem;
+  height: 9.25rem;
+  padding: .9rem;
+  border-radius: var(--lavini-radius-card);
+}
+.lavini-portal-point {
+  color: var(--lavini-plum);
+  background: var(--lavini-tint);
+  padding: .43rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+}
+.lavini-portal-map .lavini-portal[data-position] {
+  position: absolute;
+  --lavini-portal-offset: .72rem;
+  gap: .5rem;
+  padding-inline: .75rem;
+  font-size: var(--lavini-text-xs);
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-portal-map .lavini-portal::before { width: 1rem; }
+.lavini-portal-pin.lavini-portal { padding: .375rem .375rem .375rem 1.125rem; }
+.lavini-portal-destination {
+  display: grid;
+  gap: .85rem;
+  padding: 1.4rem;
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+}
+.lavini-portal-destination .lavini-portal { display: grid; gap: .4rem; }

@@ -1,0 +1,137 @@
+.lavini-overlay.lavini-lightbox-overlay {
+  padding: 0;
+  background: var(--lavini-code-surface);
+}
+.lavini-lightbox {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  align-items: center;
+  gap: .85rem;
+  padding: clamp(1rem, 3vmin, 2rem);
+  font: 500 var(--lavini-text-md) / 1.5 var(--lavini-font-sans);
+  color: var(--lavini-ink-on-plum);
+}
+.lavini-lightbox-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.lavini-lightbox-counter {
+  margin-inline-end: auto;
+  display: inline-flex;
+  gap: .8rem;
+  align-items: center;
+  font: var(--lavini-display-md);
+  letter-spacing: -.03em;
+}
+.lavini-lightbox-counter::before {
+  content: '';
+  width: 2.4rem;
+  height: 1.5px;
+  background: var(--lavini-code-keyword);
+}
+.lavini-lightbox-stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(.6rem, 3vw, 3rem);
+  height: 100%;
+  min-height: 0;
+}
+.lavini-lightbox-frame {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+  container-type: size;
+}
+.lavini-lightbox-photo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: min(100%, calc(100cqh * var(--lavini-lightbox-ratio, 1)));
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--lavini-radius-card);
+  border: 1px solid var(--lavini-ink-on-plum-soft);
+  box-shadow: var(--lavini-shadow-float);
+  animation: lavini-lightbox-show var(--lavini-slow) var(--lavini-ease);
+}
+@keyframes lavini-lightbox-show { from { opacity: .4; } }
+.lavini-lightbox-stage > button[aria-disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+.lavini-lightbox-caption {
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  max-height: 20dvh;
+  font: var(--lavini-display-md);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-style: italic;
+  letter-spacing: -.02em;
+  padding: .1em;
+}
+.lavini-lightbox-strip {
+  display: flex;
+  justify-self: center;
+  max-width: 100%;
+  gap: .42rem;
+  padding: .4rem;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lavini-code-muted) transparent;
+}
+.lavini-lightbox-thumb {
+  flex: none;
+  display: block;
+  width: clamp(3.75rem, 9vmin, 6rem);
+  aspect-ratio: 1.35;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: var(--lavini-radius-photo);
+  background: transparent;
+  cursor: pointer;
+  opacity: .68;
+  transition: opacity var(--lavini-fast), border-color var(--lavini-fast);
+}
+.lavini-lightbox-thumb .lavini-button-content, .lavini-lightbox-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--lavini-radius-photo) - 5px);
+}
+.lavini-lightbox-thumb:hover, .lavini-lightbox-thumb[aria-current] { opacity: 1; }
+.lavini-lightbox-thumb:focus-visible { outline-color: var(--lavini-code-keyword); outline-offset: 1px; }
+.lavini-lightbox-thumb:active { transform: scale(.96); }
+.lavini-lightbox-thumb[aria-current] { border-color: var(--lavini-code-keyword); }
+@media (max-width: 40rem) {
+  .lavini-lightbox-stage {
+    grid-template-columns: 1fr auto auto 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .lavini-lightbox-frame { grid-column: 1 / -1; }
+  .lavini-lightbox-stage > button:first-child { grid-column: 2; }
+  .lavini-lightbox-stage > button:last-child { grid-column: 3; }
+}
+@media (max-height: 30rem) {
+  .lavini-lightbox { gap: .3rem; padding: .4rem; }
+  .lavini-lightbox-header { position: absolute; inset: .5rem .5rem auto; z-index: 1; }
+  .lavini-lightbox-stage { grid-row: 1 / 3; grid-template-columns: auto 1fr auto; grid-template-rows: 1fr; }
+  .lavini-lightbox-frame { grid-column: 2; }
+  .lavini-lightbox-stage > button:first-child { grid-column: 1; }
+  .lavini-lightbox-stage > button:last-child { grid-column: 3; }
+  .lavini-lightbox-counter::before { content: none; }
+  .lavini-lightbox-thumb { width: 3.75rem; }
+}

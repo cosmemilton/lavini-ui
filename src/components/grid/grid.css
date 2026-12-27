@@ -1,0 +1,93 @@
+.lavini-grid {
+  /* Uma grade aninhada começa com suas próprias medidas. */
+  --lavini-grid-span: auto;
+  --lavini-grid-span-sm: var(--lavini-grid-span);
+  --lavini-grid-span-md: var(--lavini-grid-span-sm);
+  --lavini-grid-span-lg: var(--lavini-grid-span-md);
+  --lavini-grid-span-xl: var(--lavini-grid-span-lg);
+  --lavini-grid-flex: 0 1 auto;
+  --lavini-grid-flex-sm: var(--lavini-grid-flex);
+  --lavini-grid-flex-md: var(--lavini-grid-flex-sm);
+  --lavini-grid-flex-lg: var(--lavini-grid-flex-md);
+  --lavini-grid-flex-xl: var(--lavini-grid-flex-lg);
+
+  --lavini-grid-current-span: var(--lavini-grid-span);
+  --lavini-grid-current-flex: var(--lavini-grid-flex);
+}
+
+@media (min-width: 36rem) {
+  .lavini-grid {
+    --lavini-grid-current-span: var(--lavini-grid-span-sm);
+    --lavini-grid-current-flex: var(--lavini-grid-flex-sm);
+  }
+}
+
+@media (min-width: 48rem) {
+  .lavini-grid {
+    --lavini-grid-current-span: var(--lavini-grid-span-md);
+    --lavini-grid-current-flex: var(--lavini-grid-flex-md);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lavini-grid {
+    --lavini-grid-current-span: var(--lavini-grid-span-lg);
+    --lavini-grid-current-flex: var(--lavini-grid-flex-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  .lavini-grid {
+    --lavini-grid-current-span: var(--lavini-grid-span-xl);
+    --lavini-grid-current-flex: var(--lavini-grid-flex-xl);
+  }
+}
+
+.lavini-grid {
+  min-width: 0;
+  max-width: 100%;
+  grid-column: var(--lavini-grid-current-span);
+  flex: var(--lavini-grid-current-flex);
+}
+
+.lavini-grid-mural {
+  grid-auto-rows: clamp(11.4rem, 23vw, 13rem);
+}
+
+.lavini-grid-mural > .lavini-grid {
+  overflow: hidden;
+  border-radius: var(--lavini-radius-card);
+  box-shadow: var(--lavini-shadow-card);
+}
+
+@media (max-width: 35.999rem) {
+  .lavini-grid-shelf { width: 100%; }
+}
+
+.lavini-grid-mural img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 30%;
+}
+
+.lavini-grid-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: .75rem;
+  padding: .65rem;
+  color: var(--lavini-plum);
+  background: var(--lavini-tint-soft);
+  border: 1px solid var(--lavini-line);
+}
+
+.lavini-grid-mural[data-small] {
+  width: min(100%, 18rem);
+  grid-auto-rows: 4.6rem;
+}
+
+.lavini-grid-mural[data-small] > .lavini-grid { border-radius: var(--lavini-radius-photo); }

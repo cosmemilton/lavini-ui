@@ -1,0 +1,109 @@
+.lavini-checkbox { inline-size: fit-content; }
+.lavini-checkbox-native {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+.lavini-checkbox-target {
+  position: relative;
+  --lavini-checkbox-size: 1.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--lavini-ink-strong);
+  font-weight: 650;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.lavini-checkbox-target:not(:has(.lavini-checkbox-copy)) {
+  min-inline-size: 44px;
+  justify-content: center;
+}
+.lavini-checkbox-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--lavini-checkbox-size);
+  height: var(--lavini-checkbox-size);
+  background: var(--lavini-surface-solid);
+  border: 1px solid var(--lavini-emphasis);
+  border-radius: var(--lavini-radius-check);
+  color: var(--lavini-ink-on-plum);
+  transition: box-shadow var(--lavini-fast), scale var(--lavini-fast), border-color var(--lavini-fast);
+}
+.lavini-checkbox-box > svg {
+  width: 86%;
+  height: 86%;
+  stroke-dasharray: 25;
+  stroke-dashoffset: 25;
+  opacity: 0;
+  transition: stroke-dashoffset var(--lavini-slow) var(--lavini-ease), opacity var(--lavini-fast);
+}
+.lavini-checkbox-copy {
+  display: grid;
+  min-width: 0;
+  gap: .18rem;
+  text-align: start;
+}
+.lavini-checkbox-description {
+  color: var(--lavini-ink-soft);
+  font: 400 var(--lavini-text-sm) / 1.45 var(--lavini-font-sans);
+}
+.lavini-checkbox-target:has(.lavini-checkbox-description) {
+  align-items: flex-start;
+  padding-block: .55rem;
+}
+.lavini-checkbox-target input:is(:checked, :indeterminate) + .lavini-checkbox-box {
+  background: var(--lavini-action);
+  border-color: transparent;
+  box-shadow: var(--lavini-action-light);
+}
+.lavini-checkbox-target input:is(:checked, :indeterminate) + .lavini-checkbox-box > svg {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+.lavini-checkbox-target:hover input:enabled + .lavini-checkbox-box {
+  border-color: var(--lavini-plum);
+  box-shadow: 0 0 0 3px var(--lavini-focus-halo);
+}
+.lavini-checkbox-target:active input:enabled + .lavini-checkbox-box { scale: .9; }
+.lavini-checkbox-target input:focus-visible + .lavini-checkbox-box {
+  outline: 3px solid var(--lavini-focus);
+  outline-offset: 3px;
+}
+.lavini-checkbox-target input[aria-invalid='true'] + .lavini-checkbox-box {
+  border-color: var(--lavini-danger-ink);
+}
+.lavini-checkbox-target:has(input:disabled) { color: var(--lavini-ink-soft); cursor: not-allowed; }
+.lavini-checkbox-target input:disabled + .lavini-checkbox-box { opacity: .55; }
+.lavini-checkbox:is([data-presentation='compact'], [data-presentation='inputSuffix']) .lavini-checkbox-target {
+  --lavini-checkbox-size: 1.125rem;
+  gap: .5rem;
+  min-block-size: var(--lavini-control-sm);
+  font-size: var(--lavini-text-sm);
+}
+.lavini-checkbox[data-presentation='compact'] .lavini-checkbox-target {
+  border-radius: var(--lavini-radius-pill);
+  border: 1px solid var(--lavini-line-strong);
+  background: var(--lavini-glass);
+  padding-inline: .68rem .9rem;
+}
+.lavini-checkbox[data-presentation='compact'] .lavini-checkbox-target:has(:is(:checked, :indeterminate)) {
+  border-color: var(--lavini-line-control);
+  background: var(--lavini-tint);
+  color: var(--lavini-plum-strong);
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .lavini-checkbox:is([data-presentation]) .lavini-checkbox-target { min-block-size: 44px; }
+  .lavini-checkbox[data-presentation='compact'] .lavini-checkbox-target { min-block-size: 46px; }
+}
+@media (forced-colors: active) {
+  .lavini-checkbox-box { border-color: ButtonText; }
+  .lavini-checkbox-target input:is(:checked, :indeterminate) + .lavini-checkbox-box { border-color: Highlight; }
+}

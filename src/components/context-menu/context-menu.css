@@ -1,0 +1,12 @@
+.lavini-context-menu {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--lavini-radius-card);
+  cursor: context-menu;
+}
+.lavini-context-menu-panel .lavini-stem {
+  color: var(--lavini-plum);
+  transform: scale(1.35);
+  transform-origin: center 100%;
+}
+.lavini-context-menu-preview { position: relative; margin-top: 1.25rem; }

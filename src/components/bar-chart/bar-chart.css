@@ -1,0 +1,23 @@
+.lavini-bar-chart .lavini-chart-frame-number { font-size: 1.65rem; }
+.lavini-bar-chart-rows {
+  display: grid;
+  gap: 1.02rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lavini-bar-chart-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .5rem;
+  line-height: 1.35;
+}
+.lavini-bar-chart-label span + span { font-weight: 600; }
+.lavini-bar-chart-label [data-peak] { font: var(--lavini-display-sm); color: var(--lavini-plum-strong); }
+.lavini-bar-chart-rows svg { display: block; }
+.lavini-bar-chart :is(g, .lavini-bar-chart-rows > div) {
+  transition: opacity var(--lavini-fast) var(--lavini-ease);
+}
+.lavini-bar-chart .lavini-chart-frame-reader:has([data-active]) :is(g, .lavini-bar-chart-rows > div):not([data-active]) :is(path, svg) {
+  opacity: .55;
+}

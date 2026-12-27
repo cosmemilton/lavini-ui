@@ -1,0 +1,81 @@
+.lavini-disclosure {
+  --lavini-disclosure-circle: var(--lavini-control-sm);
+  --lavini-disclosure-indent: calc(var(--lavini-disclosure-circle) + var(--lavini-gap));
+  min-width: 0;
+  width: 100%;
+  color: var(--lavini-ink);
+  font: 400 var(--lavini-text-md) / 1.55 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+.lavini-disclosure-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--lavini-gap);
+  list-style: none;
+  min-height: max(44px, var(--lavini-control-lg));
+  border-radius: var(--lavini-radius-pill);
+  cursor: pointer;
+}
+.lavini-disclosure-summary::-webkit-details-marker { display: none; }
+.lavini-disclosure-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lavini-disclosure-circle);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--lavini-plum);
+  background: var(--lavini-tint);
+  transition: box-shadow var(--lavini-fast);
+}
+.lavini-disclosure-toggle svg { transition: transform var(--lavini-slow) var(--lavini-ease); }
+.lavini-disclosure[open] > summary > .lavini-disclosure-toggle svg { transform: rotate(90deg); }
+.lavini-disclosure-title {
+  font: var(--lavini-display-md);
+  text-wrap: balance;
+  letter-spacing: -.025em;
+  transition: color var(--lavini-fast);
+}
+.lavini-disclosure-summary:is(:hover,:focus-visible) .lavini-disclosure-title { color: var(--lavini-plum); }
+.lavini-disclosure-summary:hover .lavini-disclosure-toggle { box-shadow: 0 0 0 4px var(--lavini-focus-halo); }
+.lavini-disclosure-summary:active .lavini-disclosure-toggle { box-shadow: var(--lavini-shadow-press); }
+.lavini-disclosure-meta {
+  margin-inline-start: auto;
+  max-width: 40%;
+  flex: 0 0 auto;
+  text-align: end;
+  font: 550 var(--lavini-text-sm) / 1.4 var(--lavini-font-sans);
+  color: var(--lavini-plum);
+}
+.lavini-disclosure-content {
+  position: relative;
+  margin-inline-start: var(--lavini-disclosure-indent);
+  padding: .3rem 0 var(--lavini-gap);
+  color: var(--lavini-ink-soft);
+}
+/* As duas metades se encontram na base do resumo mesmo se o título quebrar. */
+.lavini-disclosure[open] > .lavini-disclosure-summary::after,
+.lavini-disclosure-content::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--lavini-disclosure-circle) / 2);
+  border-inline-start: 1px solid var(--lavini-line-control);
+}
+.lavini-disclosure[open] > .lavini-disclosure-summary::after {
+  top: calc(50% + var(--lavini-disclosure-circle) / 2);
+  bottom: 0;
+}
+.lavini-disclosure-content::before {
+  inset-inline-start: calc(var(--lavini-disclosure-circle) / 2 - var(--lavini-disclosure-indent));
+  top: 0;
+  height: 1.05rem;
+  width: calc(var(--lavini-disclosure-circle) / 2);
+  border-block-end: 1px solid var(--lavini-line-control);
+  border-end-start-radius: .58rem;
+}
+.lavini-disclosure + .lavini-disclosure {
+  border-top: 1px solid var(--lavini-line);
+  margin-top: .35rem;
+  padding-top: .45rem;
+}

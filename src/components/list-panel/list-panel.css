@@ -1,0 +1,65 @@
+.lavini-list-panel {
+  container: lavini-list-panel / inline-size;
+  display: grid;
+  gap: calc(1.25 * var(--lavini-gap));
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: calc(1.5 * var(--lavini-gap)) clamp(1rem, 3vw, 2rem) var(--lavini-gap);
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+  background: var(--lavini-glass);
+  color: var(--lavini-ink);
+  box-shadow: var(--lavini-shadow-card);
+}
+
+.lavini-list-panel-header,
+.lavini-list-panel-actions,
+.lavini-list-panel-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.lavini-list-panel-header {
+  justify-content: space-between;
+  gap: .75rem var(--lavini-gap);
+}
+
+.lavini-list-panel-title {
+  margin: 0;
+  align-items: baseline;
+  gap: .3rem .8rem;
+  font: var(--lavini-display-lg);
+  font-size: clamp(1.8rem, 5.5cqi, 2.65rem);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.lavini-list-panel-title em {
+  color: var(--lavini-emphasis);
+  font-size: max(1.4rem, .72em);
+  letter-spacing: -.025em;
+}
+
+.lavini-list-panel-filters > .lavini-filter-bar-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: center;
+}
+
+.lavini-list-panel-body {
+  min-inline-size: 0;
+}
+
+.lavini-list-panel-body > .lavini-table {
+  --lavini-table-pad-x: clamp(.4rem, 1.7cqi, .85rem);
+  margin-inline: calc(-1 * var(--lavini-table-pad-x));
+  inline-size: calc(100% + 2 * var(--lavini-table-pad-x));
+}
+
+@container lavini-list-panel (max-width: 22rem) {
+  .lavini-list-panel-title { gap: .3rem .55rem; }
+  .lavini-list-panel-body > .lavini-table { --lavini-table-pad-y: calc(.78 * var(--lavini-gap)); }
+}

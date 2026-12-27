@@ -1,0 +1,104 @@
+name: Catálogo Lavini UI
+
+on:
+  push:
+    branches: [main, production]
+  pull_request:
+    branches: [main, production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run tipos
+      - run: npm run build
+      - run: npm run prefixos
+      - run: npm run exemplos
+      - run: npm run build:catalogo
+      - name: Verificar arquivos públicos
+        run: |
+          test -s dist-catalogo/index.html
+          test -z "$(find dist-catalogo -mindepth 1 -name '.*' -print -quit)"
+          test -z "$(find dist-catalogo ! -type f ! -type d -print -quit)"
+          test -z "$(find dist-catalogo -type f ! -regex '.*\.\(html\|js\|css\|jpg\|jpeg\|png\|webp\|svg\|woff2\|woff\|ico\|gif\|avif\|txt\)$' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lavini-catalogo
+          path: dist-catalogo/
+          if-no-files-found: error
+  publish:
+    if: github.repository == 'cosmemilton/lavini-ui' && github.event_name != 'pull_request' && github.ref == 'refs/heads/production'
+    needs: build
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: lavini-production-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lavini-catalogo
+          path: deploy/k3s/dist-catalogo
+      - name: Construir e testar imagem
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY}-web:${GITHUB_SHA}"
+          docker build -t "$image" deploy/k3s
+          docker run -d --name lavini-smoke --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 "$image"
+          trap 'docker rm -f lavini-smoke >/dev/null' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8080/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'Lavini'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.env)" = 404
+      - name: Publicar imagem e promover digest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          latest=$(git ls-remote --exit-code "$url" refs/heads/production | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then exit 0; fi
+          image="ghcr.io/${GITHUB_REPOSITORY}-web:${GITHUB_SHA}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+          ref=$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')
+          digest="${ref##*@}"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          publish=$(mktemp -d)
+          git -C "$publish" init -q -b production-release
+          git -C "$publish" remote add origin "$url"
+          if [[ -n $(git ls-remote "$url" refs/heads/production-release) ]]; then
+            git -C "$publish" fetch --depth 1 origin refs/heads/production-release
+            git -C "$publish" reset --mixed FETCH_HEAD
+          fi
+          mkdir -p "$publish/k3s"
+          printf '{"image":{"repository":"ghcr.io/%s-web","digest":"%s"}}\n' "$GITHUB_REPOSITORY" "$digest" > "$publish/k3s/production-values.json"
+          git -C "$publish" add -A
+          [[ -n $(git -C "$publish" status --porcelain) ]] || exit 0
+          git -C "$publish" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Deploy web de $GITHUB_SHA"
+          latest=$(git ls-remote --exit-code "$url" refs/heads/production | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then exit 0; fi
+          header=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$header"
+          git -C "$publish" -c "http.extraHeader=AUTHORIZATION: basic $header" push origin HEAD:refs/heads/production-release

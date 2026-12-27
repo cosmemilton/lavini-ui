@@ -1,0 +1,170 @@
+.lavini-file-upload {
+  width: 100%;
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-md) / 1.45 var(--lavini-font-sans);
+}
+
+.lavini-file-upload-drop {
+  display: block;
+  width: 100%;
+  border: 1.5px dashed var(--lavini-orchid);
+  border-radius: 3.8rem var(--lavini-radius-card) 3.8rem var(--lavini-radius-card);
+  padding: 1.45rem 1.2rem;
+  color: var(--lavini-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+
+.lavini-file-upload-drop > .lavini-button-content {
+  pointer-events: none;
+  display: grid;
+  justify-content: center;
+  grid-template-columns: auto minmax(0, max-content);
+  align-items: center;
+  gap: .75rem .95rem;
+}
+
+.lavini-file-upload-icon {
+  transition: transform var(--lavini-slow) var(--lavini-ease);
+}
+
+.lavini-file-upload-call {
+  display: grid;
+  justify-items: start;
+  gap: .24rem;
+  overflow-wrap: anywhere;
+}
+
+.lavini-file-upload-title {
+  font: var(--lavini-display-md);
+  letter-spacing: -.025em;
+}
+
+.lavini-file-upload-link {
+  color: var(--lavini-plum);
+  font-size: var(--lavini-text-sm);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--lavini-line-control);
+  text-underline-offset: .22em;
+}
+
+.lavini-file-upload-hint {
+  grid-column: 1 / -1;
+  color: var(--lavini-ink-soft);
+  font-size: var(--lavini-text-xs);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lavini-file-upload-drop:enabled:is(:hover, :focus-visible) {
+  border-color: var(--lavini-plum);
+  background: var(--lavini-surface);
+}
+
+.lavini-file-upload-drop:enabled:active {
+  box-shadow: var(--lavini-shadow-press);
+}
+
+.lavini-file-upload-drop[data-dragging]:enabled {
+  border-color: var(--lavini-plum);
+  background: var(--lavini-tint-soft);
+  box-shadow: 0 0 0 4px var(--lavini-focus-halo);
+}
+
+.lavini-file-upload-drop[data-dragging] .lavini-file-upload-icon {
+  transform: translateY(-.4rem) scale(1.06);
+}
+
+.lavini-file-upload-drop:disabled {
+  cursor: not-allowed;
+  color: var(--lavini-ink-soft);
+  box-shadow: none;
+  border-color: var(--lavini-line-control);
+}
+
+.lavini-file-upload-drop:disabled .lavini-file-upload-link {
+  text-decoration: none;
+  color: var(--lavini-ink-soft);
+}
+
+.lavini-file-upload-list {
+  display: grid;
+  gap: .1rem;
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lavini-file-upload-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .6rem .4rem .6rem .6rem;
+}
+
+.lavini-file-upload-row + .lavini-file-upload-row {
+  border-top: 1px solid var(--lavini-line);
+}
+
+.lavini-file-upload-preview {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--lavini-radius-photo);
+  object-fit: cover;
+}
+
+.lavini-file-upload-info {
+  display: grid;
+  gap: .22rem;
+}
+
+.lavini-file-upload-name {
+  font-weight: 650;
+  font-size: var(--lavini-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.lavini-file-upload-meta, .lavini-file-upload-done, .lavini-file-upload-error {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: var(--lavini-text-xs);
+  color: var(--lavini-ink-soft);
+}
+
+.lavini-file-upload-meta progress {
+  appearance: none;
+  height: .36rem;
+  min-width: 1rem;
+  flex: 1;
+  border: none;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-line);
+}
+
+.lavini-file-upload-meta progress::-webkit-progress-bar { background: transparent; }
+.lavini-file-upload-meta progress::-webkit-progress-value {
+  border-radius: var(--lavini-radius-pill);
+  background: linear-gradient(100deg, var(--lavini-plum), var(--lavini-plum-strong));
+}
+
+.lavini-file-upload-meta progress::-moz-progress-bar {
+  border-radius: var(--lavini-radius-pill);
+  background: linear-gradient(100deg, var(--lavini-plum), var(--lavini-plum-strong));
+}
+
+.lavini-file-upload-done, .lavini-file-upload-error {
+  color: var(--lavini-success-ink);
+  gap: .32rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lavini-file-upload-error { color: var(--lavini-danger-ink); }
+.lavini-file-upload-done .lavini-icon, .lavini-file-upload-error .lavini-icon { font-size: 1rem; }

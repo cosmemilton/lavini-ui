@@ -1,0 +1,42 @@
+.lavini-form-actions {
+  container: lavini-form-actions / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.lavini-form-actions[data-sticky] {
+  position: sticky;
+  inset-block-end: 0;
+  padding-block: .75rem;
+  z-index: 1;
+}
+.lavini-form-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  border-radius: var(--lavini-radius-pill);
+  padding: .3rem;
+  background: var(--lavini-glass);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-pill), inset 0 1px 1px var(--lavini-highlight);
+}
+.lavini-form-actions[data-sticky] .lavini-form-actions-bar { background: var(--lavini-surface-solid); }
+.lavini-form-actions-bar > .lavini-button {
+  flex: 0 0 auto;
+  overflow-wrap: anywhere;
+}
+.lavini-form-actions-bar > .lavini-button[data-variant='primary'] {
+  margin-inline-start: auto;
+  min-inline-size: min(40%, 9rem);
+}
+.lavini-form-actions-bar > .lavini-button[data-variant='ghost']:not([data-icon-only], [data-arrow]) {
+  padding-inline: 1.15em;
+}
+@container lavini-form-actions (max-width: 22rem) {
+  .lavini-form-actions-bar > .lavini-button { --lavini-btn-padding: 1rem; }
+}
+@container lavini-form-actions (max-width: 15rem) {
+  .lavini-form-actions-bar { border-radius: var(--lavini-radius-panel); }
+  .lavini-form-actions-bar > .lavini-button { inline-size: 100%; }
+}

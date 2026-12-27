@@ -1,0 +1,95 @@
+.lavini-gallery {
+  container: lavini-gallery / inline-size;
+  width: 100%;
+  color: var(--lavini-ink-soft);
+  font: 500 var(--lavini-text-md) / 1.5 var(--lavini-font-sans);
+}
+.lavini-gallery[data-radius='none'] { --lavini-gallery-radius: 0px; }
+.lavini-gallery[data-radius='sm'] { --lavini-gallery-radius: var(--lavini-radius-check); }
+.lavini-gallery[data-radius='md'] { --lavini-gallery-radius: var(--lavini-radius-photo); }
+.lavini-gallery[data-radius='lg'] { --lavini-gallery-radius: var(--lavini-radius-card); }
+.lavini-gallery-grid {
+  --lavini-gallery-cols: var(--lavini-gallery-base);
+  --lavini-gallery-span: min(var(--lavini-gallery-cols), var(--lavini-gallery-feature));
+  --lavini-gallery-unit: calc((100cqi + var(--lavini-gallery-gap)) / var(--lavini-gallery-cols) - var(--lavini-gallery-gap));
+  display: grid;
+  gap: var(--lavini-gallery-gap);
+  grid-template-columns: repeat(var(--lavini-gallery-cols), minmax(0, 1fr));
+  grid-auto-rows: calc(var(--lavini-gallery-unit) / var(--lavini-gallery-ratio));
+}
+@container lavini-gallery (min-width: 26rem) {
+  .lavini-gallery-grid { --lavini-gallery-cols: var(--lavini-gallery-sm, var(--lavini-gallery-base)); }
+}
+@container lavini-gallery (min-width: 40rem) {
+  .lavini-gallery-grid { --lavini-gallery-cols: var(--lavini-gallery-md, var(--lavini-gallery-sm, var(--lavini-gallery-base))); }
+}
+@container lavini-gallery (min-width: 52rem) {
+  .lavini-gallery-grid { --lavini-gallery-cols: var(--lavini-gallery-lg, var(--lavini-gallery-md, var(--lavini-gallery-sm, var(--lavini-gallery-base)))); }
+}
+@container lavini-gallery (min-width: 64rem) {
+  .lavini-gallery-grid { --lavini-gallery-cols: var(--lavini-gallery-xl, var(--lavini-gallery-lg, var(--lavini-gallery-md, var(--lavini-gallery-sm, var(--lavini-gallery-base))))); }
+}
+.lavini-gallery-tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lavini-gallery-radius);
+  overflow: hidden;
+  box-shadow: var(--lavini-shadow-card);
+  background: var(--lavini-tint-soft);
+  color: var(--lavini-ink-on-plum);
+  font: 600 var(--lavini-text-sm) / 1.4 var(--lavini-font-sans);
+  text-align: start;
+  isolation: isolate;
+}
+.lavini-gallery-tile:first-child {
+  grid-column: span var(--lavini-gallery-span);
+  grid-row: span var(--lavini-gallery-span);
+}
+button.lavini-gallery-tile:enabled { cursor: pointer; }
+button.lavini-gallery-tile:enabled[aria-haspopup] { cursor: zoom-in; }
+button.lavini-gallery-tile:disabled { opacity: .55; cursor: not-allowed; }
+.lavini-gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--lavini-slow) var(--lavini-ease);
+}
+.lavini-gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.65rem .8rem .7rem;
+  overflow-wrap: anywhere;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--lavini-deep-solid) 92%, transparent) 60%);
+  transition: padding var(--lavini-slow) var(--lavini-ease);
+  text-wrap: balance;
+}
+.lavini-gallery-tile:first-child:nth-last-child(n+3) .lavini-gallery-caption {
+  padding-inline: 1rem;
+  font: var(--lavini-display-md);
+  letter-spacing: -.02em;
+}
+.lavini-gallery-expand {
+  position: absolute;
+  inset: .45rem .45rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lavini-scrim);
+  opacity: 0;
+  transition: opacity var(--lavini-fast);
+}
+.lavini-gallery-expand svg { width: 1rem; }
+button.lavini-gallery-tile:enabled:is(:hover, :focus-visible) .lavini-gallery-expand { opacity: 1; }
+button.lavini-gallery-tile:enabled:is(:hover, :focus-visible) .lavini-gallery-photo { transform: scale(1.05); }
+button.lavini-gallery-tile:enabled:is(:hover, :focus-visible) .lavini-gallery-caption { padding-bottom: 1rem; }
+button.lavini-gallery-tile:enabled:active .lavini-gallery-photo { transform: scale(1.015); }
+@container lavini-gallery (max-width: 24rem) {
+  .lavini-gallery-tile:not(:first-child:nth-last-child(n+3)) .lavini-gallery-caption {  padding-inline: .6rem; font-size: var(--lavini-text-xs); }
+}

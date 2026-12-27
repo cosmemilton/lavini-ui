@@ -1,0 +1,59 @@
+.lavini-alert {
+  --lavini-alert-bg: var(--lavini-info-soft);
+  --lavini-alert-edge: var(--lavini-info-line);
+  --lavini-alert-ink: var(--lavini-info-ink);
+  --lavini-ribbon-color: color-mix(in srgb, var(--lavini-alert-edge) 48%, transparent);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: 1.125rem;
+  color: var(--lavini-ink);
+  background: var(--lavini-alert-bg);
+  border: 1px solid var(--lavini-alert-edge);
+  border-radius: var(--lavini-radius-panel);
+  box-shadow: var(--lavini-shadow-card);
+  font: 450 var(--lavini-text-sm)/1.55 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+  container: lavini-alert / inline-size;
+}
+.lavini-alert[data-tone='warning'] {
+  --lavini-alert-bg: var(--lavini-warning-soft);
+  --lavini-alert-edge: var(--lavini-warning-line);
+  --lavini-alert-ink: var(--lavini-warning-ink);
+}
+.lavini-alert[data-tone='success'] {
+  --lavini-alert-bg: var(--lavini-success-soft);
+  --lavini-alert-edge: var(--lavini-success-line);
+  --lavini-alert-ink: var(--lavini-success-ink);
+}
+.lavini-alert[data-tone='danger'] {
+  --lavini-alert-bg: var(--lavini-danger-soft);
+  --lavini-alert-edge: var(--lavini-danger-line);
+  --lavini-alert-ink: var(--lavini-danger-ink);
+}
+.lavini-alert.lavini-ribbon::before { inset-inline-start: 38%; }
+.lavini-alert > .lavini-icon-badge {
+  background: color-mix(in srgb, var(--lavini-alert-edge) 63%, var(--lavini-alert-bg));
+  box-shadow: inset 0 1px 1px var(--lavini-highlight);
+}
+.lavini-alert-copy { display: grid; gap: .25rem; text-wrap: pretty; padding-inline-start: 1rem; }
+.lavini-alert-title {
+  color: var(--lavini-alert-ink);
+  font: var(--lavini-display-md);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.lavini-alert-action { margin-inline-start: 1.25rem; }
+.lavini-alert-close { grid-column: 4; align-self: start; margin: -.35rem -.35rem 0 .5rem; }
+@container lavini-alert (max-width: 34rem) {
+  .lavini-alert > .lavini-icon-badge { align-self: start; }
+  .lavini-alert-copy { padding-inline-start: .8rem; gap: .5rem; }
+  .lavini-alert-action { grid-column: 2 / -1; margin: .85rem 0 0 .8rem; }
+  .lavini-alert-close { grid-row: 1; }
+}
+@container lavini-alert (max-width: 19rem) {
+
+  .lavini-alert-copy { grid-column: 1 / -1; grid-row: 2; padding: .7rem 0 0; }
+  .lavini-alert-action { grid-column: 1 / -1; margin-inline-start: 0; }
+}
+.lavini-alert-sample { width: 18rem; }

@@ -1,0 +1,77 @@
+.lavini-input-otp {
+  --lavini-otp-gap: clamp(.2rem, 2%, .65rem);
+  --lavini-otp-tone: var(--lavini-plum);
+  display: flex;
+  position: relative;
+  gap: var(--lavini-otp-gap);
+  direction: ltr;
+  min-block-size: 44px;
+  cursor: text;
+}
+
+.lavini-input-otp-control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  cursor: inherit;
+  font-size: max(1rem, var(--lavini-text-md));
+}
+
+.lavini-input-otp-cell {
+  flex: 1 1 0;
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-inline-size: 0;
+  block-size: max(var(--lavini-control-lg), 3.1rem);
+  border-radius: var(--lavini-radius-tile);
+  border: 1px solid var(--lavini-line-control);
+  background: var(--lavini-glass);
+  color: var(--lavini-ink);
+  font: 400 2rem / 1 var(--lavini-font-display);
+  box-shadow: inset 0 1px 2px var(--lavini-highlight), 0 .25rem .6rem color-mix(in srgb, var(--lavini-plum) 7%, transparent);
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+
+.lavini-input-otp-cell[data-filled] {
+  background: var(--lavini-tint-soft);
+  border-color: color-mix(in srgb, var(--lavini-plum) 26%, var(--lavini-line-control));
+}
+.lavini-input-otp-dash {
+  align-self: center;
+  flex: 0 0 clamp(.6rem, 4%, 1rem);
+  height: 2px;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-orchid);
+}
+
+.lavini-input-otp-cell[data-current] {
+  border-color: var(--lavini-otp-tone);
+  background: var(--lavini-surface);
+}
+.lavini-input-otp-cell[data-current]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 25%;
+  bottom: .34rem;
+  height: 3px;
+  background: var(--lavini-otp-tone);
+  border-radius: var(--lavini-radius-pill);
+}
+.lavini-input-otp:not([data-disabled]):hover > .lavini-input-otp-cell { border-color: var(--lavini-orchid); }
+.lavini-input-otp:focus-within > :is([data-current], [data-selected]) {
+  border-color: var(--lavini-otp-tone);
+  box-shadow: 0 0 0 3px var(--lavini-focus-halo);
+}
+.lavini-input-otp:focus-within > [data-selected] { background: var(--lavini-selected); color: var(--lavini-ink-on-plum); }
+.lavini-input-otp[data-status='success'] { --lavini-otp-tone: var(--lavini-success-ink); }
+.lavini-input-otp[data-status='error'] { --lavini-otp-tone: var(--lavini-danger-ink); }
+.lavini-input-otp[data-status] > .lavini-input-otp-cell { border-color: var(--lavini-otp-tone); }
+.lavini-input-otp[data-disabled] { opacity: .64; cursor: not-allowed; }
+.lavini-input-otp[data-disabled] [data-current]::after { display: none; }
+@media (forced-colors: active) {
+  .lavini-input-otp:focus-within > :is([data-current], [data-selected]) { outline: 3px solid Highlight; }
+}

@@ -1,0 +1,81 @@
+.lavini-container {
+  --lavini-container-limit: 80rem;
+  --lavini-container-limit-sm: var(--lavini-container-limit);
+  --lavini-container-limit-md: var(--lavini-container-limit-sm);
+  --lavini-container-limit-lg: var(--lavini-container-limit-md);
+  --lavini-container-limit-xl: var(--lavini-container-limit-lg);
+  --lavini-container-inline: var(--lavini-gap);
+  --lavini-container-inline-sm: var(--lavini-container-inline);
+  --lavini-container-inline-md: var(--lavini-container-inline-sm);
+  --lavini-container-inline-lg: var(--lavini-container-inline-md);
+  --lavini-container-inline-xl: var(--lavini-container-inline-lg);
+  --lavini-container-block: 0;
+  --lavini-container-block-sm: var(--lavini-container-block);
+  --lavini-container-block-md: var(--lavini-container-block-sm);
+  --lavini-container-block-lg: var(--lavini-container-block-md);
+  --lavini-container-block-xl: var(--lavini-container-block-lg);
+  max-width: var(--lavini-container-limit);
+  padding-inline: var(--lavini-container-inline);
+  padding-block: var(--lavini-container-block);
+}
+
+@media (min-width: 36rem) {
+  .lavini-container {
+    max-width: var(--lavini-container-limit-sm);
+    padding-inline: var(--lavini-container-inline-sm);
+    padding-block: var(--lavini-container-block-sm);
+  }
+}
+
+@media (min-width: 48rem) {
+  .lavini-container {
+    max-width: var(--lavini-container-limit-md);
+    padding-inline: var(--lavini-container-inline-md);
+    padding-block: var(--lavini-container-block-md);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lavini-container {
+    max-width: var(--lavini-container-limit-lg);
+    padding-inline: var(--lavini-container-inline-lg);
+    padding-block: var(--lavini-container-block-lg);
+  }
+}
+
+@media (min-width: 80rem) {
+  .lavini-container {
+    max-width: var(--lavini-container-limit-xl);
+    padding-inline: var(--lavini-container-inline-xl);
+    padding-block: var(--lavini-container-block-xl);
+  }
+}
+.lavini-container {
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.lavini-container-guide {
+  border-inline: 1px solid var(--lavini-line-control);
+  display: grid;
+  gap: 1rem;
+}
+.lavini-container-guide > .lavini-kicker {
+  gap: .65rem;
+  font-size: var(--lavini-text-xs);
+  letter-spacing: .18em;
+}
+.lavini-container-guide > .lavini-kicker::before,
+.lavini-container-guide > .lavini-kicker::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1.5px;
+  background: currentColor;
+}
+.lavini-container-landscape {
+  width: 100%;
+  max-height: 14rem;
+  object-fit: cover;
+  border-radius: var(--lavini-radius-photo);
+}

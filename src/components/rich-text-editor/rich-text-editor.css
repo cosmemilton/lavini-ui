@@ -1,0 +1,186 @@
+.lavini-rich-text-editor {
+  --lavini-editor-inset: clamp(1.1rem, 5cqi, 2.4rem);
+  --lavini-editor-overlap: 1.38rem;
+  container: lavini-rich-text-editor / inline-size;
+  display: grid;
+  min-inline-size: 0;
+  inline-size: 100%;
+  color: var(--lavini-ink);
+  font: 450 var(--lavini-text-md) / 1.65 var(--lavini-font-sans);
+}
+
+.lavini-rich-text-editor-toolbar {
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .18rem 1.15rem;
+  justify-self: center;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 1.5rem);
+  margin-block-end: calc(-1 * var(--lavini-editor-overlap));
+  padding: .34rem .44rem;
+  background: var(--lavini-surface-solid);
+  box-shadow: var(--lavini-shadow-pill);
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-pill);
+}
+
+.lavini-rich-text-editor-group {
+  position: relative;
+  display: flex;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+}
+
+.lavini-rich-text-editor-group .lavini-button {
+  --lavini-btn-icon: 1.38em;
+}
+
+.lavini-rich-text-editor-group + .lavini-rich-text-editor-group::before {
+  position: absolute;
+  inset-inline-start: -.6rem;
+  block-size: 1.15rem;
+  inline-size: 1px;
+  background: var(--lavini-line-strong);
+  content: '';
+}
+
+.lavini-rich-text-editor-sheet {
+  min-inline-size: 0;
+  border-radius: var(--lavini-radius-card);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-card);
+  background: var(--lavini-surface);
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+
+.lavini-rich-text-editor-toolbar + .lavini-rich-text-editor-sheet {
+  padding-block-start: var(--lavini-editor-overlap);
+}
+
+.lavini-rich-text-editor:not([data-disabled]) .lavini-rich-text-editor-sheet:hover {
+  border-color: var(--lavini-line-strong);
+}
+
+.lavini-rich-text-editor .lavini-rich-text-editor-sheet:focus-within {
+  border-color: var(--lavini-focus);
+  box-shadow: 0 0 0 3px var(--lavini-focus-halo), var(--lavini-shadow-card);
+}
+
+.lavini-rich-text-editor[data-disabled] .lavini-rich-text-editor-sheet {
+  background: var(--lavini-surface-sunken);
+  cursor: not-allowed;
+  color: var(--lavini-ink-soft);
+}
+
+.lavini-rich-text-editor-body {
+  padding: min(1.6rem, var(--lavini-editor-inset)) var(--lavini-editor-inset);
+  outline: none;
+  caret-color: var(--lavini-plum);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lavini-rich-text-editor-body:is(:empty, [data-empty])::before {
+  content: attr(aria-placeholder);
+  color: var(--lavini-ink-soft);
+  position: absolute;
+  max-inline-size: calc(100% - 2 * var(--lavini-editor-inset));
+  pointer-events: none;
+}
+
+.lavini-rich-text-editor-body :is(h1, h2, h3, p, pre, blockquote, ul, ol) {
+  margin: .7em 0;
+}
+.lavini-rich-text-editor-body :is(h1, h2, h3) {
+  color: var(--lavini-ink-strong);
+  font: var(--lavini-display-md);
+  font-size: clamp(1.7rem, 6cqi, 2.65rem);
+  letter-spacing: -.034em;
+  margin-block-end: .32em;
+}
+
+.lavini-rich-text-editor-body h1 { font-size: clamp(2rem, 7cqi, 3.3rem); }
+.lavini-rich-text-editor-body h3 { font-size: clamp(1.4rem, 5cqi, 2rem); }
+.lavini-rich-text-editor-body :is(h1, h2, h3) :is(i, em) { color: var(--lavini-emphasis); }
+.lavini-rich-text-editor-body :is(b, strong) { font-weight: 740; }
+.lavini-rich-text-editor-body a { color: var(--lavini-plum); text-underline-offset: .2em; }
+.lavini-rich-text-editor-body pre { white-space: pre-wrap; }
+
+.lavini-rich-text-editor-body blockquote {
+  position: relative;
+  padding-inline-start: clamp(2.4rem, 9cqi, 4.25rem);
+  font: var(--lavini-display-sm);
+  font-size: clamp(1.35rem, 4cqi, 1.7rem);
+  line-height: 1.2;
+  font-style: italic;
+  letter-spacing: -.02em;
+  color: var(--lavini-plum-strong);
+  text-wrap: balance;
+}
+.lavini-rich-text-editor-body blockquote::before {
+  position: absolute;
+  inset: .64em auto auto 0;
+  inline-size: clamp(1.6rem, 6.4cqi, 3rem);
+  block-size: 1.5px;
+  background: var(--lavini-plum);
+  border-radius: var(--lavini-radius-pill);
+  content: '';
+}
+
+.lavini-rich-text-editor-body :is(ul, ol) { padding-inline-start: 1.6rem; }
+.lavini-rich-text-editor-body ol ::marker { color: var(--lavini-plum); font-weight: 700; }
+.lavini-rich-text-editor-body ul { list-style: none; }
+.lavini-rich-text-editor-body li { position: relative; text-wrap: pretty; }
+.lavini-rich-text-editor-body li + li { margin-block-start: .28em; }
+.lavini-rich-text-editor-body ul > li::before {
+  position: absolute;
+  inset-block-start: .32em;
+  inset-inline-start: -1.6rem;
+  inline-size: 1em;
+  block-size: 1em;
+  background: var(--lavini-plum);
+  /* A pétala de Blossom como marcador, sem gravar decoração no HTML editável. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath id='p' d='M12 11.2C10 9.6 8.5 7.3 8.9 4.9 9.2 3.1 10.5 2.2 12 2.2s2.8.9 3.1 2.7C15.5 7.3 14 9.6 12 11.2Z'/%3E%3Cuse href='%23p' transform='rotate(72 12 12)'/%3E%3Cuse href='%23p' transform='rotate(144 12 12)'/%3E%3Cuse href='%23p' transform='rotate(216 12 12)'/%3E%3Cuse href='%23p' transform='rotate(288 12 12)'/%3E%3Ccircle cx='12' cy='12' r='1.65'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: '';
+}
+
+.lavini-rich-text-editor-body > :first-child { margin-block-start: 0; }
+.lavini-rich-text-editor-body > :last-child { margin-block-end: 0; }
+
+@container lavini-rich-text-editor (max-width: 34rem) {
+  .lavini-rich-text-editor-toolbar {
+    gap: .08rem .8rem;
+    border-radius: var(--lavini-radius-panel);
+  }
+  .lavini-rich-text-editor-group { gap: 0; }
+  .lavini-rich-text-editor-group + .lavini-rich-text-editor-group::before { inset-inline-start: -.43rem; }
+  .lavini-rich-text-editor-toolbar:has(.lavini-rich-text-editor-group:nth-child(4)):not([data-standard])
+    .lavini-rich-text-editor-group::before { display: none; }
+}
+
+/* Dois pares de grupos, sem fio solto antes da segunda linha. */
+@container lavini-rich-text-editor (18rem <= width <= 34rem) {
+  .lavini-rich-text-editor-toolbar[data-standard] {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    padding-inline: .75rem;
+    column-gap: 1.2rem;
+  }
+  .lavini-rich-text-editor-toolbar[data-standard] .lavini-rich-text-editor-group:nth-child(odd)::before {
+    display: none;
+  }
+  .lavini-rich-text-editor-toolbar[data-standard] .lavini-rich-text-editor-group:nth-child(even)::before {
+    inset-inline-start: -.6rem;
+  }
+  .lavini-rich-text-editor-body h2 { font-size: 2rem; }
+}
+
+@container lavini-rich-text-editor (width < 18rem) {
+  .lavini-rich-text-editor-toolbar[data-standard] .lavini-rich-text-editor-group::before { display: none; }
+}

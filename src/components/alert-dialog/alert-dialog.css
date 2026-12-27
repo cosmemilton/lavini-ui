@@ -1,0 +1,43 @@
+.lavini-dialog.lavini-alert-dialog {
+  --lavini-alert-tile: 3.8rem;
+  --lavini-alert-overhang: calc(var(--lavini-alert-tile) / 2);
+  overflow: visible;
+  margin-block: var(--lavini-alert-overhang);
+  max-height: calc(100dvh - 2.5rem - var(--lavini-alert-tile));
+  text-align: center;
+}
+.lavini-alert-dialog .lavini-dialog-content {
+  position: static;
+  align-content: start;
+  padding-top: calc(var(--lavini-alert-overhang) + 1.35rem);
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+.lavini-alert-dialog .lavini-alert-dialog-tile[data-size] {
+  --lavini-icon-badge-side: var(--lavini-alert-tile);
+  position: absolute;
+  top: calc(-1 * var(--lavini-alert-overhang));
+  left: 50%;
+  translate: -50%;
+  border-radius: min(30%, var(--lavini-radius-card));
+  color: var(--lavini-ink-on-plum);
+  box-shadow: var(--lavini-shadow-action);
+  background: var(--lavini-danger-fill);
+}
+.lavini-alert-dialog .lavini-alert-dialog-tile[data-tone='warning'] { background: var(--lavini-warning-fill); }
+.lavini-alert-dialog .lavini-alert-dialog-tile[data-tone='info'] { background: var(--lavini-info-fill); }
+.lavini-alert-dialog .lavini-dialog-footer { justify-content: center; }
+.lavini-alert-dialog .lavini-dialog-description { text-wrap: balance; }
+.lavini-alert-dialog[data-preview] {
+  --lavini-alert-tile: 3rem;
+  --lavini-dialog-pad: 1rem;
+  width: min(17.5rem, 100%);
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-alert-dialog[data-preview] .lavini-dialog-content { gap: .65rem; padding-top: 2.5rem; }
+.lavini-alert-dialog[data-preview] h2 { font: var(--lavini-display-md); }
+@media (max-width: 26rem) {
+  .lavini-alert-dialog .lavini-dialog-footer .lavini-button { padding-inline: .9rem; }
+}

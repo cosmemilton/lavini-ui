@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-catalogo/
+.trabalho/
+*.tsbuildinfo
+.exemplos-*/
+*.tgz
+
+# Materiais de trabalho locais, credenciais e referências não distribuídas
+.claude/
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+docs/referencia/
+docs/fotos/

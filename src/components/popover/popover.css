@@ -1,0 +1,19 @@
+.lavini-popover {
+  position: relative;
+  max-width: min(var(--lavini-popover-limit, 100vw), var(--lavini-layer-width, 100vw - 24px));
+  border-radius: var(--lavini-radius-card);
+  background: var(--lavini-surface-solid);
+  border: 1px solid var(--lavini-line);
+  box-shadow: var(--lavini-shadow-float);
+  color: var(--lavini-ink);
+  font: 500 var(--lavini-text-sm)/1.55 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+}
+.lavini-popover-body {
+  max-height: calc(var(--lavini-layer-height, 100dvh - 1.5rem) - 2px);
+  border-radius: inherit;
+  padding: calc(var(--lavini-gap) + .25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lavini-popover:focus-visible { box-shadow: var(--lavini-shadow-float), 0 0 0 3px var(--lavini-focus-halo); }

@@ -1,0 +1,125 @@
+.lavini-choice-card {
+  container: lavini-choice / inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--lavini-line);
+  border-radius: var(--lavini-radius-card);
+  background: var(--lavini-glass);
+  box-shadow: var(--lavini-shadow-card);
+  color: var(--lavini-ink);
+  font: 450 var(--lavini-text-sm)/1.5 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+
+.lavini-choice-card-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.lavini-choice-card:has(> .lavini-choice-card-meta) {
+  --lavini-choice-extra: .6rem;
+  margin-top: .875rem;
+}
+.lavini-choice-card-meta {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 1.5rem;
+  max-width: calc(100% - 3rem);
+  transform: translateY(-50%);
+}
+.lavini-choice-card-meta > .lavini-badge {
+  font-size: var(--lavini-text-xs);
+  border-color: var(--lavini-line-control);
+  color: var(--lavini-plum-strong);
+}
+.lavini-choice-card-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'icon mark' 'copy copy';
+  align-items: center;
+  gap: .8rem;
+  padding: calc(var(--lavini-gap) + .22rem);
+  padding-block-start: calc(var(--lavini-gap) + var(--lavini-choice-extra, .22rem));
+}
+.lavini-choice-card-tile { grid-area: icon; }
+.lavini-choice-card-mark {
+  grid-area: mark;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--lavini-emphasis);
+  border-radius: 50%;
+  color: var(--lavini-ink-on-plum);
+  background: var(--lavini-surface);
+}
+.lavini-choice-card:has(> [type='checkbox']) .lavini-choice-card-mark { border-radius: var(--lavini-radius-check); }
+.lavini-choice-card-mark > svg {
+  scale: 0;
+  transition: scale var(--lavini-slow) var(--lavini-ease);
+}
+.lavini-choice-card-copy {
+  grid-area: copy;
+  display: grid;
+  min-width: 0;
+  gap: .35rem;
+}
+.lavini-choice-card-title {
+  font: var(--lavini-display-sm);
+  letter-spacing: -.02em;
+  color: var(--lavini-ink-strong);
+}
+.lavini-choice-card-description { color: var(--lavini-ink-soft); text-wrap: pretty; }
+.lavini-choice-card-error { color: var(--lavini-danger-ink); font-weight: 600; }
+.lavini-choice-card-content:not(:has(.lavini-choice-card-tile)) {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'copy mark';
+  align-items: start;
+}
+@container lavini-choice (min-width: 17rem) {
+  .lavini-choice-card-content {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'icon copy mark';
+    align-items: start;
+  }
+}
+
+.lavini-choice-card:has(> input:enabled):hover { border-color: var(--lavini-line-control); }
+.lavini-choice-card:has(> input:checked) {
+  border-color: var(--lavini-plum);
+  box-shadow: inset 0 0 0 .5px var(--lavini-plum), var(--lavini-shadow-card);
+  background: var(--lavini-tint-soft);
+}
+.lavini-choice-card:has(> input:checked) .lavini-choice-card-tile { background: var(--lavini-surface); }
+.lavini-choice-card:has(> input:checked) .lavini-choice-card-mark {
+  border-color: transparent;
+  background: var(--lavini-action);
+  box-shadow: var(--lavini-action-light);
+}
+.lavini-choice-card:has(> input:checked) .lavini-choice-card-mark > svg { scale: 1; }
+.lavini-choice-card:has(> input:enabled):active { box-shadow: var(--lavini-shadow-press); }
+.lavini-choice-card:has(> input:focus-visible) {
+  outline: 3px solid var(--lavini-focus);
+  outline-offset: 3px;
+}
+.lavini-choice-card:has(> input[aria-invalid='true']) { border-color: var(--lavini-danger-ink); }
+.lavini-choice-card:has(> input:disabled) {
+  box-shadow: none;
+  cursor: not-allowed;
+  background: var(--lavini-surface-sunken);
+}
+.lavini-choice-card:has(> input:disabled) :is(.lavini-choice-card-tile, .lavini-choice-card-mark) { opacity: .6; }
+.lavini-choice-card:has(> input:disabled) .lavini-choice-card-title { color: var(--lavini-ink-soft); }
+@media (forced-colors: active) {
+  .lavini-choice-card:has(> input:checked) .lavini-choice-card-mark { border-color: currentColor; }
+}

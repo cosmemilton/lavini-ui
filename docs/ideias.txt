@@ -1,0 +1,135 @@
+# slug | lote | ideia de desenho (o que muda em relação a qualquer kit comum)
+icon | base | Traço de 1.75 em ameixa. Opção de sombra: uma pétala lilás deslocada atrás do ícone, no canto inferior direito. Enquanto o ícone carrega, uma flor apagada guarda o lugar.
+text | base | Papéis prontos: título em Cormorant, corpo em Manrope, etiqueta com fio e versalete, nota. A palavra destacada vira itálico em ameixa. Trunca em uma ou várias linhas.
+button | base | Pílula. Principal em ameixa com luz de orquídea; secundário em vidro com contorno; suave em lilás; discreto só texto. Seta opcional dentro de um círculo. Carregando: flor acende pétala por pétala sem mudar a largura.
+icon-badge | base | Três silhuetas para o fundo do símbolo: azulejo, círculo e corola de cinco pétalas. Tons semânticos e contador pequeno encaixado na borda.
+badge | base | Etiqueta-pílula cheia em lilás ou só com contorno, ponto de tom, ícone à esquerda e contador redondo em Cormorant. Nunca quebra linha.
+field | base | Rótulo em Manrope 650 e, na mesma linha à direita, a dica em itálico Cormorant. Erro abaixo com pétala vinho e texto, sem deslocar o que vem depois quando possível.
+label | base | Rótulo com florzinha no lugar do asterisco para obrigatório e "opcional" em itálico Cormorant.
+input | base | Pílula leitosa com luz interna, ícone ameixa e foco com contorno orquídea e halo lilás. Modo numérico com círculos de menos e mais nas pontas. Senha com olho.
+card | base | Vidro com foto embutida em raio concêntrico, etiquetas, título Cormorant e círculo-seta. Versões: vertical, horizontal como a lista do blog, capa com foto sob véu ameixa e profundo com fita.
+dialog | base | Painel sólido de raio grande com contorno branco fino, véu ameixa desfocado, etiqueta com fio, título Cormorant e fechar em círculo lilás. Opção de faixa de arte à esquerda, como a tela de entrar. No celular sobe da base.
+popover | base | Painel sólido ligado ao gatilho por uma haste: linha curva curta com um botão de flor na ponta, no lugar do triângulo.
+portal | base | Cápsula encaixada em um dos seis cantos da janela, com recuo e fio de identificação. O exemplo mostra o canto escolhido em um mapa da janela.
+theme-provider | base | Miniaplicativo do blog que muda de dia para noite e de confortável para compacto na hora, mostrando o que cada ajuste alcança.
+theme-scope | base | A mesma composição em duas metades lado a lado, dia e noite, com o fio dividindo as duas.
+theme-script | base | Linha do tempo do carregamento em três momentos (HTML, script, hidratação) mostrando que o tema já nasce certo, mais o código para colar.
+theme-toggle | base | Chave larga com céu: de dia, sol sobre lilás claro; à noite, lua sobre ameixa com pontos de luz. O botão desliza e se transforma. Compacto: azulejo com o ícone.
+theme-menu | base | Menu com paisagens em miniatura para dia, noite e sistema, feitas de fitas e lua, com marca de flor no escolhido e densidade logo abaixo.
+
+box | estrutura | Superfície que muda de peso: nenhuma, vidro, lilás ou ameixa profundo com fita. O exemplo mostra os quatro pesos lado a lado com o mesmo conteúdo.
+container | estrutura | Largura máxima com réguas: fios verticais nas margens e a medida em versalete no topo, visíveis só no exemplo.
+stack | estrutura | Pilha com espaço regular e divisor opcional em fio. Exemplo com um cartão de publicação montado de verdade.
+row | estrutura | Linha com alinhamento, espaço e quebra. Exemplo com assinatura de artigo: foto, nome, data e ação alinhados pela linha de base.
+col | estrutura | Coluna responsiva com largura e respiro próprios. Exemplo como coluna de jornal com capitular em Cormorant.
+grid | estrutura | Item com tamanhos por faixa de tela. Exemplo em mosaico de fotos e azulejos lilás, estilo mural de feira de ciências.
+grid-container | estrutura | Grade de 12 colunas ou de encaixe automático. Exemplo com as colunas desenhadas ao fundo em lilás bem claro.
+aspect-ratio | estrutura | Foto embutida com raio concêntrico e etiqueta da proporção no canto. Exemplo com 1:1, 4:3, 16:9 e 21:9 alinhadas como contato de fotógrafo.
+separator | estrutura | Fio simples, fio com texto no meio, galho levemente curvo com botão de flor no centro e fio vertical como o do rodapé.
+skeleton | estrutura | Silhuetas leitosas com um véu de luz orquídea que cruza todas na mesma direção. Modelos de texto, foto, círculo e cartão de publicação inteiro.
+scroll-area | estrutura | Barra fina em ameixa dentro de trilho lilás e bordas que se desfazem no fundo quando há mais conteúdo.
+frame | estrutura | Documento emoldurado como quadro: margem leitosa larga, filete interno e plaqueta com o título em versalete embaixo.
+canvas | estrutura | Mesa de trabalho com fundo de pétalas miúdas, grade fina ou liso, e folha central com sombra ameixa.
+resizable | estrutura | Divisa com um puxador em cápsula de três botões de flor. Ao arrastar, a medida aparece em uma etiqueta junto do puxador. Teclado completo.
+page | estrutura | Fundo do blog com fitas opcionais, largura e recuo prontos. Exemplo com página de artigos reduzida.
+page-header | estrutura | Título Cormorant enorme com palavra em itálico, etiqueta com fio, descrição, dados e ações à direita, alinhadas pela base do título.
+section-header | estrutura | Fio com versalete como o do blog; versão com título Cormorant e descrição; ações discretas na ponta.
+panel | estrutura | Painel com azulejo e título na mesma linha, corpo respirado e rodapé em lilás bem claro com o raio do painel.
+toolbar | estrutura | Cápsula flutuante igual ao cabeçalho do blog, com grupos separados por fio vertical. Densidades, quebra e alinhamento.
+
+app-shell | moldura | Aplicação inteira: cabeçalho em pílula flutuante, lateral em vidro e conteúdo sobre o fundo com fitas. No celular a lateral vira gaveta.
+sidebar | moldura | Categorias do blog: azulejo mais texto grande, e subitens presos por galho. Item atual em lilás. Recolhida mostra só os azulejos com dica. Versão ameixa profundo com fita.
+topbar | moldura | Pílula flutuante com início, centro e fim; marca com azulejo e subtítulo em versalete; item atual com fio.
+workbench | moldura | Bancada: cabeçalho e barra em cápsula, folha no centro e inspetor à direita que recolhe sem perder o estado. Empilha no celular.
+inspector | moldura | Propriedades em linhas rótulo e controle, seções abertas por fio com versalete, controles pequenos e alinhados na mesma coluna.
+filter-bar | moldura | Filtros em pílula, o ativo em ameixa com contador; busca em pílula com botão embutido; resumo do que está filtrado e limpar.
+list-panel | moldura | Título Cormorant com o total ao lado em itálico, filtros logo abaixo e tabela sem moldura extra: tudo na mesma folha.
+metric-grid | moldura | Uma única folha de vidro dividida por fios verticais em vez de vários cartões, com nome do grupo em versalete.
+table | moldura | Cabeçalho em versalete miúdo, fios finos entre linhas, primeira coluna forte, linha sob o cursor em lilás com pontas arredondadas. Sem zebra.
+disclosure | moldura | Título, dado à direita e círculo com divisa que gira. Aberto, um galho desce do círculo e abraça o conteúdo. Nativo, sem script.
+menubar | moldura | Cápsula com menus que abrem em painel sólido; passar de um menu ao outro com as setas; ação em pílula na ponta.
+navigation-menu | moldura | Texto com fio de 3px que desliza de um item ao outro. Versões simples e com contador.
+mega-menu | moldura | Painel largo com colunas tituladas em versalete, itens com azulejo e descrição, e à direita um destaque com foto sob véu ameixa.
+mega-menu-search | moldura | A pílula de busca do blog, que se abre em painel com sugestões agrupadas; o trecho encontrado fica em itálico ameixa. Teclado completo.
+user-menu | moldura | Gatilho em cápsula com retrato e nome; painel com cabeçalho em ameixa profundo e fita, retrato sobre a borda e itens embaixo.
+breadcrumb | moldura | Caminho com divisas finas; a página atual em Cormorant itálico; os níveis do meio dobram em reticências que abrem menu.
+pagination | moldura | Números em Cormorant, atual em círculo ameixa, setas em círculos lilás nas pontas. Compacta: cápsula "3 de 12".
+
+button-group | acoes | Cápsula única dividida por fios, na horizontal ou na vertical, com raio só nas pontas e item escolhido em lilás.
+split-button | acoes | Ação principal com um círculo claro embutido na ponta direita que abre as opções, como o botão dentro da busca do blog.
+link | acoes | Fio que nasce da esquerda ao passar o cursor. Versões no texto, avulso com seta e discreto. Externo com ícone e aviso para leitor de tela.
+dropdown-menu | acoes | Painel sólido com itens em pílula, ícone ameixa, atalho em tecla e grupos por fio com versalete. Itens de marcar com flor e submenu.
+context-menu | acoes | Nasce no ponto do clique com um botão de flor marcando a origem. Mesmos itens do menu, com ação perigosa em vinho.
+command | acoes | Paleta com busca grande em Cormorant itálico, grupos em versalete, item atual em lilás com círculo-seta e rodapé com as teclas.
+alert-dialog | acoes | Painel estreito com um azulejo vinho apoiado metade para fora da borda superior, pergunta em Cormorant e saída segura em destaque.
+confirm-dialog | acoes | Ícone à esquerda e texto à direita, resumo do que vai acontecer em uma ficha, botão com flor enquanto envia e campos travados.
+drawer | acoes | Gaveta solta das bordas da janela por um recuo, com raio grande nos quatro cantos; lateral ou inferior com puxador; rodapé fixo.
+hover-card | acoes | Cartão de prévia com foto no topo, assunto, resumo e autoria, ligado ao texto por haste.
+portal-panel | acoes | Painel de ajuda encaixado no canto, com cabeçalho em ameixa, conteúdo e campo; recolhe em uma cápsula.
+progress-modal | acoes | Etapas ao longo de um galho: botão fechado, flor abrindo, flor aberta com visto, pétala vinho para falha. Barra geral e tempo no topo.
+toast-provider | acoes | Pilha no canto com os avisos encaixados um atrás do outro, que se abre ao passar o cursor. Fila, posição e limite.
+toast-notice | acoes | Cápsula com azulejo do tom, título, ação em texto e um fio na base que encolhe até o aviso sair; pausa com o cursor.
+alert | acoes | Superfície no tom suave com azulejo grande, título Cormorant e onda do próprio tom no canto direito. Ação e fechar. Sem tarja lateral.
+progress | acoes | Trilho lilás com preenchimento ameixa e uma florzinha na ponta que acompanha o avanço; valor em Cormorant. Indeterminado: luz que corre.
+status-dot | acoes | Ponto com halo que respira em forma de corola suave; três tamanhos, rótulo ao lado e formas distintas por estado, além da cor.
+log-view | acoes | Folha ameixa escura com linhas em mono, hora apagada, símbolo por estado e cápsula "ir para o fim" quando se sobe a rolagem.
+empty | acoes | Ilustração em traço: galho com pétalas caindo em lilás. Título Cormorant, frase curta e uma ação.
+
+accordion | conteudo | Cartões-pílula com número em Cormorant ou azulejo, título e círculo com mais que gira para fechar. Aberto fica lilás e um galho leva do número ao texto.
+collapsible | conteudo | Gatilho livre e conteúdo que se desenrola com um fio crescendo à esquerda na mesma velocidade.
+carousel | conteudo | Cartão central inteiro e vizinhos espiando nas laterais, menores e apagados. Marcadores viram cápsula no atual. Setas em círculo.
+tabs | conteudo | Três caras: fio que desliza sob o texto, cápsula com o atual em ameixa e trilho vertical como o "Nesta página" do blog.
+tabs-list | conteudo | A régua das abas: rolagem suave quando não cabe, bordas que se desfazem e indicador que desliza.
+tabs-trigger | conteudo | Gatilho com ícone, contador e estados; o atual ganha peso sem mudar a largura.
+tabs-content | conteudo | Conteúdo que entra com um leve deslize na direção da aba escolhida e pode ficar montado.
+wizard | conteudo | Etapas como botões de flor ao longo do galho: número em Cormorant, atual aberta em contorno, concluída em flor cheia com visto. Horizontal e vertical.
+timeline | conteudo | Galho vertical com datas em Cormorant itálico à esquerda e cartões à direita; o ramo muda de lado em telas largas quando pedido.
+tree-view | conteudo | Categorias do blog levadas a sério: cotovelos arredondados, pastas em azulejo, marcação em três estados, busca que realça e arraste opcional.
+item | conteudo | Linha com azulejo ou foto, título, descrição, dado e círculo-seta. Em grupo, uma folha só com fios.
+summary-list | conteudo | Rótulo e valor unidos por uma linha pontilhada, como sumário de livro; versão empilhada em grade; tom por valor.
+avatar | conteudo | Retrato com anel duplo branco e lilás; sem foto, iniciais em Cormorant sobre lilás; presença com forma própria; grupo sobreposto com o resto em número.
+kbd | conteudo | Tecla leitosa com base lilás mais grossa e letra em Manrope; combinações unidas por um mais discreto.
+code-block | conteudo | Folha ameixa escura com linguagem em versalete, nome do arquivo e copiar em círculo; cores de sintaxe em orquídea, ouro e verde-água; em linha, etiqueta lilás.
+gallery | conteudo | Mosaico com a primeira foto maior, legenda que sobe do rodapé da foto e abertura em tela cheia.
+lightbox | conteudo | Sala escura ameixa: foto com filete claro, legenda em Cormorant itálico, tira de miniaturas e contador.
+qr-code | conteudo | Módulos arredondados em ameixa sobre folha leitosa, olhos com raio, centro livre para uma flor e ações de copiar e baixar. Precisa ler no celular.
+
+checkbox | campos | Quadradinho de canto suave que enche de ameixa com o visto desenhado; três estados; versão em pílula compacta e em linha com descrição.
+radio-group | campos | O marcado é uma flor que abre dentro do círculo. Versões em lista, em cartão e em linha única.
+switch | campos | Trilho lilás que vira ameixa e pérola branca com sombra; no ligado, uma florzinha aparece dentro da pérola. Dois tamanhos.
+choice-card | campos | Cartão de vidro com azulejo, título Cormorant e descrição; escolhido ganha contorno ameixa, fundo lilás e flor no canto. Etiqueta de destaque montada na borda.
+choice-card-group | campos | Legenda com fio e grade que se ajusta; os cartões têm a mesma altura e navegam por setas.
+option-row | campos | Preferências em uma folha só com fios entre as linhas; título, explicação e chave alinhada à direita, ou outro controle.
+textarea | campos | Folha leitosa com raio de cartão, rodapé com contador em Cormorant e adornos; cresce com o texto.
+input-group | campos | Uma pílula com prefixo e sufixo separados por fio vertical e botão embutido com recuo, igual à busca do blog.
+input-otp | campos | Casas em azulejo com dígito grande em Cormorant, fio sob a casa atual e traço curto entre grupos. Aceita colar.
+native-input | campos | Campo nativo com rótulo dentro da folha, acima do valor, e mensagem do navegador com estilo da casa. Data, hora, número.
+native-select | campos | Seleção nativa em pílula com divisa dentro de círculo lilás e rótulo ligado.
+password-strength | campos | Flor de cinco pétalas que abre conforme a senha melhora, nível em Cormorant e lista do que falta com vistos.
+form | campos | Folha grande como a tela de entrar: etiqueta com fio, título Cormorant, grade de duas colunas e ações na base; arte opcional ao lado.
+form-actions | campos | Barra em cápsula com cancelar discreto e enviar em ameixa, ligada ao formulário pelo id; pode grudar na base.
+signal-list | campos | Redes em uma folha: nome, cadeado e hastes de sinal; a conectada em lilás com etiqueta. Rádios nativos.
+signal-bars | campos | Cinco hastes que crescem com a ponta em botão de flor; acesas em ameixa, apagadas em lilás; tom por intensidade.
+
+select | selecao | Pílula com círculo-divisa; painel sólido com itens em pílula, ícone, descrição e flor no escolhido; limpar e estados.
+combobox | selecao | Digita e filtra; trecho encontrado em itálico ameixa; vazio com galho pequeno e sugestão de criar.
+combobox-multi | selecao | Escolhidos viram etiquetas dentro da própria pílula, que cresce em linhas; lista com caixas que não fecha.
+multi-select | selecao | Compacto: o gatilho resume em "3 de 8" com um anel de proporção; painel com marcar todos e limpar.
+slider | selecao | Fio grosso com preenchido em ameixa, pérola com miolo de flor, marcas como botões e valor em bolha Cormorant. Faixa nativa por baixo.
+file-upload | selecao | Área com contorno tracejado em curva de pétala e ícone que levanta ao arrastar; arquivos em linhas com miniatura, progresso e erro.
+signature-pad | selecao | Folha creme com linha de base e a marca x; tinta ameixa com espessura pela velocidade; desfazer e limpar em círculos.
+rich-text-editor | selecao | Barra em cápsula sobre a folha e texto com a tipografia do blog: títulos Cormorant, citação com fio, listas com pontos de flor.
+calendar | selecao | Mês em Cormorant itálico grande, dias em círculo, hoje com fio embaixo, escolhido em ameixa, intervalo como fita lilás contínua e pontos de evento.
+
+chart-frame | dados | Folha de gráfico: título Cormorant, legenda em etiquetas, dica do dado principal e troca entre gráfico e tabela. Vazio, carregando e erro desenhados.
+bar-chart | dados | Hastes com topo arredondado e degradê orquídea para ameixa, base em fio, valor em Cormorant sobre a maior. Vertical e horizontal.
+line-chart | dados | Curva ameixa de 2px com área lilás que se desfaz, último ponto como botão de flor com valor em bolha, cursor em fio.
+comparison-line-chart | dados | Dois canteiros empilhados com o mesmo eixo de tempo, cada série com sua escala, e um único cursor que lê os dois. Contínua e tracejada. Sem eixo duplo sobreposto.
+donut-chart | dados | Anel de segmentos com pontas redondas e respiro entre eles, total em Cormorant no centro e legenda com valor e porcentagem.
+gauge | dados | Arco com marcas finas como estames, preenchido em ameixa, ponteiro de flor na ponta e valor central em Cormorant.
+metric-card | dados | Etiqueta em versalete, número enorme em Cormorant, tendência em pílula com seta e minigráfico na base; versão ameixa profundo com fita.
+ratio-bar | dados | Peças em cápsula com respiro, nome e valor dentro ou abaixo quando não cabe; alça em pérola entre duas peças com leitura do par.
+map | dados | Leaflet com alfinetes em gota de pétala por tom, balão leitoso, controles em círculos, ladrilhos tingidos de lilás e filtro no escuro. Escolha de coordenada.
+scheduler | dados | Agenda com horas em Cormorant, eventos em blocos tingidos com raio, sobrepostos lado a lado, linha do agora em fio ameixa com botão de flor. Dia e semana.
+data-table | dados | Tabela em folha única com ordenar, paginar, barra, vazio e painel de detalhe que abre preso por galho à linha.
+data-table-actions | dados | Barra em ameixa profundo que surge sobre a base da tabela com a contagem e as ações da seleção; em repouso, ações da tabela em pílulas.

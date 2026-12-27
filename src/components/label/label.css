@@ -1,0 +1,23 @@
+.lavini-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  max-inline-size: 100%;
+  color: var(--lavini-ink-strong);
+  font: 650 var(--lavini-text-md) / 1.4 var(--lavini-font-sans);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.lavini-label[for] { cursor: pointer; }
+.lavini-label-required {
+  flex: none;
+  display: inline-flex;
+  color: var(--lavini-plum);
+}
+.lavini-label-optional {
+  margin-inline-start: .24em;
+  flex: none;
+  max-inline-size: 58%;
+  color: var(--lavini-emphasis);
+  font: italic 400 1.25rem / 1.1 var(--lavini-font-display);
+}

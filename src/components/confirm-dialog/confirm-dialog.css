@@ -1,0 +1,55 @@
+.lavini-confirm-dialog .lavini-dialog-content {
+  --lavini-confirm-indent: 4rem;
+  gap: .8rem;
+  align-content: start;
+}
+.lavini-confirm-dialog .lavini-dialog-heading { position: relative; padding-left: var(--lavini-confirm-indent); }
+.lavini-confirm-dialog .lavini-dialog-heading .lavini-icon-badge {
+  position: absolute;
+  top: -.15rem;
+  left: 0;
+}
+.lavini-confirm-dialog .lavini-dialog-description { margin-left: var(--lavini-confirm-indent); text-wrap: pretty; }
+.lavini-confirm-dialog .lavini-dialog-content:not(:has(> .lavini-dialog-description)) .lavini-dialog-heading {
+  display: grid;
+  align-items: center;
+  min-height: 3rem;
+}
+.lavini-confirm-dialog-summary {
+  margin-top: .4rem;
+  border-radius: var(--lavini-radius-photo);
+  padding: 1rem 1.125rem;
+  color: var(--lavini-plum-strong);
+  background: var(--lavini-tint-soft);
+  font-size: var(--lavini-text-sm);
+}
+.lavini-confirm-dialog-summary .lavini-kicker { font-size: .7rem; gap: .7rem; margin-bottom: .45rem; }
+.lavini-confirm-dialog-summary .lavini-kicker::before { width: 1.5rem; }
+.lavini-confirm-dialog-fields {
+  display: grid;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: .4rem 0 0;
+  gap: var(--lavini-gap);
+}
+.lavini-confirm-dialog-fields:disabled .lavini-input {
+  background: var(--lavini-surface-sunken);
+  border-color: var(--lavini-line);
+  box-shadow: none;
+}
+.lavini-confirm-dialog-fields :disabled { color: var(--lavini-ink-soft); }
+.lavini-confirm-dialog[data-preview] {
+  width: min(18rem, 100%);
+  --lavini-dialog-pad: 1rem;
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-confirm-dialog[data-preview] .lavini-dialog-content { --lavini-confirm-indent: 3rem; gap: .55rem; }
+.lavini-confirm-dialog[data-preview] .lavini-dialog-heading { min-height: 2.35rem; }
+.lavini-confirm-dialog[data-preview] h2 { font: var(--lavini-display-md); }
+.lavini-confirm-dialog[data-preview] .lavini-confirm-dialog-summary { padding: .55rem .8rem; margin: 0; }
+.lavini-confirm-dialog[data-preview] .lavini-dialog-footer { margin-top: .1rem; }
+@media (max-width: 26rem) {
+  .lavini-confirm-dialog .lavini-dialog-heading h2 { font-size: 2rem; }
+  .lavini-confirm-dialog .lavini-button { padding-inline: .9rem; }
+}

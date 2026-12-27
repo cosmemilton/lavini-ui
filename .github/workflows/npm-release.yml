@@ -1,0 +1,37 @@
+name: Publicar biblioteca npm
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Tag existente (ex. v0.1.1)
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'cosmemilton/lavini-ui'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.release_tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Validar tag e versão
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          node --input-type=commonjs -e 'const assert = require("node:assert/strict"); const p = require("./package.json"); assert.equal(process.env.RELEASE_TAG, "v" + p.version); assert.equal(p.name,"lavini-ui"); assert.equal(p.private,undefined);'
+      - run: npm ci
+      - run: npm run prepublishOnly
+      - run: npm pack --dry-run
+      - name: Publicar com identidade OIDC
+        run: npm publish --access public --provenance --ignore-scripts

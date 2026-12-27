@@ -1,0 +1,18 @@
+.lavini-row-avatar {
+  display: block;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--lavini-highlight);
+  box-shadow: var(--lavini-shadow-pill);
+}
+.lavini-row-signature {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.lavini-row-filter .lavini-field {
+  flex: 1;
+  min-width: 0;
+}

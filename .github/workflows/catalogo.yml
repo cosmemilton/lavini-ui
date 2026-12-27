@@ -30,9 +30,11 @@ jobs:
       - name: Verificar arquivos públicos
         run: |
           test -s dist-catalogo/index.html
+          test -s dist-catalogo/robots.txt
+          test -s dist-catalogo/sitemap.xml
           test -z "$(find dist-catalogo -mindepth 1 -name '.*' -print -quit)"
           test -z "$(find dist-catalogo ! -type f ! -type d -print -quit)"
-          test -z "$(find dist-catalogo -type f ! -regex '.*\.\(html\|js\|css\|jpg\|jpeg\|png\|webp\|svg\|woff2\|woff\|ico\|gif\|avif\|txt\)$' -print -quit)"
+          test -z "$(find dist-catalogo -type f ! -path 'dist-catalogo/sitemap.xml' ! -regex '.*\.\(html\|js\|css\|jpg\|jpeg\|png\|webp\|svg\|woff2\|woff\|ico\|gif\|avif\|txt\)$' -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
           name: lavini-catalogo

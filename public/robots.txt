@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lavini.miltonjunior.dev.br/sitemap.xml

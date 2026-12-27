@@ -1,8 +1,8 @@
 {
   "name": "lavini-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "127 componentes React em ameixa e lilás, com vidro leitoso e títulos em Cormorant Garamond.",
+  "description": "130 componentes React em ameixa e lilás, com vidro leitoso e títulos em Cormorant Garamond.",
   "sideEffects": [
     "**/*.css"
   ],
@@ -38,7 +38,8 @@
     "verificar": "node scripts/verificar.mjs",
     "comportamento": "node scripts/comportamento.mjs",
     "prefixos": "node scripts/prefixos.mjs",
-    "prepublishOnly": "npm run tipos && npm run build && npm run prefixos && npm run exemplos"
+    "prepublishOnly": "npm run tipos && npm run build && npm run prefixos && npm run exemplos",
+    "test:catalogo": "npm run build:catalogo && node scripts/catalogo.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

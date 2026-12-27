@@ -133,3 +133,9 @@ map | dados | Leaflet com alfinetes em gota de pétala por tom, balão leitoso, 
 scheduler | dados | Agenda com horas em Cormorant, eventos em blocos tingidos com raio, sobrepostos lado a lado, linha do agora em fio ameixa com botão de flor. Dia e semana.
 data-table | dados | Tabela em folha única com ordenar, paginar, barra, vazio e painel de detalhe que abre preso por galho à linha.
 data-table-actions | dados | Barra em ameixa profundo que surge sobre a base da tabela com a contagem e as ações da seleção; em repouso, ações da tabela em pílulas.
+
+site-shell|moldura|Fundo de ondas em SVG próprio, pilha de navegação em vidro e regiões com a mesma largura.
+
+hero|moldura|Tipografia editorial, duas colunas responsivas e cartão fotográfico com um único destino navegável.
+
+article-layout|moldura|Artigo em vidro, trilha e sumário lateral fixo; títulos Cormorant, seções e navegação editorial.

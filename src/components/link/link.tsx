@@ -4,7 +4,7 @@ import { cx } from '../../internal/cx';
 import { LaviniIcon } from '../icon';
 
 export type LaviniLinkTone = 'default' | 'primary' | 'secondary' | 'neutral' | 'danger' | 'success' | 'warning' | 'info' | 'inherit';
-export type LaviniLinkVariant = 'inline' | 'standalone' | 'subtle' | 'card' | 'button';
+export type LaviniLinkVariant = 'inline' | 'standalone' | 'subtle' | 'card' | 'button' | 'plain';
 export type LaviniLinkProps = ComponentProps<'a'> & {
   href: string;
   active?: boolean;
@@ -31,7 +31,7 @@ export function LaviniLink({
       className={cx('lavini-link', 'lavini-focusable', button && 'lavini-button', className)}
       data-tone={tone} data-variant={button ? 'primary' : variant}
       data-active={active || undefined} data-external={external || undefined}>
-      {variant === 'card' ? children : <span className="lavini-link-text">{children}</span>}
+      {variant === 'card' || variant === 'plain' ? children : <span className="lavini-link-text">{children}</span>}
       {arrow && (
         <LaviniIcon className="lavini-link-arrow" size="1.15em">
           {external ? <ArrowUpRight /> : <ArrowRight />}

@@ -12,6 +12,7 @@ export type LaviniInputProps = Omit<ComponentProps<'input'>, 'size'> &
   Pick<LaviniFieldProps, 'label' | 'labelHint' | 'optional' | 'optionalLabel' | 'requiredLabel' |
     'density' | 'error' | 'success' | 'layout' | 'reserveMessage'> & {
     size?: 'sm' | 'md' | 'lg';
+    appearance?: 'default' | 'floating';
     startIcon?: ReactNode;
     endIcon?: ReactNode;
     startButton?: ReactNode;
@@ -30,7 +31,7 @@ export type LaviniInputProps = Omit<ComponentProps<'input'>, 'size'> &
 /** Input nativo. A ref e os eventos se referem ao campo, inclusive nas ações auxiliares. */
 export function LaviniInput({
   id, ref, label, labelHint, required, optional, requiredLabel, optionalLabel, layout,
-  type = 'text', numeric, size = 'md', density, helperText, error, success, reserveMessage = true,
+  type = 'text', numeric, size = 'md', appearance = 'default', density, helperText, error, success, reserveMessage = true,
   startIcon, endIcon, startButton, endButton, clearable, clearLabel = strings.clear, onClear,
   incrementLabel = strings.increment, decrementLabel = strings.decrement,
   showPasswordLabel = strings.showPassword, hidePasswordLabel = strings.hidePassword,
@@ -72,7 +73,7 @@ export function LaviniInput({
       required={required} optional={optional} requiredLabel={requiredLabel} optionalLabel={optionalLabel}
       density={density} error={error} description={helperText} success={success}
       reserveMessage={reserveMessage} style={{ width }}>
-      <div className="lavini-input" data-size={size} data-numeric={number || undefined}
+      <div className="lavini-input" data-size={size} data-appearance={appearance} data-numeric={number || undefined}
         data-status={error ? 'error' : success ? 'success' : undefined}
         data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
         {number && (

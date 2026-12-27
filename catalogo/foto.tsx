@@ -1,5 +1,6 @@
 import { Component, useEffect, useState, type ReactNode } from 'react';
-import { LaviniThemeProvider } from '../src/components/theme-provider';
+import { LaviniBox, LaviniText, LaviniGridContainer } from 'lavini-ui/server';
+import { LaviniThemeProvider } from 'lavini-ui/theme';
 import { carregarDemonstracao, fichas, folhasComErro, pronto } from './registro';
 import type { Demonstracao } from './tipos';
 
@@ -11,7 +12,7 @@ class Barreira extends Component<{ nome: string; children: ReactNode }, { erro?:
     return { erro: erro.message };
   }
   override render() {
-    return this.state.erro ? <pre data-quebrou={this.props.nome} style={{ color: '#a12450', whiteSpace: 'pre-wrap' }}>{this.props.nome}: {this.state.erro}</pre> : this.props.children;
+    return this.state.erro ? <LaviniText as="pre" data-quebrou={this.props.nome} style={{ color: '#a12450', whiteSpace: 'pre-wrap' }}>{this.props.nome}: {this.state.erro}</LaviniText> : this.props.children;
   }
 }
 
@@ -40,24 +41,24 @@ function usarDemos(slugs: string[]) {
 
 function Quadro({ slug, demo }: { slug: string; demo?: Demonstracao }) {
   return (
-    <div inert style={{ width: 320, height: 200, display: 'grid', placeItems: 'center', overflow: 'hidden', position: 'relative', contain: 'paint' }}>
-      {demo ? <Barreira nome={slug}><demo.Miniatura /></Barreira> : <span style={etiqueta}>ainda não existe</span>}
-    </div>
+    <LaviniBox inert style={{ width: 320, height: 200, display: 'grid', placeItems: 'center', overflow: 'hidden', position: 'relative', contain: 'paint' }}>
+      {demo ? <Barreira nome={slug}><demo.Miniatura /></Barreira> : <LaviniText as="span" style={etiqueta}>ainda não existe</LaviniText>}
+    </LaviniBox>
   );
 }
 
 export function PaginaFoto({ slug, soMiniatura }: { slug: string; soMiniatura: boolean }) {
   const demo = usarDemos([slug])?.[slug];
   return (
-    <Tema><main data-palco className="lavini-root" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '2.2rem', padding: 'clamp(1rem, 3vw, 2rem)' }}>
-      <section data-exemplo="Miniatura"><p style={etiqueta}>{slug} · Miniatura</p><Quadro slug={slug} demo={demo} /></section>
+    <Tema><LaviniBox as="main" data-palco className="lavini-root" padding="clamp(1rem, 3vw, 2rem)"><LaviniGridContainer columns={1} gap="2.2rem">
+      <LaviniBox as="section" data-exemplo="Miniatura"><LaviniText style={etiqueta}>{slug} · Miniatura</LaviniText><Quadro slug={slug} demo={demo} /></LaviniBox>
       {!soMiniatura && demo?.exemplos.map(({ titulo, nota, largura = 'media', render: Render }) => (
-        <section key={titulo} data-exemplo={titulo}>
-          <p style={etiqueta}>{titulo}{nota ? ` · ${nota}` : ''}</p>
-          <div style={{ maxWidth: larguras[largura] }}><Barreira nome={titulo}><Render /></Barreira></div>
-        </section>
+        <LaviniBox as="section" key={titulo} data-exemplo={titulo}>
+          <LaviniText style={etiqueta}>{titulo}{nota ? ` · ${nota}` : ''}</LaviniText>
+          <LaviniBox maxWidth={larguras[largura]}><Barreira nome={titulo}><Render /></Barreira></LaviniBox>
+        </LaviniBox>
       ))}
-    </main></Tema>
+    </LaviniGridContainer></LaviniBox></Tema>
   );
 }
 
@@ -66,8 +67,8 @@ export function PaginaMural({ pedido }: { pedido: string }) {
   const slugs = fichas.filter((f) => lista.includes(f.slug) || lista.includes(f.lote) || pedido === 'todos').map((f) => f.slug);
   const demos = usarDemos(slugs.filter(pronto));
   return (
-    <Tema><main data-palco className="lavini-root" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 320px)', gap: '1.4rem', padding: '1rem' }}>
-      {slugs.map((slug) => <section key={slug} data-exemplo={slug}><p style={etiqueta}>{slug}</p><Quadro slug={slug} demo={demos?.[slug]} /></section>)}
-    </main></Tema>
+    <Tema><LaviniBox as="main" data-palco className="lavini-root" padding="1rem"><LaviniGridContainer templateColumns="repeat(auto-fill, 320px)" gap="1.4rem">
+      {slugs.map((slug) => <LaviniBox as="section" key={slug} data-exemplo={slug}><LaviniText style={etiqueta}>{slug}</LaviniText><Quadro slug={slug} demo={demos?.[slug]} /></LaviniBox>)}
+    </LaviniGridContainer></LaviniBox></Tema>
   );
 }

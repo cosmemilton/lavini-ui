@@ -4,6 +4,8 @@ import { LaviniText } from '../text';
 import { LaviniLink } from './link';
 
 export const props: Prop[] = [
+  { nome: 'variant="plain"', tipo: 'plain', descricao: 'Âncora sem decoração, para títulos e regiões de navegação compostas.' },
+
   { nome: 'href', tipo: 'string', obrigatoria: true, descricao: 'Endereço de destino.' },
   { nome: 'variant', tipo: 'inline | standalone | subtle | card | button', padrao: 'inline', descricao: 'Apresentação do link.' },
   { nome: 'active', tipo: 'boolean', descricao: 'Sublinha e identifica a página atual.' },
@@ -16,6 +18,7 @@ export const exemplos: Exemplo[] = [
   { titulo: 'No texto', largura: 'curta', render: NoTexto },
   { titulo: 'Navegação', largura: 'curta', render: Navegacao },
   { titulo: 'Cartão e botão', largura: 'curta', render: Destaques },
+  { titulo: 'Âncora simples', largura: 'media', render: Simples },
 ];
 
 export function Miniatura() {
@@ -56,4 +59,9 @@ export function Destaques() {
       <LaviniLink href="/fotos/home-city.webp" variant="button" download>Baixar fotografia</LaviniLink>
     </div>
   );
+}
+
+
+export function Simples() {
+  return <LaviniLink href="#simples" variant="plain" tone="inherit" external={false}>Voltar para o conteúdo</LaviniLink>;
 }

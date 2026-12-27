@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './comum.mjs';
+import { montarEstilos } from './estilos.mjs';
 
 const em = (...p) => path.join(RAIZ, ...p); const ler = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const fichas = JSON.parse(ler(em('catalogo/fichas.json'))); const existe = (s) => fs.existsSync(em('src/components', s, 'index.ts'));
@@ -24,6 +25,7 @@ for (const arquivo of arquivos) {
   });
   fs.writeFileSync(arquivo, texto);
 }
-const css = [em('src/styles/tokens.css'), em('src/styles/base.css'), ...fs.readdirSync(em('src/components'), { recursive: true }).map(String).filter((f) => f.endsWith('.css')).sort().map((f) => em('src/components', f))];
-fs.writeFileSync(em('dist/styles.css'), css.map(ler).join('\n').replaceAll("url('../fonts/", "url('./fonts/")); fs.cpSync(em('src/fonts'), em('dist/fonts'), { recursive: true });
+const { css, erros } = montarEstilos();
+if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
+fs.writeFileSync(em('dist/styles.css'), css.replaceAll("url('../fonts/", "url('./fonts/")); fs.cpSync(em('src/fonts'), em('dist/fonts'), { recursive: true });
 console.log(`Biblioteca pronta: ${fichas.length - faltam.length} componentes, ${arquivos.length} arquivos, CSS com ${Math.round(fs.statSync(em('dist/styles.css')).size / 1024)} KB.`);

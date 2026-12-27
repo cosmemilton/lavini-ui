@@ -7490,5 +7490,34 @@
     "tipo": "ReactNode"
    }
   ]
+ },
+ {
+  "slug": "site-shell",
+  "nome": "LaviniSiteShell",
+  "categoria": "LAYOUT & CHROME",
+  "entrada": "/client",
+  "proposito": "Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva.",
+  "detalhe": "Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva.",
+  "regras": [],
+  "capacidades": []
+ },
+ {
+  "slug": "hero",
+  "nome": "LaviniHero",
+  "categoria": "LAYOUT & CHROME",
+  "entrada": "/server",
+  "proposito": "Faixa de apresentação com título, descrição, ações e cartão de destaque opcional.",
+  "detalhe": "Faixa de apresentação com título, descrição, ações e cartão de destaque opcional.",
+  "regras": [],
+  "capacidades": []
+ },
+ {
+  "slug": "article-layout",
+  "nome": "LaviniArticleLayout",
+  "categoria": "LAYOUT & CHROME",
+  "entrada": "/client",
+  "proposito": "Página de leitura e documentação com trilha, sumário, conteúdo e navegação entre artigos.",
+  "detalhe": "Seções ancoradas com foco e navegação, painel de leitura e sumário responsivo.",
+  "capacidades": []
  }
 ]

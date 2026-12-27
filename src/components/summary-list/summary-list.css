@@ -93,3 +93,9 @@
     border-block-start: 1px solid var(--lavini-line);
   }
 }
+
+.lavini-summary-list[data-layout='definitions'] { margin: 1rem 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.lavini-summary-list[data-layout='definitions'] .lavini-summary-list-pair { display: grid; grid-template-columns: 5rem minmax(0,1fr); gap: .75rem; padding-block: .35rem; }
+.lavini-summary-list[data-layout='definitions'] .lavini-summary-list-label { font-weight: 700; color: var(--lavini-plum-strong); }
+.lavini-summary-list[data-layout='definitions'] .lavini-summary-list-value { color: var(--lavini-ink-soft); font-weight: 400; }
+@media(max-width:48rem) { .lavini-summary-list[data-layout='definitions'] .lavini-summary-list-pair { grid-template-columns: 4rem minmax(0,1fr); gap: .3rem; } }

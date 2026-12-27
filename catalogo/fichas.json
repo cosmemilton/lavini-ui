@@ -1268,5 +1268,35 @@
   "lote": "moldura",
   "proposito": "Área de trabalho com painel de ferramentas persistente e layout responsivo.",
   "ideia": "Bancada: cabeçalho e barra em cápsula, folha no centro e inspetor à direita que recolhe sem perder o estado. Empilha no celular."
+ },
+ {
+  "n": 128,
+  "slug": "site-shell",
+  "nome": "LaviniSiteShell",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva.",
+  "ideia": "Fundo de ondas em SVG próprio, pilha de navegação em vidro e regiões com a mesma largura."
+ },
+ {
+  "n": 129,
+  "slug": "hero",
+  "nome": "LaviniHero",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Faixa de apresentação com título, descrição, ações e cartão de destaque opcional.",
+  "ideia": "Tipografia editorial, duas colunas responsivas e cartão fotográfico com um único destino navegável."
+ },
+ {
+  "n": 130,
+  "slug": "article-layout",
+  "nome": "LaviniArticleLayout",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Página de leitura e documentação com trilha, sumário, conteúdo e navegação entre artigos.",
+  "ideia": "Artigo em vidro, trilha e sumário lateral fixo; títulos Cormorant, seções e navegação editorial."
  }
 ]

@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { preload } from 'react-dom';
-import { LaviniButton } from '../src/components/button';
-import { LaviniThemeProvider, useLaviniTheme } from '../src/components/theme-provider';
-import { LaviniThemeToggle } from '../src/components/theme-toggle';
-import { Blossom } from '../src/internal/blossom';
+import { LaviniSiteShell, LaviniSiteHeader, LaviniSiteBrand, LaviniSiteFooter, LaviniEmpty } from 'lavini-ui/client';
+import { LaviniLink, LaviniBox, LaviniBlossom } from 'lavini-ui/server';
+import { LaviniThemeProvider, useLaviniTheme, LaviniThemeToggle } from 'lavini-ui/theme';
 import { fichas } from './registro';
 import { Inicio } from './inicio';
 import { Detalhe } from './detalhe';
@@ -13,78 +12,28 @@ import './catalogo.css';
 import './inicio.css';
 import './leitura.css';
 
+const links = [{ href: '#/', label: 'Componentes' }, { href: '#/como-usar', label: 'Como usar' }];
 function Marca() {
-  return (
-    <a href="#/" className="cat-brand lavini-focusable">
-      <span className="cat-tile"><Blossom size="1.9rem" /></span>
-      <span>Lavini UI<small>Componentes React</small></span>
-    </a>
-  );
+  return <LaviniSiteBrand href="#/" name="Lavini UI" subtitle="Componentes React" icon={<LaviniBlossom size="1.9rem" />} />;
 }
 
 /** A mesma casa em duas fotos: sol da manhã no claro, lâmpadas acesas no escuro. As duas ficam prontas para a troca não piscar. */
 function Casa() {
   const atual = useLaviniTheme().resolvedTheme === 'dark' ? 'noite' : 'dia';
   return ['dia', 'noite'].map(hora => (
-    <img key={hora} alt="" className="cat-casa" data-hora={hora} data-atual={hora === atual} decoding="sync"
+    <LaviniBox as="img" key={hora} alt="" className="cat-casa" data-hora={hora} data-atual={hora === atual} decoding="sync"
       fetchPriority={hora === atual ? 'high' : 'low'} src={`${import.meta.env.BASE_URL}fotos/casa-${hora}.webp`} />
   ));
 }
 
 function Cabecalho({ guia }: { guia: boolean }) {
-  const [aberto, abrir] = useState(false);
-  const menu = useRef<HTMLButtonElement>(null);
-  const topo = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!aberto) return;
-    function fora(evento: PointerEvent) {
-      if (!topo.current?.contains(evento.target as Node)) abrir(false);
-    }
-    document.addEventListener('pointerdown', fora);
-    return () => document.removeEventListener('pointerdown', fora);
-  }, [aberto]);
-
-  return (
-    <header className="cat-top" ref={topo}
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) abrir(false); }}
-      onClick={e => { if ((e.target as Element).closest('a')) abrir(false); }}
-      onKeyDown={e => {
-        if (aberto && e.key === 'Escape') {
-          abrir(false);
-          menu.current?.focus();
-        }
-      }}>
-      <Marca />
-      <div className="cat-actions">
-        <LaviniThemeToggle presentation="compact" themes={['light', 'dark']} />
-        <LaviniButton className="cat-menu" ref={menu} variant="ghost" iconOnly icon={aberto ? <X /> : <Menu />}
-          aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-controls="navegacao" aria-expanded={aberto}
-          onClick={() => abrir(!aberto)} />
-      </div>
-      <nav className="cat-nav" id="navegacao" data-open={aberto} aria-label="Principal">
-        <a href="#/" aria-current={!guia ? 'page' : undefined}>Componentes</a>
-        <a href="#/como-usar" aria-current={guia ? 'page' : undefined}>Como usar</a>
-      </nav>
-    </header>
-  );
+  return <LaviniSiteHeader brand={<Marca />} links={links} activeHref={guia ? '#/como-usar' : '#/'}
+    actions={<LaviniThemeToggle presentation="compact" themes={['light', 'dark']} />} />;
 }
 
 function Rodape() {
-  return (
-    <footer className="cat-footer lavini-ribbon">
-      <div className="cat-footer-row">
-        <Marca />
-        <nav aria-label="Rodapé">
-          <a href="#/">Componentes</a>
-          <a href="#/como-usar">Como usar</a>
-        </nav>
-        <a className="cat-find" href="#/?buscar">
-          <Search size={17} aria-hidden /> Buscar<span> componentes</span>
-        </a>
-      </div>
-    </footer>
-  );
+  return <LaviniSiteFooter brand={<Marca />} links={links}
+    action={<LaviniLink variant="plain" tone="inherit" external={false} href="#/?buscar"><Search size={17} aria-hidden />Buscar componentes</LaviniLink>} />;
 }
 
 function focar(id: string) {
@@ -130,7 +79,16 @@ export function App() {
     const link = (evento.target as Element).closest('a');
     if (!link) return;
     const destino = link.getAttribute('href');
-    if (inicio && link.closest('.cat-grid, .cat-feature')) {
+    if (destino?.startsWith('#') && !destino.startsWith('#/') && destino.length > 1) {
+      const target = document.getElementById(destino.slice(1));
+      if (target) {
+        evento.preventDefault();
+        target.scrollIntoView({ block: 'start' });
+        if (target.tabIndex >= 0 || target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
+        return;
+      }
+    }
+    if (inicio && link.closest('.lavini-grid-container[data-catalog-results], .lavini-feature-card')) {
       // O histórico do navegador guarda o cartão, mesmo após várias páginas de detalhe.
       history.replaceState({ ...history.state, catalogo: { id: link.id, y: window.scrollY } }, '');
     } else if (destino === '#' + caminho) {
@@ -152,29 +110,13 @@ export function App() {
 
   return (
     <LaviniThemeProvider storageKey="lavini-catalogo">
-      <div className="cat-shell lavini-root" data-home={inicio} onClickCapture={seguir}>
-        <div aria-hidden className="cat-art">
-          <Casa />
-          <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-            <path opacity=".65" d="M1440 55 1190 300Q1370 230 1440 170Z" />
-            <path d="M1440 297Q1330 416 1150 512C1270 465 1345 403 1440 405Z" />
-            <path opacity=".67" d="M0 496Q98 445 159 477C107 528 64 613 0 630Z" />
-            <path d="M1440 710C1390 725 1360 774 1310 814Q1180 825 1068 900H1440Z" />
-          </svg>
-        </div>
-        <a href="#conteudo" className="cat-skip lavini-focusable" onClick={e => {
-          e.preventDefault();
-          focar('conteudo');
-        }}>Pular para o conteúdo</a>
-        <Cabecalho guia={guia} />
-        <main ref={principal} tabIndex={-1} className="cat-main" id="conteudo">
+      <LaviniSiteShell data-home={inicio} onClickCapture={seguir} contentId="conteudo" mainRef={principal}
+        decoration={<Casa />} header={<Cabecalho guia={guia} />} footer={<Rodape />}>
           {inicio ? <Inicio parametros={parametros} filtrar={filtrar} />
             : guia ? <Guia />
             : ficha ? <Detalhe key={ficha.slug} ficha={ficha} />
-            : <div className="cat-empty"><h1>Página não encontrada</h1><a href="#/">Ver todos os componentes</a></div>}
-        </main>
-        <Rodape />
-      </div>
+            : <LaviniEmpty headingLevel={1} title="Página não encontrada" icon={null}><LaviniLink href="#/">Ver todos os componentes</LaviniLink></LaviniEmpty>}
+      </LaviniSiteShell>
     </LaviniThemeProvider>
   );
 }

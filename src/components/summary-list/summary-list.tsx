@@ -13,7 +13,7 @@ export type LaviniSummaryListItem = {
 
 export type LaviniSummaryListProps = Omit<ComponentProps<'dl'>, 'children'> & {
   items: readonly LaviniSummaryListItem[];
-  layout?: 'rows' | 'stacked';
+  layout?: 'rows' | 'stacked' | 'definitions';
   columns?: number;
   divided?: boolean;
 };

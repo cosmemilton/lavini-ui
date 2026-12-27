@@ -91,3 +91,48 @@
 }
 
 .lavini-filter-bar-summary > span:empty { display: none; }
+
+.lavini-filter-bar-option[data-appearance="pill"] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lavini-plum);
+  min-height: 2.75rem;
+  padding: .36rem .89rem;
+  cursor: pointer;
+  border: 1px solid var(--lavini-line-strong);
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-glass);
+  font: 650 var(--lavini-text-sm) / 1.3 var(--lavini-font-sans);
+  white-space: nowrap;
+  transition: border-color var(--lavini-fast), box-shadow var(--lavini-fast);
+}
+.lavini-filter-bar-option[data-appearance="pill"] .lavini-button-content { gap: .5em; }
+.lavini-filter-bar-option[data-appearance="pill"] .lavini-filter-bar-count {
+  font-variant-numeric: tabular-nums;
+  font-size: .85em;
+  font-weight: 750;
+  border-radius: var(--lavini-radius-pill);
+  background: var(--lavini-tint-soft);
+  min-width: 1.45rem;
+  padding: .18rem .35rem;
+  text-align: center;
+}
+.lavini-filter-bar-option[data-appearance="pill"]:hover { border-color: var(--lavini-plum); box-shadow: var(--lavini-shadow-pill); }
+.lavini-filter-bar-option[data-appearance="pill"]:active { box-shadow: var(--lavini-shadow-press); }
+.lavini-filter-bar-option[data-appearance="pill"][data-active] {
+  background: var(--lavini-selected) border-box;
+  border-color: transparent;
+  color: var(--lavini-ink-on-plum);
+  box-shadow: var(--lavini-action-light);
+  font-weight: 800;
+}
+.lavini-filter-bar-option[data-appearance="pill"][data-active] .lavini-filter-bar-count { background: var(--lavini-ribbon); }
+
+.lavini-filter-bar-option[data-appearance="pill"] .lavini-filter-bar-count { min-block-size: auto; color: inherit; font: inherit; font-size: .85em; }
+.lavini-filter-bar-summary[data-rule] { min-height: 2.4rem; }
+.lavini-filter-bar-summary[data-rule]:not([data-clear])::after { content: ''; height: 1px; flex: 1; background: var(--lavini-line-strong); }
+.lavini-filter-bar-summary[data-clear] { justify-content: space-between; }
+@media (max-width: 44rem) { .lavini-filter-bar-option[data-appearance="pill"] { padding-inline: .58rem; font-size: .805rem; } }
+
+.lavini-filter-bar-summary[data-rule] > span::before { content: none; }
+.lavini-filter-bar-option[data-appearance="pill"] .lavini-button-content { display: inline-flex; align-items: center; }

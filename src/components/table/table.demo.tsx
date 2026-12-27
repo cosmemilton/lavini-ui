@@ -1,8 +1,11 @@
+import { LaviniReferenceTable } from './table';
 import type { Exemplo, Prop } from '@catalogo/tipos';
 import { LaviniBadge } from '../badge';
 import { LaviniTable } from '.';
 
 export const props: Prop[] = [
+  { nome: 'LaviniReferenceTable.columns / rows', tipo: 'LaviniReferenceColumn[] / LaviniReferenceRow[]', descricao: 'Tabela de referência data-driven, com células rotuladas em telas estreitas.' },
+
   { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda antes do cabeçalho da tabela.' },
   { nome: 'label', tipo: 'string', descricao: 'Nome acessível da tabela e da região rolável.' },
   { nome: 'density', tipo: "'comfortable' | 'compact'", descricao: 'Ajusta o respiro entre registros.' },
@@ -13,6 +16,7 @@ export const props: Prop[] = [
 export const exemplos: Exemplo[] = [
   { titulo: 'Caderno de campo', largura: 'media', render: Caderno },
   { titulo: 'Leitura compacta', nota: 'Em telas pequenas, role a tabela para ver as últimas medições.', largura: 'media', render: Medicoes },
+  { titulo: 'Tabela de referência responsiva', largura: 'media', render: Referencia },
 ];
 
 export function Miniatura() {
@@ -59,4 +63,10 @@ export function Medicoes() {
       </tbody>
     </LaviniTable>
   );
+}
+
+
+export function Referencia() {
+  return <LaviniReferenceTable label="Campos" columns={[{key:'name',label:'Campo',rowHeader:true,width:'32%'},{key:'type',label:'Tipo',width:'28%'},{key:'desc',label:'Descrição'}]}
+    rows={[{id:'name',cells:{name:'nome',type:'string',desc:'Nome de cadastro'}},{id:'age',cells:{name:'idade',type:'number',desc:'Idade informada'}}]} />;
 }

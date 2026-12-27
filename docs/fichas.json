@@ -7871,5 +7871,43 @@
     "tipo": "ReactNode"
    }
   ]
+ },
+ {
+  "n": 128,
+  "slug": "site-shell",
+  "nome": "LaviniSiteShell",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva.",
+  "detalhe": "Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva.",
+  "regras": [],
+  "ideia": "Fundo de ondas em SVG próprio, pilha de navegação em vidro e regiões com a mesma largura.",
+  "capacidades": []
+ },
+ {
+  "n": 129,
+  "slug": "hero",
+  "nome": "LaviniHero",
+  "categoria": "Layout & chrome",
+  "entrada": "server",
+  "lote": "moldura",
+  "proposito": "Faixa de apresentação com título, descrição, ações e cartão de destaque opcional.",
+  "detalhe": "Faixa de apresentação com título, descrição, ações e cartão de destaque opcional.",
+  "regras": [],
+  "ideia": "Tipografia editorial, duas colunas responsivas e cartão fotográfico com um único destino navegável.",
+  "capacidades": []
+ },
+ {
+  "n": 130,
+  "slug": "article-layout",
+  "nome": "LaviniArticleLayout",
+  "categoria": "Layout & chrome",
+  "entrada": "client",
+  "lote": "moldura",
+  "proposito": "Página de leitura e documentação com trilha, sumário, conteúdo e navegação entre artigos.",
+  "detalhe": "Seções ancoradas com foco e navegação, painel de leitura e sumário responsivo.",
+  "ideia": "Artigo em vidro, trilha e sumário lateral fixo; títulos Cormorant, seções e navegação editorial.",
+  "capacidades": []
  }
 ]

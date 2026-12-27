@@ -1,8 +1,7 @@
 import { memo, useRef } from 'react';
 import { Search, SearchX, Star, X } from 'lucide-react';
-import { LaviniButton } from '../src/components/button';
-import { LaviniCard } from '../src/components/card';
-import { LaviniInput } from '../src/components/input';
+import { LaviniButton, LaviniInput, LaviniSiteRegion, LaviniEmpty } from 'lavini-ui/client';
+import { LaviniCard, LaviniHero, LaviniFeatureCard, LaviniGridContainer, LaviniText, LaviniLink, LaviniFilterBar, LaviniFilterOption, LaviniBox } from 'lavini-ui/server';
 import { Palco } from './demos';
 import { Nome } from './nome';
 import { fichas, pronto } from './registro';
@@ -27,23 +26,19 @@ const indice = fichas.map(ficha => ({
 const destaque = fichas.find(f => f.slug === 'button' && pronto(f.slug)) ?? indice[0].ficha;
 
 const Destaque = memo(function Destaque() {
-  return (
-    <aside className="cat-feature" aria-label="Em destaque">
-      <span className="cat-feature-label"><Star size={17} aria-hidden /> Em destaque</span>
-      <h2><a className="cat-cover" id="destaque" href={'#/c/' + destaque.slug}>{destaque.nome}</a></h2>
-      <p>{destaque.categoria}</p>
-      <Palco slug={destaque.slug} />
-    </aside>
-  );
+  return <LaviniFeatureCard aria-label="Em destaque" label="Em destaque" icon={<Star size={17} aria-hidden />}
+    title={destaque.nome} href={'#/c/' + destaque.slug} linkId="destaque"
+    description={destaque.categoria} image={import.meta.env.BASE_URL + 'fotos/home-city.webp'}
+    preview={<Palco slug={destaque.slug} />} />;
 });
 
 const Cartao = memo(function Cartao({ ficha }: { ficha: Ficha }) {
   return (
-    <LaviniCard interactive arrow className="cat-card"
+    <LaviniCard interactive arrow appearance="gallery" mediaHeight={200} descriptionLines={3}
       cover={<Palco slug={ficha.slug} />}
-      title={<a id={'cartao-' + ficha.slug} href={'#/c/' + ficha.slug}><Nome nome={ficha.nome} /></a>}
-      description={<span className="cat-purpose">{ficha.proposito}</span>}
-      footer={<span className="cat-entry">/{ficha.entrada}</span>} />
+      title={<LaviniLink variant="plain" tone="inherit" external={false} id={'cartao-' + ficha.slug} href={'#/c/' + ficha.slug}><Nome nome={ficha.nome} /></LaviniLink>}
+      description={ficha.proposito}
+      footer={<LaviniText as="span" family="mono" tone="plum" size="xs">/{ficha.entrada}</LaviniText>} />
   );
 });
 
@@ -70,47 +65,35 @@ export function Inicio({ parametros, filtrar }: Props) {
 
   return (
     <>
-      <section className="cat-hero">
-        <div className="cat-intro">
-          <h1>Peças para montar <em>telas</em>.</h1>
-          <p>{fichas.length} componentes React em ameixa e lilás. Procure pelo nome ou pelo que você precisa fazer.</p>
-          <form role="search" className="cat-search" onSubmit={evento => {
+      <LaviniHero title={<>Peças para montar <em>telas</em>.</>}
+        description={fichas.length + ' componentes React em ameixa e lilás. Procure pelo nome ou pelo que você precisa fazer.'}
+        aside={<Destaque />} actions={<LaviniBox as="form" role="search" onSubmit={evento => {
             evento.preventDefault();
             resultados.current?.focus({ preventScroll: true });
             resultados.current?.scrollIntoView({ block: 'start' });
           }}>
             <LaviniInput ref={busca} id="busca" type="search" placeholder="Buscar componentes" aria-label="Buscar componentes"
-              startIcon={<Search />} size="lg" clearable={Boolean(termo)} reserveMessage={false}
+              startIcon={<Search />} appearance="floating" size="lg" clearable={Boolean(termo)} reserveMessage={false}
               value={termo} onChange={e => filtrar(e.target.value, chave)}
               endButton={<LaviniButton size="lg" type="submit">Buscar</LaviniButton>} />
-          </form>
-        </div>
-        <Destaque />
-      </section>
-      <section className="cat-list" aria-labelledby="todos">
-        <h2 className="lavini-kicker" id="todos" ref={resultados} tabIndex={-1}>Todos os componentes</h2>
-        <div className="cat-filters" role="group" aria-label="Categoria">
+          </LaviniBox>} />
+      <LaviniSiteRegion aria-labelledby="todos" marginBlock="0 4rem">
+        <LaviniText as="h2" variant="kicker" emphasis="editorial" id="todos" ref={resultados} tabIndex={-1}>Todos os componentes</LaviniText>
+        <LaviniFilterBar role="group" aria-label="Categoria" gap=".55rem" summaryRule summaryGap=".75rem"
+          marginBlock="1.4rem .75rem"
+          summary={<>{total === 1 ? '1 componente' : total + ' componentes'}{termo.trim() && <> para <strong>"{termo.trim()}"</strong></>}</>}
+          clear={(termo || categoria) && total > 0 ? <LaviniButton size="sm" variant="ghost" icon={<X />} onClick={limpar}>Limpar filtros</LaviniButton> : undefined}>
           {[{ nome: 'Todos', chave: '', total: fichas.length }, ...categorias].map(item =>
-            <LaviniButton key={item.chave} unstyled active={item.chave === chave}
-              className="cat-filter" onClick={() => filtrar(termo, item.chave)}>
-              {item.nome} <span>{item.total}</span>
-            </LaviniButton>
+            <LaviniFilterOption key={item.chave} appearance="pill" active={item.chave === chave}
+              count={item.total} onClick={() => filtrar(termo, item.chave)}>{item.nome}</LaviniFilterOption>
           )}
-        </div>
-        <div className="cat-count">
-          <span role="status">{total === 1 ? '1 componente' : total + ' componentes'}
-            {termo.trim() && <> para <strong>“{termo.trim()}”</strong></>}</span>
-          {(termo || categoria) && total > 0 &&
-            <LaviniButton size="sm" variant="ghost" icon={<X />} onClick={limpar}>Limpar filtros</LaviniButton>}
-        </div>
-        {total ? <div className="cat-grid">{lista.map(({ ficha }) => <Cartao key={ficha.slug} ficha={ficha} />)}</div>
-          : <div className="cat-empty">
-            <SearchX size={36} aria-hidden />
-            <h3>Nenhum componente encontrado</h3>
-            <p>Tente outro nome ou escolha outra categoria.</p>
-            <LaviniButton onClick={limpar}>Limpar filtros</LaviniButton>
-          </div>}
-      </section>
+        </LaviniFilterBar>
+        {total ? <LaviniGridContainer data-catalog-results columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: '1rem', xl: '1.5rem' }}>
+          {lista.map(({ ficha }) => <Cartao key={ficha.slug} ficha={ficha} />)}
+        </LaviniGridContainer> :
+          <LaviniEmpty icon={<SearchX size={36} />} title="Nenhum componente encontrado"
+            description="Tente outro nome ou escolha outra categoria." actionLabel="Limpar filtros" onAction={limpar} />}
+      </LaviniSiteRegion>
     </>
   );
 }

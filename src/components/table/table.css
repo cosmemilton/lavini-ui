@@ -77,3 +77,39 @@
   border-start-end-radius: var(--lavini-radius-tile);
   border-end-end-radius: var(--lavini-radius-tile);
 }
+
+.lavini-table[data-appearance="reference"] {
+  margin-top: 1.3rem;
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  color: var(--lavini-ink-soft);
+  font-size: var(--lavini-text-sm);
+}
+.lavini-table[data-appearance="reference"] :is(th, td) { padding: .9rem 1rem; vertical-align: top; }
+.lavini-table[data-appearance="reference"] thead { background: var(--lavini-tint-soft); color: var(--lavini-plum-strong); }
+.lavini-table[data-appearance="reference"] thead th:first-child { border-radius: var(--lavini-radius-tile) 0 0 var(--lavini-radius-tile); }
+.lavini-table[data-appearance="reference"] thead th:last-child { border-radius: 0 var(--lavini-radius-tile) var(--lavini-radius-tile) 0; }
+.lavini-table[data-appearance="reference"] tbody tr + tr > * { border-top: 1px solid var(--lavini-line); }
+.lavini-table[data-appearance="reference"] tbody th code { font-weight: 700; }
+.lavini-table[data-appearance="reference"] tbody th .lavini-badge { display: flex; width: fit-content; margin-top: .25rem; }
+.lavini-table[data-appearance="reference"] :is(td, th) code { font-size: .83rem; }
+@media (max-width: 48rem) {
+  .lavini-table[data-appearance="reference"] { margin-top: .3rem; }
+  .lavini-table[data-appearance="reference"] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lavini-table[data-appearance="reference"] tbody, .lavini-table[data-appearance="reference"] tr { display: block; }
+  .lavini-table[data-appearance="reference"] tr { padding-block: .9rem; }
+  .lavini-table[data-appearance="reference"] tr + tr { border-top: 1px solid var(--lavini-line); }
+  .lavini-table[data-appearance="reference"] tbody :is(th, td) { display: block; padding: .2rem 0; }
+  .lavini-table[data-appearance="reference"] tbody tr + tr > * { border: 0; }
+  .lavini-table[data-appearance="reference"] tbody td[data-label] { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
+  .lavini-table[data-appearance="reference"] td[data-label]::before { content: attr(data-label); font-weight: 600; }
+  .lavini-table[data-appearance="reference"] tbody th code { font-size: .96rem; }
+}
+
+.lavini-table[data-appearance="reference"] > thead > tr > th { border: 0; color: var(--lavini-plum-strong); font: 650 var(--lavini-text-sm)/1.45 var(--lavini-font-sans); text-transform: none; letter-spacing: normal; padding: .9rem 1rem; }
+.lavini-table[data-appearance="reference"] > tbody > tr > :is(th, td) { vertical-align: top; }
+.lavini-table[data-appearance="reference"] > tbody > tr:is(:hover, :focus-within) > :is(th, td) { background: none; color: inherit; }
+@media(max-width: 48rem) { .lavini-table[data-appearance="reference"] > tbody > tr > :is(th, td) { padding: .2rem 0; } }

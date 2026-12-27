@@ -6,6 +6,9 @@ import { LaviniInput } from '../input';
 import { LaviniFilterBar, LaviniFilterOption } from '.';
 
 export const props: Prop[] = [
+  { nome: 'summaryRule', tipo: 'boolean', descricao: 'Traço ao lado do resumo quando não há ação de limpar.' },
+  { nome: 'LaviniFilterOption.appearance', tipo: 'default | pill', padrao: 'default', descricao: 'Pílula com contador e estado selecionado.' },
+
   { nome: 'as', tipo: "'div' | 'form' | 'header' | 'footer' | 'section'", padrao: "'div'", descricao: 'Elemento que recebe os atributos nativos.' },
   { nome: 'search', tipo: 'ReactNode', descricao: 'Campo de busca à direita, abaixo dos filtros em espaços estreitos.' },
   { nome: 'summary', tipo: 'ReactNode', descricao: 'Resumo dos filtros ativos, anunciado ao mudar.' },
@@ -23,6 +26,7 @@ export const props: Prop[] = [
 export const exemplos: Exemplo[] = [
   { titulo: 'Busca por publicação', largura: 'media', render: Publicacoes },
   { titulo: 'Filtro compacto', largura: 'curta', render: Periodo },
+  { titulo: 'Categorias com contadores', largura: 'media', render: Categorias },
 ];
 
 export function Miniatura() {
@@ -80,4 +84,13 @@ export function Periodo() {
       ))}
     </LaviniFilterBar>
   );
+}
+
+
+export function Categorias() {
+  const [ativo, setAtivo] = useState('Todos');
+  return <LaviniFilterBar summaryRule summary={ativo === 'Todos' ? '7 publicações' : '3 publicações'}>
+    {['Todos','Artigos','Poemas'].map((nome,i) => <LaviniFilterOption key={nome} appearance="pill" count={[7,4,3][i]}
+      active={nome === ativo} onClick={() => setAtivo(nome)}>{nome}</LaviniFilterOption>)}
+  </LaviniFilterBar>;
 }

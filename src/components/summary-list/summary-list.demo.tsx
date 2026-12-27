@@ -2,6 +2,8 @@ import type { Exemplo, Prop } from '@catalogo/tipos';
 import { LaviniSummaryList } from './summary-list';
 
 export const props: Prop[] = [
+  { nome: 'layout="definitions"', tipo: 'definitions', descricao: 'Lista de definições em duas colunas, sem a moldura do resumo.' },
+
   { nome: 'items', tipo: 'LaviniSummaryListItem[]', obrigatoria: true, descricao: 'Pares de label e value, com id, tone e emphasis opcionais.' },
   { nome: 'layout', tipo: "'rows' | 'stacked'", padrao: "'rows'", descricao: 'Alinha os valores à direita ou sob os rótulos.' },
   { nome: 'columns', tipo: 'number', padrao: '1', descricao: 'Pares por linha. Em telas de até 40rem, usa uma coluna.' },
@@ -12,6 +14,7 @@ export const exemplos: Exemplo[] = [
   { titulo: 'Revisão do empréstimo', largura: 'curta', render: Emprestimo },
   { titulo: 'Ficha da exposição', largura: 'media', render: Exposicao },
   { titulo: 'Custos do jornal', largura: 'curta', render: Orcamento },
+  { titulo: 'Lista de definições', largura: 'media', render: Definicoes },
 ];
 
 export function Miniatura() {
@@ -55,4 +58,9 @@ export function Orcamento() {
       { label: 'Valor em falta', value: 'R$ 20,00', tone: 'danger', emphasis: true },
     ]} />
   );
+}
+
+
+export function Definicoes() {
+  return <LaviniSummaryList layout="definitions" divided={false} items={[{label:'React',value:'Biblioteca de interface'},{label:'CSS',value:'Estilos da aplicação'}]} />;
 }

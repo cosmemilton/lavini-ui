@@ -216,3 +216,18 @@
 .lavini-card[data-pattern='puzzle'] {
   --lavini-card-pattern: url("data:image/svg+xml,%3Csvg width='78' height='78' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16H46c-9 18 24 18 15 0H78M16 0V46c18-9 18 24 0 15V78' fill='none' stroke='currentColor'/%3E%3C/svg%3E");
 }
+
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner { height: 100%; display: flex; flex-direction: column; }
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-photo {
+  background: var(--lavini-tint-soft);
+  aspect-ratio: auto;
+  height: 200px;
+}
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main { flex: 1; align-items: stretch; }
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-copy { align-self: stretch; grid-template-rows: auto 1fr auto; }
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-body { padding: 1rem 1.28rem 1.25rem; gap: .8rem; }
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-title {
+  font: var(--lavini-display-md);
+  font-size: 2rem;
+  letter-spacing: -.03em;
+}

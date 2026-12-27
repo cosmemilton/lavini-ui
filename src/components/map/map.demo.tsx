@@ -1,3 +1,4 @@
+import 'leaflet/dist/leaflet.css';
 import { useState } from 'react';
 import type { Exemplo, Prop } from '@catalogo/tipos';
 import { LaviniMap, type LaviniMapPosition } from './map';

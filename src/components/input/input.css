@@ -101,3 +101,30 @@
 @media (forced-colors: active) {
   .lavini-input:focus-within { outline: 2px solid Highlight; }
 }
+
+.lavini-input[data-appearance="floating"][data-size] {
+  --lavini-input-height: 4rem;
+  --lavini-input-inset: .3rem;
+  --lavini-input-edge: 1.55rem;
+  border: 2px solid var(--lavini-highlight);
+  color: var(--lavini-ink-soft);
+  box-shadow: var(--lavini-shadow-float);
+  font-size: 1rem;
+  gap: 1rem;
+}
+.lavini-input[data-appearance="floating"][data-size]:focus-within {
+  outline: 3px solid var(--lavini-focus);
+  outline-offset: 2px;
+}
+.lavini-input[data-appearance="floating"] > .lavini-button[data-size="lg"] { font-size: 1rem; }
+.lavini-input[data-appearance="floating"] .lavini-input-icon { font-size: 1.23rem; }
+
+@media (max-width: 75rem) {
+  .lavini-input[data-appearance="floating"] > .lavini-button[data-size="lg"] { --lavini-btn-padding: 1.12rem; }
+}
+@media (max-width: 65rem) {
+  .lavini-input[data-appearance="floating"][data-size] { gap: .55rem; --lavini-input-edge: 1rem; }
+}
+@media (max-width: 44rem) {
+  .lavini-input[data-appearance="floating"][data-size] { --lavini-input-height: 3.5rem; }
+}

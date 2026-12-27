@@ -22,13 +22,16 @@ export type LaviniCardProps = Omit<ComponentProps<'article'>, 'title'> & {
   cover?: ReactNode;
   aside?: ReactNode;
   bodyPadding?: CSSProperties['padding'];
+  appearance?: 'default' | 'gallery';
+  mediaHeight?: CSSProperties['height'];
+  descriptionLines?: number;
 };
 
 /** O link ou botão da aplicação continua sendo o responsável pela interação. */
 export function LaviniCard({
   layout = 'vertical', image, imageAlt = '', badges, title, description, arrow, interactive,
   variant = 'surface', tone = 'default', pattern = 'none', header, footer, cover, aside,
-  bodyPadding, children, className, style, ...props
+  bodyPadding, appearance = 'default', mediaHeight, descriptionLines, children, className, style, ...props
 }: LaviniCardProps) {
   const hero = layout === 'cover';
   const deep = layout === 'deep';
@@ -37,14 +40,14 @@ export function LaviniCard({
   const media = cover ?? (image && <img src={image} alt={imageAlt} />);
   return (
     <article className={cx('lavini-card', className)} data-layout={layout} data-variant={variant}
-      data-tone={tone} data-pattern={pattern} data-interactive={interactive || undefined}
+      data-appearance={appearance} data-tone={tone} data-pattern={pattern} data-interactive={interactive || undefined}
       data-saturated={saturated || undefined} style={style} {...props}>
       <div className={cx('lavini-card-inner', deep && 'lavini-ribbon')}
         style={semantic ? {
           '--lavini-card-solid': `var(--lavini-${tone}-ink)`,
           '--lavini-card-fill': `var(--lavini-${tone}-fill)`,
         } as CSSProperties : undefined}>
-        {media && <div className="lavini-card-photo">{media}</div>}
+        {media && <div className="lavini-card-photo" style={mediaHeight != null ? { height: mediaHeight, aspectRatio: 'auto' } : undefined}>{media}</div>}
         <div className="lavini-card-main">
           <div className="lavini-card-body" style={{ padding: bodyPadding }}>
             <div className="lavini-card-copy">
@@ -53,7 +56,7 @@ export function LaviniCard({
               {title && <LaviniText variant="title" as="h3" tone="inherit" className="lavini-card-title"
                 size={layout === 'horizontal' ? 'md' : 'lg'}>{title}</LaviniText>}
               {description && (
-                <LaviniText variant="note" as="div" className="lavini-card-description">{description}</LaviniText>
+                <LaviniText variant="note" as="div" truncate={descriptionLines} className="lavini-card-description">{description}</LaviniText>
               )}
               {children != null && <div className="lavini-card-content">{children}</div>}
               {footer && <footer className="lavini-card-footer">{footer}</footer>}

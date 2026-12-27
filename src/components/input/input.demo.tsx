@@ -5,6 +5,8 @@ import { LaviniButton } from '../button';
 import { LaviniInput } from './input';
 
 export const props: Prop[] = [
+  { nome: 'appearance', tipo: 'default | floating', padrao: 'default', descricao: 'Campo elevado com área ampla e botão embutido, indicado para buscas.' },
+
   { nome: 'label / labelHint', tipo: 'ReactNode', descricao: 'Rótulo e dica do LaviniField.' },
   { nome: 'error / helperText', tipo: 'ReactNode', descricao: 'Erro ou orientação sob o controle.' },
   { nome: 'success', tipo: 'boolean', descricao: 'Exibe marca de sucesso e realça o texto de apoio.' },
@@ -24,6 +26,7 @@ export const exemplos: Exemplo[] = [
   { titulo: 'Contagem de exemplares', largura: 'curta', render: Contagem },
   { titulo: 'Busca com ação embutida', largura: 'curta', render: Busca },
   { titulo: 'Retorno e densidade compacta', largura: 'curta', render: Retorno },
+  { titulo: 'Busca elevada', largura: 'media', render: BuscaElevada },
 ];
 
 export function Miniatura() {
@@ -70,4 +73,10 @@ export function Retorno() {
       <LaviniInput density="compact" label="Edição" disabled defaultValue="Outubro" reserveMessage={false} />
     </div>
   );
+}
+
+
+export function BuscaElevada() {
+  return <LaviniInput type="search" aria-label="Buscar livros" placeholder="Buscar livros" appearance="floating" size="lg" reserveMessage={false}
+    endButton={<LaviniButton size="lg" type="button">Buscar</LaviniButton>} />;
 }

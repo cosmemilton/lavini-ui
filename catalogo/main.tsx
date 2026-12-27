@@ -1,9 +1,6 @@
 import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import 'leaflet/dist/leaflet.css';
-import '../src/styles/tokens.css';
-import '../src/styles/base.css';
-import 'virtual:lavini.css';
+import 'lavini-ui/styles.css';
 
 async function pagina(): Promise<ReactNode> {
   const busca = new URLSearchParams(location.search);

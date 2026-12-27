@@ -4,7 +4,7 @@
 
 **[Catálogo interativo](https://lavini.miltonjunior.dev.br/)** · [npm](https://www.npmjs.com/package/lavini-ui) · [Issues](https://github.com/cosmemilton/lavini-ui/issues)
 
-127 componentes React com o visual do blog: vidro leitoso, ameixa com luz de orquídea, títulos em Cormorant Garamond e
+130 componentes React com o visual do blog: vidro leitoso, ameixa com luz de orquídea, títulos em Cormorant Garamond e
 uma flor que marca progresso e escolha. Tema claro, escuro ou do sistema.
 
 ## Ver o catálogo
@@ -15,7 +15,9 @@ npm run dev
 ```
 
 Abra <http://localhost:5199>. Cada componente tem exemplos vivos, o código para copiar e a tabela de propriedades.
-A lista dos 127, com a proposta de cada um, está em [docs/LISTA.md](docs/LISTA.md).
+O catálogo consome as entradas públicas e a folha única da biblioteca. Veja [a arquitetura do catálogo](docs/ARQUITETURA-CATALOGO.md).
+
+A lista dos 130, com a proposta de cada um, está em [docs/LISTA.md](docs/LISTA.md).
 
 ## Usar em outro projeto
 
@@ -71,7 +73,7 @@ recarregar a página. As regras de desenho e de código estão em [docs/DIRECAO.
 | `npm run comportamento -- dialog` | Testa teclado, foco e formulários (com o catálogo aberto) |
 | `npm run build:catalogo` | Gera o catálogo como site estático em `dist-catalogo` |
 
-Sem nomes no fim, `verificar` e `comportamento` passam pelos 127.
+Sem nomes no fim, `verificar` e `comportamento` passam pelos 130.
 
 ## Licença
 

@@ -95,3 +95,5 @@
 .lavini-link:is(:hover, :focus-visible) .lavini-link-arrow { transform: translateX(2px); }
 .lavini-link[data-external]:is(:hover, :focus-visible) .lavini-link-arrow { transform: translate(2px, -2px); }
 .lavini-link:active .lavini-link-arrow { transform: scale(.92); }
+
+.lavini-link[data-variant='plain'] { font-weight: inherit; text-decoration: none; }

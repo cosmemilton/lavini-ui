@@ -37,7 +37,7 @@ export function Mosaico() {
     { src: '/fotos/login-study.webp', alt: 'Livros junto à janela', caption: 'A luz da manhã' },
     { src: '/fotos/home-cat.webp', alt: 'Gato deitado na manta lilás', caption: 'Companhia' },
     { src: '/fotos/home-notebook.webp', alt: 'Caneta sobre o caderno', caption: 'Rascunhos' },
-    { src: '/fotos/aldeia-haras-via.jpg', alt: 'Caminho em Aldeia', caption: 'Na estrada' },
+    { src: '/fotos/aldeia-haras-via.jpg', alt: 'Caminho arborizado', caption: 'Na estrada' },
     { src: '/fotos/home-city.webp', alt: 'Sol no horizonte da cidade', caption: 'Entardecer' },
   ];
   return <LaviniGallery items={items} ratio={1.2} thumbnailProps={(_, i) => i === 0 ? { 'data-abrir': 'click' } : {}} />;

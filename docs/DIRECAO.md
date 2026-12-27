@@ -1,6 +1,6 @@
 # Direção visual e contrato do Lavini UI
 
-Biblioteca React com 127 componentes, desenhados para uma identidade em ameixa, lilás e vidro leitoso. As referências visuais originais são materiais de trabalho locais; não fazem parte da distribuição pública nem são necessárias ao desenvolvimento.
+Biblioteca React com 130 componentes, desenhados para uma identidade em ameixa, lilás e vidro leitoso. As referências visuais originais são materiais de trabalho locais; não fazem parte da distribuição pública nem são necessárias ao desenvolvimento.
 
 ## As seis marcas
 

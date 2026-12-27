@@ -6,6 +6,7 @@ import { LaviniButton, type LaviniButtonProps } from '../button';
 
 export type CopyOptions = {
   copyLabel?: string;
+  copyText?: string;
   copiedLabel?: string;
   copyErrorLabel?: string;
   copyButtonProps?: LaviniButtonProps & { [key: `data-${string}`]: string | number | boolean };
@@ -14,9 +15,9 @@ export type CopyOptions = {
 };
 
 export function CopyButton({
-  text, copyLabel = 'Copiar', copiedLabel = 'Copiado', copyErrorLabel = 'Não foi possível copiar',
+  text, showText = false, copyText = 'Copiar', copyLabel = 'Copiar', copiedLabel = 'Copiado', copyErrorLabel = 'Não foi possível copiar',
   copyButtonProps, onCopy, onCopyError,
-}: CopyOptions & { text: string }) {
+}: CopyOptions & { text: string; showText?: boolean }) {
   const [result, setResult] = useState<'ok' | 'error'>();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const last = useRef(0);
@@ -48,14 +49,14 @@ export function CopyButton({
   const label = result === 'ok' ? copiedLabel : result === 'error' ? copyErrorLabel : copyLabel;
   return (
     <>
-      <LaviniButton variant="soft" shape="circle" size="sm" iconOnly
+      <LaviniButton variant="soft" shape={showText ? "pill" : "circle"} size="sm" iconOnly={!showText}
         title={label} aria-label={label} {...copyButtonProps}
         icon={result === 'ok' ? <Check /> : result === 'error' ? <CopyX /> : copyButtonProps?.icon ?? <Copy />}
         onClick={event => {
           copyButtonProps?.onClick?.(event);
           if (!event.defaultPrevented) void copy();
         }}
-      />
+      >{showText && copyText}</LaviniButton>
       <span className="lavini-sr-only" role="status">{result && label}</span>
     </>
   );

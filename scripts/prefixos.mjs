@@ -1,6 +1,7 @@
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { transform } from 'lightningcss';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -9,13 +10,14 @@ const entradas = Object.fromEntries(await Promise.all(['client','server','theme'
 const exports = Object.values(entradas).flatMap(Object.keys);
 const prefixo = /^(Lavini|lavini|useLavini)/;
 assert.deepEqual(exports.filter(nome => !prefixo.test(nome)), [], 'Export público sem prefixo');
-assert.equal(fichas.length, 127);
+assert.equal(new Set(fichas.map(f => f.slug)).size, fichas.length);
 for (const ficha of fichas) {
   assert.ok(ficha.nome.startsWith('Lavini'), ficha.nome);
   assert.equal(typeof entradas[ficha.entrada][ficha.nome], 'function', ficha.nome);
 }
 const css = fs.readFileSync(new URL('../dist/styles.css', import.meta.url), 'utf8');
 assert.ok(css.includes('.lavini-button'));
+assert.doesNotThrow(() => transform({ filename: 'styles.css', code: Buffer.from(css) }), 'CSS único precisa compilar integralmente');
 assert.ok(css.includes('--lavini-plum'));
 assert.ok(!/\bjc-|data-jc-/.test(css), 'CSS com namespace antigo');
 function Button() { return h('button', {className:'button'}, 'Outro botão'); }

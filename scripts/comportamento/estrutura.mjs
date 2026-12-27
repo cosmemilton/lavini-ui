@@ -72,21 +72,21 @@ export default [
     await painel.getByRole('button', { name: 'Participar' }).press('Enter');
     igual(await painel.getByRole('button', { name: 'Na lista' }).getAttribute('aria-pressed'), 'true');
   }],
-  ['resizable', 'setas e limites correspondem à largura', async ({ demo, igual }) => {
+  ['resizable', 'setas e limites correspondem à largura', async ({ demo, esperar }) => {
     const alca = demo.first().getByRole('separator');
     const max = Number(await alca.getAttribute('aria-valuemax'));
     for (const [tecla, esperado] of [['Home', 208], ['ArrowRight', 218], ['Shift+ArrowLeft', 217], ['End', max]]) {
       await alca.press(tecla);
-      igual(await largura(alca), [esperado, esperado]);
+      await esperar(() => largura(alca), [esperado, esperado]);
     }
   }],
-  ['resizable', 'Enter recolhe e restaura', async ({ demo, igual }) => {
+  ['resizable', 'Enter recolhe e restaura', async ({ demo, esperar }) => {
     const alca = demo.nth(1).getByRole('separator');
     const inicial = await largura(alca);
     await alca.press('Enter');
-    igual(await largura(alca), [180, 180]);
+    await esperar(() => largura(alca), [180, 180]);
     await alca.press('Enter');
-    igual(await largura(alca), inicial);
+    await esperar(() => largura(alca), inicial);
   }],
   ['row', 'seleção atualiza destino do formulário', async ({ demo, igual }) => {
     const selecao = demo.getByRole('combobox', { name: 'Edição do jornal' });

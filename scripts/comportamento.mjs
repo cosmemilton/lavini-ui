@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import { abrirNavegador } from './camera.mjs';
 import { observar, preparar } from './comportamento/observacao.mjs';
 
-const endereco = 'http://127.0.0.1:5199';
+const endereco = process.env.LAVINI_ENDERECO ?? 'http://127.0.0.1:5199';
 const entrada = '/catalogo/main.tsx';
 const fichas = JSON.parse(readFileSync(new URL('../docs/fichas.json', import.meta.url)));
 const lotes = ['base', 'acoes', 'campos', 'conteudo', 'moldura', 'estrutura', 'selecao', 'dados'];

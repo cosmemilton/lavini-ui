@@ -67,3 +67,9 @@
   vertical-align: middle;
   margin-right: 1.1rem;
 }
+
+.lavini-text.lavini-kicker[data-emphasis='editorial'] { font-size: .94rem; scroll-margin-top: 1.6rem; }
+@media(max-width:44rem) {
+  .lavini-text.lavini-kicker[data-emphasis='editorial'] { gap: .6rem; font-size: .8rem; letter-spacing: .18em; }
+  .lavini-text.lavini-kicker[data-emphasis='editorial']::before { width: 1.8rem; }
+}

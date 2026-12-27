@@ -2,6 +2,8 @@ import type { Exemplo, Prop } from '@catalogo/tipos';
 import { LaviniText } from './text';
 
 export const props: Prop[] = [
+  { nome: 'emphasis', tipo: 'default | editorial', descricao: 'Versalete maior, com ritmo de leitura editorial.' },
+
   { nome: 'variant', tipo: 'title | body | kicker | note', padrao: 'body', descricao: 'Papel visual e elemento semântico padrão.' },
   { nome: 'as', tipo: 'ElementType', descricao: 'Elemento HTML ou componente que recebe os atributos.' },
   { nome: 'family', tipo: 'heading | sans | mono', descricao: 'Família independente do papel.' },
@@ -21,6 +23,7 @@ export const exemplos: Exemplo[] = [
   { titulo: 'Abertura de artigo', nota: 'Destaque uma palavra com em.', largura: 'media', render: Abertura },
   { titulo: 'Notas de campo', largura: 'curta', render: Notas },
   { titulo: 'Uma ou duas linhas', largura: 'curta', render: Resumo },
+  { titulo: 'Etiqueta editorial', largura: 'media', render: Editorial },
 ];
 
 export function Miniatura() {
@@ -68,4 +71,9 @@ export function Resumo() {
       <LaviniText truncate={2} tone="soft">{relato}</LaviniText>
     </div>
   );
+}
+
+
+export function Editorial() {
+  return <LaviniText variant="kicker" as="h2" emphasis="editorial">Todos os artigos</LaviniText>;
 }

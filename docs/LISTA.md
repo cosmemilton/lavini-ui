@@ -1,26 +1,26 @@
-# Os 127 componentes
+# Os 130 componentes
 
 A proposta vem do catálogo de referência. O desenho é novo, a partir do visual do blog.
 
-## Layout & chrome (29)
+## Layout & chrome (32)
 
 | Nº | Componente | Entrada | Para que serve | Como foi redesenhado |
 |---:|---|---|---|---|
 | 4 | **LaviniAppShell** | `/client` | Casca de aplicação com sidebar, topbar e área principal responsiva. | Aplicação inteira: cabeçalho em pílula flutuante, lateral em vidro e conteúdo sobre o fundo com fitas. No celular a lateral vira gaveta. |
-| 5 | **LaviniAspectRatio** | `/client` | LaviniContainer de proporção fixa para mídia, gráficos e previews. | Foto embutida com raio concêntrico e etiqueta da proporção no canto. Exemplo com 1:1, 4:3, 16:9 e 21:9 alinhadas como contato de fotógrafo. |
-| 9 | **LaviniBox** | `/server` | LaviniContainer polimórfico com superfície, borda, espaçamento e dimensões. | Superfície que muda de peso: nenhuma, vidro, lilás ou ameixa profundo com fita. O exemplo mostra os quatro pesos lado a lado com o mesmo conteúdo. |
+| 5 | **LaviniAspectRatio** | `/client` | Container de proporção fixa para mídia, gráficos e previews. | Foto embutida com raio concêntrico e etiqueta da proporção no canto. Exemplo com 1:1, 4:3, 16:9 e 21:9 alinhadas como contato de fotógrafo. |
+| 9 | **LaviniBox** | `/server` | Container polimórfico com superfície, borda, espaçamento e dimensões. | Superfície que muda de peso: nenhuma, vidro, lilás ou ameixa profundo com fita. O exemplo mostra os quatro pesos lado a lado com o mesmo conteúdo. |
 | 14 | **LaviniCanvas** | `/server` | Superfície para previews, diagramas e configuradores, com dimensões controladas. | Mesa de trabalho com fundo de pétalas miúdas, grade fina ou liso, e folha central com sombra ameixa. |
 | 22 | **LaviniCol** | `/server` | Composição vertical responsiva. | Coluna responsiva com largura e respiro próprios. Exemplo como coluna de jornal com capitular em Cormorant. |
 | 29 | **LaviniContainer** | `/server` | Limita a largura e organiza a superfície do conteúdo. | Largura máxima com réguas: fios verticais nas margens e a medida em versalete no topo, visíveis só no exemplo. |
 | 34 | **LaviniDisclosure** | `/server` | Seção expansível nativa com título, metadados e conteúdo persistente. | Título, dado à direita e círculo com divisa que gira. Aberto, um galho desce do círculo e abraça o conteúdo. Nativo, sem script. |
 | 41 | **LaviniFilterBar** | `/server` | Barra de filtros e controles de uma listagem. | Filtros em pílula, o ativo em ameixa com contador; busca em pílula com botão embutido; resumo do que está filtrado e limpar. |
-| 44 | **LaviniFrame** | `/server` | LaviniFrame acessível com dimensões e borda fornecidas pela biblioteca. | Documento emoldurado como quadro: margem leitosa larga, filete interno e plaqueta com o título em versalete embaixo. |
-| 47 | **LaviniGrid** | `/server` | LaviniItem responsivo com spans e tamanho no grid. | LaviniItem com tamanhos por faixa de tela. Exemplo em mosaico de fotos e azulejos lilás, estilo mural de feira de ciências. |
-| 48 | **LaviniGridContainer** | `/server` | LaviniGrid responsivo com API curta container/size, auto-fit/auto-fill, templates e spans por breakpoint. | Grade de 12 colunas ou de encaixe automático. Exemplo com as colunas desenhadas ao fundo em lilás bem claro. |
+| 44 | **LaviniFrame** | `/server` | Frame acessível com dimensões e borda fornecidas pela biblioteca. | Documento emoldurado como quadro: margem leitosa larga, filete interno e plaqueta com o título em versalete embaixo. |
+| 47 | **LaviniGrid** | `/server` | Item responsivo com spans e tamanho no grid. | Item com tamanhos por faixa de tela. Exemplo em mosaico de fotos e azulejos lilás, estilo mural de feira de ciências. |
+| 48 | **LaviniGridContainer** | `/server` | Grid responsivo com API curta container/size, auto-fit/auto-fill, templates e spans por breakpoint. | Grade de 12 colunas ou de encaixe automático. Exemplo com as colunas desenhadas ao fundo em lilás bem claro. |
 | 55 | **LaviniInspector** | `/server` | Painel compacto para opções, propriedades e configurações. | Propriedades em linhas rótulo e controle, seções abertas por fio com versalete, controles pequenos e alinhados na mesma coluna. |
 | 62 | **LaviniListPanel** | `/server` | Painel de listagem com cabeçalho, filtros responsivos e espaço para a tabela. | Título Cormorant com o total ao lado em itálico, filtros logo abaixo e tabela sem moldura extra: tudo na mesma folha. |
 | 69 | **LaviniMetricGrid** | `/server` | Grade responsiva com nome acessível para agrupar indicadores. | Uma única folha de vidro dividida por fios verticais em vez de vários cartões, com nome do grupo em versalete. |
-| 75 | **LaviniPage** | `/server` | LaviniContainer de página com padding, gap, largura máxima e scroll. | Fundo do blog com fitas opcionais, largura e recuo prontos. Exemplo com página de artigos reduzida. |
+| 75 | **LaviniPage** | `/server` | Container de página com padding, gap, largura máxima e scroll. | Fundo do blog com fitas opcionais, largura e recuo prontos. Exemplo com página de artigos reduzida. |
 | 76 | **LaviniPageHeader** | `/server` | Cabeçalho de página com título, descrição, meta, ícone e ações. | Título Cormorant enorme com palavra em itálico, etiqueta com fio, descrição, dados e ações à direita, alinhadas pela base do título. |
 | 78 | **LaviniPanel** | `/server` | Painel com título acessível, ícone, ações e rodapé. | Painel com azulejo e título na mesma linha, corpo respirado e rodapé em lilás bem claro com o raio do painel. |
 | 88 | **LaviniResizable** | `/client` | Painel com largura ajustável por arraste. | Divisa com um puxador em cápsula de três botões de flor. Ao arrastar, a medida aparece em uma etiqueta junto do puxador. Teclado completo. |
@@ -28,13 +28,16 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 | 92 | **LaviniScrollArea** | `/client` | Área com altura controlada para conteúdo rolável. | Barra fina em ameixa dentro de trilho lilás e bordas que se desfazem no fundo quando há mais conteúdo. |
 | 93 | **LaviniSectionHeader** | `/server` | Cabeçalho de seção com descrição, ações, borda e padding. | Fio com versalete como o do blog; versão com título Cormorant e descrição; ações discretas na ponta. |
 | 95 | **LaviniSeparator** | `/server` | Separador horizontal ou vertical com espaçamento e comprimento. | Fio simples, fio com texto no meio, galho levemente curvo com botão de flor no centro e fio vertical como o do rodapé. |
-| 96 | **LaviniSidebar** | `/client` | Layout de navegação lateral com grupos, colapso, marca e rodapé. | Categorias do blog: azulejo mais texto grande, e subitens presos por galho. LaviniItem atual em lilás. Recolhida mostra só os azulejos com dica. Versão ameixa profundo com fita. |
+| 96 | **LaviniSidebar** | `/client` | Layout de navegação lateral com grupos, colapso, marca e rodapé. | Categorias do blog: azulejo mais texto grande, e subitens presos por galho. Item atual em lilás. Recolhida mostra só os azulejos com dica. Versão ameixa profundo com fita. |
 | 100 | **LaviniSkeleton** | `/server` | Conteúdo reservado com animação acessível e tamanho configurável. | Silhuetas leitosas com um véu de luz orquídea que cruza todas na mesma direção. Modelos de texto, foto, círculo e cartão de publicação inteiro. |
 | 103 | **LaviniStack** | `/server` | Primitivos de composição para alinhar, empilhar e limitar largura. | Pilha com espaço regular e divisor opcional em fio. Exemplo com um cartão de publicação montado de verdade. |
 | 107 | **LaviniTable** | `/server` | Tabela semântica com densidade e rolagem responsiva. | Cabeçalho em versalete miúdo, fios finos entre linhas, primeira coluna forte, linha sob o cursor em lilás com pontas arredondadas. Sem zebra. |
 | 122 | **LaviniToolbar** | `/server` | Barra flexível de controles com densidade, wrap e alinhamento. | Cápsula flutuante igual ao cabeçalho do blog, com grupos separados por fio vertical. Densidades, quebra e alinhamento. |
 | 123 | **LaviniTopbar** | `/server` | Barra superior com seções start, center e end. | Pílula flutuante com início, centro e fim; marca com azulejo e subtítulo em versalete; item atual com fio. |
 | 127 | **LaviniWorkbench** | `/server` | Área de trabalho com painel de ferramentas persistente e layout responsivo. | Bancada: cabeçalho e barra em cápsula, folha no centro e inspetor à direita que recolhe sem perder o estado. Empilha no celular. |
+| 128 | **LaviniSiteShell** | `/client` | Estrutura de sites com cabeçalho, rodapé, regiões alinhadas, fundo e navegação responsiva. | Fundo de ondas em SVG próprio, pilha de navegação em vidro e regiões com a mesma largura. |
+| 129 | **LaviniHero** | `/server` | Faixa de apresentação com título, descrição, ações e cartão de destaque opcional. | Tipografia editorial, duas colunas responsivas e cartão fotográfico com um único destino navegável. |
+| 130 | **LaviniArticleLayout** | `/client` | Página de leitura e documentação com trilha, sumário, conteúdo e navegação entre artigos. | Artigo em vidro, trilha e sumário lateral fixo; títulos Cormorant, seções e navegação editorial. |
 
 ## Ações & navegação (14)
 
@@ -46,7 +49,7 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 | 26 | **LaviniCommand** | `/client` | Paleta de comandos com trigger, busca, atalhos e itens. | Paleta com busca grande em Cormorant itálico, grupos em versalete, item atual em lilás com círculo-seta e rodapé com as teclas. |
 | 30 | **LaviniContextMenu** | `/client` | Menu contextual aberto por clique secundário. | Nasce no ponto do clique com um botão de flor marcando a origem. Mesmos itens do menu, com ação perigosa em vinho. |
 | 37 | **LaviniDropdownMenu** | `/client` | Menu ancorado com itens, separadores, atalhos e alinhamento. | Painel sólido com itens em pílula, ícone ameixa, atalho em tecla e grupos por fio com versalete. Itens de marcar com flor e submenu. |
-| 61 | **LaviniLink** | `/server` | LaviniLink com variantes, tons e adaptador para roteadores. | Fio que nasce da esquerda ao passar o cursor. Versões no texto, avulso com seta e discreto. Externo com ícone e aviso para leitor de tela. |
+| 61 | **LaviniLink** | `/server` | Link com variantes, tons e adaptador para roteadores. | Fio que nasce da esquerda ao passar o cursor. Versões no texto, avulso com seta e discreto. Externo com ícone e aviso para leitor de tela. |
 | 65 | **LaviniMegaMenu** | `/client` | Navegação com painéis ancorados, grupos em colunas, descrições, ícones e suporte a teclado. | Painel largo com colunas tituladas em versalete, itens com azulejo e descrição, e à direita um destaque com foto sob véu ameixa. |
 | 66 | **LaviniMegaMenuSearch** | `/client` | Campo de pesquisa real com sugestões agrupadas em um painel ancorado e seleção por teclado. | A pílula de busca do blog, que se abre em painel com sugestões agrupadas; o trecho encontrado fica em itálico ameixa. Teclado completo. |
 | 67 | **LaviniMenubar** | `/client` | Barra horizontal de itens de menu com ação trailing. | Cápsula com menus que abrem em painel sólido; passar de um menu ao outro com as setas; ação em pílula na ponta. |
@@ -59,19 +62,19 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 
 | Nº | Componente | Entrada | Para que serve | Como foi redesenhado |
 |---:|---|---|---|---|
-| 18 | **LaviniCheckbox** | `/client` | LaviniCheckbox com label, descrição e apresentações compactas. | Quadradinho de canto suave que enche de ameixa com o visto desenhado; três estados; versão em pílula compacta e em linha com descrição. |
+| 18 | **LaviniCheckbox** | `/client` | Checkbox com label, descrição e apresentações compactas. | Quadradinho de canto suave que enche de ameixa com o visto desenhado; três estados; versão em pílula compacta e em linha com descrição. |
 | 19 | **LaviniChoiceCard** | `/client` | Cartão de escolha (rádio ou checkbox) com título, descrição, ícone e slot de destaque. | Cartão de vidro com azulejo, título Cormorant e descrição; escolhido ganha contorno ameixa, fundo lilás e flor no canto. Etiqueta de destaque montada na borda. |
 | 20 | **LaviniChoiceCardGroup** | `/client` | Agrupa cartões de escolha com legenda e composição de opções. | Legenda com fio e grade que se ajusta; os cartões têm a mesma altura e navegam por setas. |
 | 24 | **LaviniCombobox** | `/client` | Seleção pesquisável com item, descrição e estado vazio. | Digita e filtra; trecho encontrado em itálico ameixa; vazio com galho pequeno e sugestão de criar. |
-| 25 | **LaviniComboboxMulti** | `/client` | LaviniCombobox de seleção múltipla: filtro digitado com checkbox, sem fechar a lista. | Escolhidos viram etiquetas dentro da própria pílula, que cresce em linhas; lista com caixas que não fecha. |
+| 25 | **LaviniComboboxMulti** | `/client` | Combobox de seleção múltipla: filtro digitado com checkbox, sem fechar a lista. | Escolhidos viram etiquetas dentro da própria pílula, que cresce em linhas; lista com caixas que não fecha. |
 | 39 | **LaviniField** | `/server` | Wrapper de campo com label, dica, descrição, erro e densidade. | Rótulo em Manrope 650 e, na mesma linha à direita, a dica em itálico Cormorant. Erro abaixo com pétala vinho e texto, sem deslocar o que vem depois quando possível. |
 | 40 | **LaviniFileUpload** | `/client` | Envio de arquivos com arrastar-e-soltar, preview, validação e callback onUpload. | Área com contorno tracejado em curva de pétala e ícone que levanta ao arrastar; arquivos em linhas com miniatura, progresso e erro. |
 | 42 | **LaviniForm** | `/server` | Estrutura de formulário com título, descrição, grid e barra de ações. | Folha grande como a tela de entrar: etiqueta com fio, título Cormorant, grade de duas colunas e ações na base; arte opcional ao lado. |
 | 43 | **LaviniFormActions** | `/client` | Ações de cancelar e enviar vinculadas ao formulário pelo identificador. | Barra em cápsula com cancelar discreto e enviar em ameixa, ligada ao formulário pelo id; pode grudar na base. |
-| 52 | **LaviniInput** | `/client` | LaviniInput com label, ajuda, erro, sucesso, adornos e modo numérico. | Pílula leitosa com luz interna, ícone ameixa e foco com contorno orquídea e halo lilás. Modo numérico com círculos de menos e mais nas pontas. Senha com olho. |
+| 52 | **LaviniInput** | `/client` | Input com label, ajuda, erro, sucesso, adornos e modo numérico. | Pílula leitosa com luz interna, ícone ameixa e foco com contorno orquídea e halo lilás. Modo numérico com círculos de menos e mais nas pontas. Senha com olho. |
 | 53 | **LaviniInputGroup** | `/server` | Moldura para agrupar input com prefixo e sufixo. | Uma pílula com prefixo e sufixo separados por fio vertical e botão embutido com recuo, igual à busca do blog. |
 | 54 | **LaviniInputOTP** | `/client` | Entrada segmentada para códigos curtos. | Casas em azulejo com dígito grande em Cormorant, fio sob a casa atual e traço curto entre grupos. Aceita colar. |
-| 58 | **LaviniLabel** | `/server` | LaviniLabel acessível com indicador opcional. | Rótulo com florzinha no lugar do asterisco para obrigatório e "opcional" em itálico Cormorant. |
+| 58 | **LaviniLabel** | `/server` | Label acessível com indicador opcional. | Rótulo com florzinha no lugar do asterisco para obrigatório e "opcional" em itálico Cormorant. |
 | 70 | **LaviniMultiSelect** | `/client` | Seleção múltipla compacta com dropdown. | Compacto: o gatilho resume em "3 de 8" com um anel de proporção; painel com marcar todos e limpar. |
 | 71 | **LaviniNativeInput** | `/server` | Campo nativo com rótulo associado e validação do navegador. | Campo nativo com rótulo dentro da folha, acima do valor, e mensagem do navegador com estilo da casa. Data, hora, número. |
 | 72 | **LaviniNativeSelect** | `/server` | Seleção nativa com rótulo, opções e envio em formulários. | Seleção nativa em pílula com divisa dentro de círculo lilás e rótulo ligado. |
@@ -79,7 +82,7 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 | 79 | **LaviniPasswordStrength** | `/server` | Medidor de força de senha com estimador puro, rótulo de nível e dicas do que falta. | Flor de cinco pétalas que abre conforme a senha melhora, nível em Cormorant e lista do que falta com vistos. |
 | 86 | **LaviniRadioGroup** | `/client` | Grupo de opções mutuamente exclusivas. | O marcado é uma flor que abre dentro do círculo. Versões em lista, em cartão e em linha única. |
 | 89 | **LaviniRichTextEditor** | `/client` | Editor de texto rico zero-dependência (contentEditable) com toolbar e saída em HTML. | Barra em cápsula sobre a folha e texto com a tipografia do blog: títulos Cormorant, citação com fio, listas com pontos de flor. |
-| 94 | **LaviniSelect** | `/client` | LaviniSelect customizado com label, estados, adornos, clear e ícones opcionais. | Pílula com círculo-divisa; painel sólido com itens em pílula, ícone, descrição e flor no escolhido; limpar e estados. |
+| 94 | **LaviniSelect** | `/client` | Select customizado com label, estados, adornos, clear e ícones opcionais. | Pílula com círculo-divisa; painel sólido com itens em pílula, ícone, descrição e flor no escolhido; limpar e estados. |
 | 98 | **LaviniSignalList** | `/client` | Lista selecionável com cadeado e indicador de sinal, sobre rádios nativos. | Redes em uma folha: nome, cadeado e hastes de sinal; a conectada em lilás com etiqueta. Rádios nativos. |
 | 99 | **LaviniSignaturePad** | `/client` | Captura de assinatura manuscrita via canvas, com data URL PNG e integração com formulários. | Folha creme com linha de base e a marca x; tinta ameixa com espessura pela velocidade; desfazer e limpar em círculos. |
 | 101 | **LaviniSlider** | `/client` | Controle de faixa sobre <input type="range"> nativo, com marcas, tons e adornos. | Fio grosso com preenchido em ameixa, pérola com miolo de flor, marcas como botões e valor em bolha Cormorant. Faixa nativa por baixo. |
@@ -119,12 +122,12 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 
 | Nº | Componente | Entrada | Para que serve | Como foi redesenhado |
 |---:|---|---|---|---|
-| 6 | **LaviniAvatar** | `/client` | LaviniAvatar com imagem, fallback e tamanhos padronizados. | Retrato com anel duplo branco e lilás; sem foto, iniciais em Cormorant sobre lilás; presença com forma própria; grupo sobreposto com o resto em número. |
+| 6 | **LaviniAvatar** | `/client` | Avatar com imagem, fallback e tamanhos padronizados. | Retrato com anel duplo branco e lilás; sem foto, iniciais em Cormorant sobre lilás; presença com forma própria; grupo sobreposto com o resto em número. |
 | 7 | **LaviniBadge** | `/server` | Marcador compacto para status, categorias e contadores leves. | Etiqueta-pílula cheia em lilás ou só com contorno, ponto de tom, ícone à esquerda e contador redondo em Cormorant. Nunca quebra linha. |
 | 8 | **LaviniBarChart** | `/client` | Gráfico de barras simples para comparações rápidas. | Hastes com topo arredondado e degradê orquídea para ameixa, base em fio, valor em Cormorant sobre a maior. Vertical e horizontal. |
 | 13 | **LaviniCalendar** | `/client` | Calendário mensal com seleção de data. | Mês em Cormorant itálico grande, dias em círculo, hoje com fio embaixo, escolhido em ameixa, intervalo como fita lilás contínua e pontos de evento. |
 | 15 | **LaviniCard** | `/server` | Superfície flexível para agrupar conteúdo, cabeçalho, rodapé e cover. | Vidro com foto embutida em raio concêntrico, etiquetas, título Cormorant e círculo-seta. Versões: vertical, horizontal como a lista do blog, capa com foto sob véu ameixa e profundo com fita. |
-| 17 | **LaviniChartFrame** | `/server` | LaviniFrame comum para gráficos com título, legenda, loading, vazio e fallback tabular. | Folha de gráfico: título Cormorant, legenda em etiquetas, dica do dado principal e troca entre gráfico e tabela. Vazio, carregando e erro desenhados. |
+| 17 | **LaviniChartFrame** | `/server` | Frame comum para gráficos com título, legenda, loading, vazio e fallback tabular. | Folha de gráfico: título Cormorant, legenda em etiquetas, dica do dado principal e troca entre gráfico e tabela. Vazio, carregando e erro desenhados. |
 | 21 | **LaviniCodeBlock** | `/client` | Bloco de código com linguagem, modo inline e botão de copiar. | Folha ameixa escura com linguagem em versalete, nome do arquivo e copiar em círculo; cores de sintaxe em orquídea, ouro e verde-água; em linha, etiqueta lilás. |
 | 27 | **LaviniComparisonLineChart** | `/client` | Compare séries em dois eixos, com curvas, legenda e tabela acessível. | Dois canteiros empilhados com o mesmo eixo de tempo, cada série com sua escala, e um único cursor que lê os dois. Contínua e tracejada. Sem eixo duplo sobreposto. |
 | 31 | **LaviniDataTable** | `/client` | Tabela com ordenação, paginação, toolbar, empty state e painel de detalhe. | Tabela em folha única com ordenar, paginar, barra, vazio e painel de detalhe que abre preso por galho à linha. |
@@ -133,13 +136,13 @@ A proposta vem do catálogo de referência. O desenho é novo, a partir do visua
 | 45 | **LaviniGallery** | `/client` | Grade de miniaturas com lightbox em tela cheia: teclado, miniaturas e legendas. | Mosaico com a primeira foto maior, legenda que sobe do rodapé da foto e abertura em tela cheia. |
 | 46 | **LaviniGauge** | `/server` | Progresso radial / donut com tom, faixa, arco parcial e valor central. | Arco com marcas finas como estames, preenchido em ameixa, ponteiro de flor na ponta e valor central em Cormorant. |
 | 50 | **LaviniIcon** | `/server` | Gateway para Iconify, usando nomes de ícones de 150+ bibliotecas. | Traço de 1.75 em ameixa. Opção de sombra: uma pétala lilás deslocada atrás do ícone, no canto inferior direito. Enquanto o ícone carrega, uma flor apagada guarda o lugar. |
-| 51 | **LaviniIconBadge** | `/server` | LaviniBadge circular para destacar um ícone ou símbolo curto. | Três silhuetas para o fundo do símbolo: azulejo, círculo e corola de cinco pétalas. Tons semânticos e contador pequeno encaixado na borda. |
+| 51 | **LaviniIconBadge** | `/server` | Badge circular para destacar um ícone ou símbolo curto. | Três silhuetas para o fundo do símbolo: azulejo, círculo e corola de cinco pétalas. Tons semânticos e contador pequeno encaixado na borda. |
 | 56 | **LaviniItem** | `/server` | Linha de item com título, descrição e metadado. | Linha com azulejo ou foto, título, descrição, dado e círculo-seta. Em grupo, uma folha só com fios. |
 | 57 | **LaviniKbd** | `/server` | Representa teclas e atalhos de teclado. | Tecla leitosa com base lilás mais grossa e letra em Manrope; combinações unidas por um mais discreto. |
 | 59 | **LaviniLightbox** | `/client` | Visualização ampliada de mídia com navegação e legendas. | Sala escura ameixa: foto com filete claro, legenda em Cormorant itálico, tira de miniaturas e contador. |
 | 60 | **LaviniLineChart** | `/client` | Gráfico de linha simples para tendências. | Curva ameixa de 2px com área lilás que se desfaz, último ponto como botão de flor com valor em bolha, cursor em fio. |
 | 64 | **LaviniMap** | `/map` | Mapa Leaflet com markers tonais, popups React, picker de coordenada e tiles compatíveis com dark mode. | Leaflet com alfinetes em gota de pétala por tom, balão leitoso, controles em círculos, ladrilhos tingidos de lilás e filtro no escuro. Escolha de coordenada. |
-| 68 | **LaviniMetricCard** | `/server` | LaviniCard de KPI com valor, tendência, tom e acento. | Etiqueta em versalete, número enorme em Cormorant, tendência em pílula com seta e minigráfico na base; versão ameixa profundo com fita. |
+| 68 | **LaviniMetricCard** | `/server` | Card de KPI com valor, tendência, tom e acento. | Etiqueta em versalete, número enorme em Cormorant, tendência em pílula com seta e minigráfico na base; versão ameixa profundo com fita. |
 | 85 | **LaviniQrCode** | `/client` | QR Code em SVG para compartilhar uma URL completa ou texto, gerado localmente. | Módulos arredondados em ameixa sobre folha leitosa, olhos com raio, centro livre para uma flor e ações de copiar e baixar. Precisa ler no celular. |
 | 87 | **LaviniRatioBar** | `/client` | Barra de proporção com segmentos rotulados e alça que divide o espaço entre dois vizinhos. | Peças em cápsula com respiro, nome e valor dentro ou abaixo quando não cabe; alça em pérola entre duas peças com leitura do par. |
 | 91 | **LaviniScheduler** | `/client` | Agenda em visões dia/semana com eventos sobrepostos, slots clicáveis, toolbar e linha do horário atual. | Agenda com horas em Cormorant, eventos em blocos tingidos com raio, sobrepostos lado a lado, linha do agora em fio ameixa com botão de flor. Dia e semana. |

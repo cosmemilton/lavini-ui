@@ -1,3 +1,4 @@
+import { LaviniGridContainer } from '../grid-container';
 import type { Exemplo, Prop } from '@catalogo/tipos';
 import { BookOpen, GraduationCap } from 'lucide-react';
 import { LaviniBadge } from '../badge';
@@ -5,6 +6,9 @@ import { LaviniText } from '../text';
 import { LaviniCard } from './card';
 
 export const props: Prop[] = [
+  { nome: 'appearance', tipo: 'default | gallery', padrao: 'default', descricao: 'Cartões de galeria mantêm a altura e a estrutura visual uniformes.' },
+  { nome: 'mediaHeight / descriptionLines', tipo: 'CSS height / number', descricao: 'Altura da mídia e limite de linhas da descrição.' },
+
   { nome: 'layout', tipo: 'vertical | horizontal | cover | deep', padrao: 'vertical', descricao: 'Organização do conteúdo e da foto.' },
   { nome: 'image', tipo: 'string', descricao: 'Endereço da foto. Use imageAlt quando ela acrescentar informação.' },
   { nome: 'imageAlt', tipo: 'string', descricao: 'Descrição da imagem.' },
@@ -25,6 +29,7 @@ export const exemplos: Exemplo[] = [
   { titulo: 'Capa', largura: 'media', render: Capa },
   { titulo: 'Resumo com fita', largura: 'media', render: Resumo },
   { titulo: 'Meta do trimestre', largura: 'media', render: Meta },
+  { titulo: 'Galeria uniforme', largura: 'media', render: Galeria },
 ];
 
 export function Miniatura() {
@@ -94,4 +99,12 @@ export function Meta() {
         title="Mudas do viveiro" description="36 novas mudas prontas para o plantio." />
     </div>
   );
+}
+
+
+export function Galeria() {
+  return <LaviniGridContainer columns={2} gap="md">
+    <LaviniCard appearance="gallery" mediaHeight={148} image="/fotos/home-cat.webp" title="Vida de gato" descriptionLines={2} description="O cotidiano de um gato curioso." />
+    <LaviniCard appearance="gallery" mediaHeight={148} image="/fotos/home-notebook.webp" title="Caderno" descriptionLines={2} description="Ideias e anotações organizadas." />
+  </LaviniGridContainer>;
 }

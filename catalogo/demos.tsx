@@ -1,11 +1,11 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Box } from 'lucide-react';
-import { Blossom } from '../src/internal/blossom';
+import { LaviniBox, LaviniText, LaviniBlossom } from 'lavini-ui/server';
 import { carregarDemonstracao, pronto } from './registro';
 import type { Demonstracao } from './tipos';
 
 export function EmPreparo() {
-  return <span className="cat-pending"><Box size={25} strokeWidth={1.4} aria-hidden />Em preparo</span>;
+  return <LaviniText as="span" className="cat-pending" tone="soft"><Box size={25} strokeWidth={1.4} aria-hidden />Em preparo</LaviniText>;
 }
 
 export class Barreira extends Component<{ children: ReactNode }, { falhou: boolean }> {
@@ -59,11 +59,11 @@ export function Palco({ slug }: { slug: string }) {
   }, [slug]);
 
   return (
-    <div className="cat-stage" ref={quadro}>
+    <LaviniBox className="cat-stage" ref={quadro}>
       {demo === null || (demo && !demo.Miniatura) ? <EmPreparo /> :
-        <div className="cat-mini" inert>
-          {visivel && (demo ? <Barreira><demo.Miniatura /></Barreira> : <Blossom spinning size={24} />)}
-        </div>}
-    </div>
+        <LaviniBox className="cat-mini" inert>
+          {visivel && (demo ? <Barreira><demo.Miniatura /></Barreira> : <LaviniBlossom spinning size={24} />)}
+        </LaviniBox>}
+    </LaviniBox>
   );
 }

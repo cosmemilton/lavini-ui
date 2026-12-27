@@ -48,3 +48,4 @@ export * from './components/timeline';
 export * from './components/toolbar';
 export * from './components/topbar';
 export * from './components/workbench';
+export * from './components/hero';

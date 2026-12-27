@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, CodeXml } from 'lucide-react';
-import { LaviniBadge } from '../src/components/badge';
+import { CodeXml } from 'lucide-react';
+import { LaviniBadge, LaviniBox, LaviniDisclosure, LaviniReferenceTable, LaviniText } from 'lavini-ui/server';
+import { LaviniArticleSection, LaviniArticlePagination } from 'lavini-ui/client';
 import { carregarFonte, entradaDe, fichas } from './registro';
 import { codigoDoExemplo } from './exemplos/codigo';
 import { Barreira, EmPreparo, useDemo } from './demos';
@@ -10,58 +11,38 @@ import type { Exemplo, Ficha, Prop } from './tipos';
 
 function ExemploVivo({ exemplo, codigo, id }: { exemplo: Exemplo; codigo: string; id: string }) {
   const { titulo, nota, largura = 'media', render: Render } = exemplo;
-  return (
-    <section id={id} tabIndex={-1} className="cat-section">
-      <h2>{titulo}</h2>
-      {nota && <p>{nota}</p>}
-      <div className="cat-sample">
-        <div className="cat-live" data-width={largura}><Barreira><Render /></Barreira></div>
-        {codigo && <details className="cat-source">
-          <summary className="lavini-focusable"><CodeXml size={19} aria-hidden />
-            <span>Ver código</span><span>Ocultar código</span>
-            <ChevronDown size={16} aria-hidden />
-          </summary>
-          <Codigo texto={codigo} />
-        </details>}
-      </div>
-    </section>
-  );
+  return <LaviniArticleSection id={id} title={titulo} description={nota}>
+    <LaviniBox surface="tint" radius="card" marginBlock="1.2rem 0" className="cat-demo-surface">
+      <LaviniBox className="cat-demo-content" maxWidth={largura === 'curta' ? '420px' : largura === 'media' ? '720px' : '100%'}>
+        <Barreira><Render /></Barreira>
+      </LaviniBox>
+      {codigo && <LaviniDisclosure appearance="bar" title="Ver código" expandedTitle="Ocultar código" icon={<CodeXml size={19} aria-hidden />}>
+        <Codigo texto={codigo} embedded />
+      </LaviniDisclosure>}
+    </LaviniBox>
+  </LaviniArticleSection>;
 }
 
 function Propriedades({ lista }: { lista: Prop[] }) {
-  return (
-    <section id="props" tabIndex={-1} className="cat-section">
-      <h2>Props</h2>
-      <table className="cat-props" aria-label="Propriedades do componente">
-        <thead><tr><th scope="col">Prop</th><th scope="col">Tipo</th><th scope="col">Padrão</th><th scope="col">Descrição</th></tr></thead>
-        <tbody>
-          {lista.map(({ nome, tipo, padrao, descricao, obrigatoria }) =>
-            <tr key={nome}>
-              <th scope="row"><code>{nome}</code>{obrigatoria && <LaviniBadge>Obrigatória</LaviniBadge>}</th>
-              <td data-label="Tipo"><code>{tipo}</code></td>
-              <td data-label="Padrão"><code>{padrao ?? '—'}</code></td>
-              <td>{descricao}</td>
-            </tr>)}
-        </tbody>
-      </table>
-    </section>
-  );
+  return <LaviniArticleSection id="props" title="Props">
+    <LaviniReferenceTable label="Propriedades do componente" columns={[
+      { key: 'name', label: 'Prop', width: '19%', rowHeader: true }, { key: 'type', label: 'Tipo', width: '28%' },
+      { key: 'default', label: 'Padrão', width: '14%' }, { key: 'description', label: 'Descrição' },
+    ]} rows={lista.map(({ nome, tipo, padrao, descricao, obrigatoria }) => ({
+      id: nome, cells: { name: <><LaviniText as="code" family="mono" inline>{nome}</LaviniText>{obrigatoria && <LaviniBadge>Obrigatória</LaviniBadge>}</>,
+        type: <LaviniText as="code" family="mono" inline>{tipo}</LaviniText>,
+        default: <LaviniText as="code" family="mono" inline>{padrao ?? '-'}</LaviniText>, description: descricao },
+    }))} />
+  </LaviniArticleSection>;
 }
 
 function Vizinhos({ ficha }: { ficha: Ficha }) {
   const posicao = fichas.indexOf(ficha);
   const anterior = fichas[posicao - 1];
   const proximo = fichas[posicao + 1];
-  return (
-    <nav className="cat-pages" aria-label="Outros componentes">
-      {anterior && <a rel="prev" href={'#/c/' + anterior.slug}>
-        <ArrowLeft size={18} aria-hidden /><span>Anterior<strong><Nome nome={anterior.nome} /></strong></span>
-      </a>}
-      {proximo && <a rel="next" href={'#/c/' + proximo.slug}>
-        <span>Próximo<strong><Nome nome={proximo.nome} /></strong></span><ArrowRight size={18} aria-hidden />
-      </a>}
-    </nav>
-  );
+  return <LaviniArticlePagination aria-label="Outros componentes"
+    previous={anterior && { href: '#/c/' + anterior.slug, title: <Nome nome={anterior.nome} /> }}
+    next={proximo && { href: '#/c/' + proximo.slug, title: <Nome nome={proximo.nome} /> }} />;
 }
 
 export function Detalhe({ ficha }: { ficha: Ficha }) {
@@ -77,19 +58,14 @@ export function Detalhe({ ficha }: { ficha: Ficha }) {
   secoes.push({ id: 'desenho', titulo: 'Como foi redesenhado' });
   if (demo?.props?.length) secoes.push({ id: 'props', titulo: 'Props' });
   return (
-    <Leitura nome={nome} secoes={secoes}>
-      <div className="cat-badges"><LaviniBadge>{ficha.categoria}</LaviniBadge><LaviniBadge variant="outline">/{entrada}</LaviniBadge></div>
-      <h1 data-long={nome.length >= 15}><Nome nome={nome} /></h1>
-      <p className="cat-lead">{ficha.proposito}</p>
-      <Codigo linha texto={`import { ${nome} } from 'lavini-ui/${entrada}';`} />
+    <Leitura nome={nome} title={<Nome nome={nome} />} lead={ficha.proposito} secoes={secoes}
+      badges={<><LaviniBadge>{ficha.categoria}</LaviniBadge><LaviniBadge variant="outline">/{entrada}</LaviniBadge></>}
+      beforeContent={<Codigo linha texto={`import { ${nome} } from 'lavini-ui/${entrada}';`} />}>
       {demo === null && <EmPreparo />}
       {exemplos.map((exemplo, i) =>
         <ExemploVivo key={secoes[i].id} id={secoes[i].id} exemplo={exemplo} codigo={codigoDoExemplo(fonte, i, slug, entradaDe)} />
       )}
-      <section className="cat-section" tabIndex={-1} id="desenho">
-        <h2>Como foi redesenhado</h2>
-        <p>{ficha.ideia}</p>
-      </section>
+      <LaviniArticleSection id="desenho" title="Como foi redesenhado" description={ficha.ideia} />
       {demo?.props?.length ? <Propriedades lista={demo.props} /> : null}
       <Vizinhos ficha={ficha} />
     </Leitura>

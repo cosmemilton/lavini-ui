@@ -1,10 +1,13 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, ChevronDown } from 'lucide-react';
 import { cx } from '../../internal/cx';
 
 export type LaviniDisclosureProps = Omit<ComponentProps<'details'>, 'title'> & {
   title: ReactNode;
   meta?: ReactNode;
+  appearance?: 'default' | 'bar';
+  expandedTitle?: ReactNode;
+  icon?: ReactNode;
   defaultOpen?: boolean;
   density?: 'comfortable' | 'compact';
   summaryProps?: ComponentProps<'summary'>;
@@ -12,14 +15,16 @@ export type LaviniDisclosureProps = Omit<ComponentProps<'details'>, 'title'> & {
 
 /** A expansão é nativa. O conteúdo permanece na árvore mesmo quando fechado. */
 export function LaviniDisclosure({
-  title, meta, open, defaultOpen, density, summaryProps, children, className, ...rest
+  title, meta, appearance = 'default', expandedTitle, icon, open, defaultOpen, density, summaryProps, children, className, ...rest
 }: LaviniDisclosureProps) {
   return (
-    <details className={cx('lavini-disclosure', className)} data-lavini-density={density}
+    <details className={cx('lavini-disclosure', className)} data-appearance={appearance} data-lavini-density={density}
       open={open ?? defaultOpen} {...rest}>
       <summary {...summaryProps} className={cx('lavini-disclosure-summary', 'lavini-focusable', summaryProps?.className)}>
-        <span className="lavini-disclosure-toggle"><ChevronRight aria-hidden="true" size={18} /></span>
+        {appearance === 'default' && <span className="lavini-disclosure-toggle"><ChevronRight aria-hidden="true" size={18} /></span>}{icon}
         <span className="lavini-disclosure-title">{title}</span>
+        {expandedTitle != null && <span className="lavini-disclosure-expanded">{expandedTitle}</span>}
+        {appearance === 'bar' && <ChevronDown className="lavini-disclosure-chevron" size={16} aria-hidden />}
         {meta != null && <span className="lavini-disclosure-meta">{meta}</span>}
       </summary>
       <div className="lavini-disclosure-content">{children}</div>

@@ -1,6 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { cx } from '../../internal/cx';
+import type { LaviniDensity } from '../theme-provider/config';
 import { LaviniText } from '../text';
 
 export type LaviniCardTone = 'default' | 'primary' | 'plum' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
@@ -21,6 +22,7 @@ export type LaviniCardProps = Omit<ComponentProps<'article'>, 'title'> & {
   footer?: ReactNode;
   cover?: ReactNode;
   aside?: ReactNode;
+  density?: LaviniDensity;
   bodyPadding?: CSSProperties['padding'];
   appearance?: 'default' | 'gallery';
   mediaHeight?: CSSProperties['height'];
@@ -31,7 +33,7 @@ export type LaviniCardProps = Omit<ComponentProps<'article'>, 'title'> & {
 export function LaviniCard({
   layout = 'vertical', image, imageAlt = '', badges, title, description, arrow, interactive,
   variant = 'surface', tone = 'default', pattern = 'none', header, footer, cover, aside,
-  bodyPadding, appearance = 'default', mediaHeight, descriptionLines, children, className, style, ...props
+  density, bodyPadding, appearance = 'default', mediaHeight, descriptionLines, children, className, style, ...props
 }: LaviniCardProps) {
   const hero = layout === 'cover';
   const deep = layout === 'deep';
@@ -40,7 +42,7 @@ export function LaviniCard({
   const media = cover ?? (image && <img src={image} alt={imageAlt} />);
   return (
     <article className={cx('lavini-card', className)} data-layout={layout} data-variant={variant}
-      data-appearance={appearance} data-tone={tone} data-pattern={pattern} data-interactive={interactive || undefined}
+      data-appearance={appearance} data-lavini-density={density} data-tone={tone} data-pattern={pattern} data-interactive={interactive || undefined}
       data-saturated={saturated || undefined} style={style} {...props}>
       <div className={cx('lavini-card-inner', deep && 'lavini-ribbon')}
         style={semantic ? {

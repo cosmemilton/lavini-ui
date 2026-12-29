@@ -13,7 +13,7 @@ export const props: Prop[] = [
   { nome: 'counterLabel', tipo: '(count: number, max?: number) => string', descricao: 'Descrição acessível do contador.' },
   { nome: 'startIcon / endIcon', tipo: 'ReactNode', descricao: 'Adornos no início do texto e no rodapé.' },
   { nome: 'startButton / endButton', tipo: 'ReactNode', descricao: 'Ações no rodapé.' },
-  { nome: 'density', tipo: "'compact' | 'comfortable'", descricao: 'Densidade do campo.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade do campo.' },
 ];
 
 export const exemplos: Exemplo[] = [

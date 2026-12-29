@@ -1,7 +1,7 @@
 'use client';
 
 import type { ComponentProps } from 'react';
-import { themeDefaults, themeList, type LaviniThemeDefaults } from '../theme-provider/config';
+import { densities, themeDefaults, themeList, type LaviniThemeDefaults } from '../theme-provider/config';
 
 export type LaviniThemeScriptProps = LaviniThemeDefaults & Omit<ComponentProps<'script'>,
   'children' | 'dangerouslySetInnerHTML' | 'src' | 'type' | 'async' | 'defer'>;
@@ -12,7 +12,7 @@ export function laviniGetThemeScript({
   defaultDensity = themeDefaults.defaultDensity, defaultChrome = themeDefaults.defaultChrome,
   skin = themeDefaults.skin, customThemes,
 }: LaviniThemeDefaults = {}) {
-  const options = { storageKey, defaultThemeName, defaultDensity, defaultChrome, skin, themes: themeList(customThemes) };
+  const options = { storageKey, defaultThemeName, defaultDensity, defaultChrome, skin, densities, themes: themeList(customThemes) };
   const json = JSON.stringify(options).replaceAll('<', '\\u003c');
   return `(function(o){
     var root=document.documentElement,p={};
@@ -21,7 +21,7 @@ export function laviniGetThemeScript({
     var t=theme(p.themeName)||theme(o.defaultThemeName)||o.themes[0];
     root.dataset.laviniTheme=t.base==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t.base;
     root.dataset.laviniThemeName=t.name;
-    root.dataset.laviniDensity=p.density==='compact'||p.density==='comfortable'?p.density:o.defaultDensity;
+    root.dataset.laviniDensity=o.densities.indexOf(p.density)>=0?p.density:o.defaultDensity;
     root.dataset.laviniSkin=o.skin;
     root.dataset.laviniChrome=typeof p.chrome==='string'?p.chrome:o.defaultChrome;
     Object.keys(t.tokens||{}).forEach(function(k){if(k.indexOf('--lavini-')===0)root.style.setProperty(k,t.tokens[k])});

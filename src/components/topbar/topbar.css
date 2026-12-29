@@ -56,7 +56,7 @@
 .lavini-topbar-brand > .lavini-icon-badge { --lavini-icon-badge-side: calc(2.5rem + .5 * var(--lavini-gap)); }
 .lavini-topbar-title, .lavini-topbar-signature {
   font: var(--lavini-display-md);
-  font-size: var(--lavini-topbar-title-size, 2rem);
+  font-size: var(--lavini-topbar-title-size, var(--lavini-density-topbar-title));
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
 }
@@ -70,10 +70,9 @@
   text-transform: uppercase;
   letter-spacing: .24em;
 }
-.lavini-topbar[data-lavini-density='compact'] { --lavini-topbar-title-size: 1.6rem; }
 @container lavini-topbar (max-width: 48rem) {
   .lavini-topbar-row {
-    --lavini-topbar-title-size: 1.6rem;
+    --lavini-topbar-title-size: min(1.6rem, var(--lavini-density-topbar-title));
     padding-block: .7rem;
     gap: .55rem;
   }

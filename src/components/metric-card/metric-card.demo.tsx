@@ -12,7 +12,7 @@ export const props: Prop[] = [
   { nome: 'variant', tipo: 'surface | soft | solid | gradient', padrao: 'surface', descricao: 'Tratamento da folha.' },
   { nome: 'tone', tipo: 'LaviniCardTone', padrao: 'default', descricao: 'Tom da etiqueta ou da superfície profunda.' },
   { nome: 'accent', tipo: 'left | top | none', padrao: 'left', descricao: 'Posição do fio do título.' },
-  { nome: 'density', tipo: 'compact | comfortable', descricao: 'Escala do número e dos recuos.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Escala do número e dos recuos.' },
   { nome: 'icon, meta, description, footer', tipo: 'ReactNode', descricao: 'Ícone, complemento, descrição e rodapé.' },
   { nome: 'interactive', tipo: 'boolean', descricao: 'Realça a superfície ao passar o ponteiro ou focar uma ação interna.' },
   { nome: 'loading, loadingLabel', tipo: 'boolean, string', descricao: 'Substitui o valor por uma mensagem de carregamento.' },

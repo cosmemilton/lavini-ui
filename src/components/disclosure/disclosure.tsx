@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, ReactNode } from 'react';
 import { ChevronRight, ChevronDown } from 'lucide-react';
 import { cx } from '../../internal/cx';
@@ -9,7 +10,7 @@ export type LaviniDisclosureProps = Omit<ComponentProps<'details'>, 'title'> & {
   expandedTitle?: ReactNode;
   icon?: ReactNode;
   defaultOpen?: boolean;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   summaryProps?: ComponentProps<'summary'>;
 };
 

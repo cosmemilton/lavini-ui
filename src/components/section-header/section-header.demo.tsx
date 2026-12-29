@@ -15,7 +15,7 @@ export const props: Prop[] = [
   { nome: 'icon', tipo: 'ReactNode', descricao: 'Ícone decorativo no azulejo.' },
   { nome: 'actions', tipo: 'ReactNode', descricao: 'Controles ao lado do título.' },
   { nome: 'padded, bordered', tipo: 'boolean', descricao: 'Recuo interno e fio inferior independentes.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Ritmo da composição.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Ritmo da composição.' },
 ];
 
 export const exemplos: Exemplo[] = [

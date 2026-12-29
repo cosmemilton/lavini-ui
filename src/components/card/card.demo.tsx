@@ -6,6 +6,7 @@ import { LaviniText } from '../text';
 import { LaviniCard } from './card';
 
 export const props: Prop[] = [
+  { nome: 'density', tipo: 'LaviniDensity', descricao: 'Densidade local; herda do tema quando omitida.' },
   { nome: 'appearance', tipo: 'default | gallery', padrao: 'default', descricao: 'Cartões de galeria mantêm a altura e a estrutura visual uniformes.' },
   { nome: 'mediaHeight / descriptionLines', tipo: 'CSS height / number', descricao: 'Altura da mídia e limite de linhas da descrição.' },
 

@@ -147,6 +147,17 @@ export default [
     await p.locator('.lavini-layer').waitFor({ state: 'hidden' });
     await esperar(() => emFoco(botao), true);
   }],
+  ['theme-menu', 'três escolhas de densidade por teclado', async ({ p, demo, esperar, igual }) => {
+    await demo.first().locator('[data-abrir]').press('Enter');
+    const opcoes = p.locator('.lavini-layer .lavini-theme-menu-sizes input');
+    igual(await opcoes.evaluateAll(els => els.map(el => el.value)), ['comfortable', 'compact', 'dense']);
+    await opcoes.first().press('ArrowRight');
+    await esperar(() => opcoes.nth(1).isChecked(), true);
+    await opcoes.nth(1).press('ArrowRight');
+    await esperar(() => opcoes.nth(2).isChecked(), true);
+    igual(await demo.first().locator('[data-lavini-density]').first().getAttribute('data-lavini-density'), 'dense');
+    await p.keyboard.press('Escape');
+  }],
   flutuante('theme-menu', '.lavini-popover'),
   ['theme-toggle', 'ciclo claro e escuro', async ({ demo, igual }) => {
     const alternar = demo.first().locator('.lavini-theme-toggle').first();
@@ -157,8 +168,51 @@ export default [
   }],
   ['theme-provider', 'densidade local', async ({ demo, igual }) => {
     const raiz = demo.first().locator('[data-lavini-density]').first();
-    await demo.first().getByRole('button').filter({ hasText: /compact|confort/i }).first().press('Enter');
-    igual(await raiz.getAttribute('data-lavini-density'), 'compact');
+    const mudar = demo.first().getByRole('button', { name: /Alterar densidade para/i }).first();
+    for (const esperado of ['compact', 'dense', 'comfortable']) {
+      await mudar.press('Enter');
+      igual(await raiz.getAttribute('data-lavini-density'), esperado);
+    }
+  }],
+  ['theme-provider', 'as tres densidades reduzem medidas sem reduzir areas de toque', async ({ p, demo, igual }) => {
+    const comparar = demo.locator('[aria-label="Comparação de densidades"]');
+    const medir = () => comparar.locator(':scope > [data-lavini-density]').evaluateAll(els => els.map(el => ({
+      nivel: el.dataset.laviniDensity,
+      campo: el.querySelector('.lavini-input').getBoundingClientRect().height,
+      botao: el.querySelector('button[type=button].lavini-button').getBoundingClientRect().height,
+      linha: el.querySelector('tbody tr').getBoundingClientRect().height,
+      card: parseFloat(getComputedStyle(el.querySelector('.lavini-card-body')).paddingTop),
+      titulo: parseFloat(getComputedStyle(el.querySelector('.lavini-page-header-title')).fontSize),
+    })));
+    const desktop = await medir();
+    igual(desktop.map(x => x.nivel), ['comfortable', 'compact', 'dense']);
+    for (const campo of ['campo', 'botao', 'linha', 'card', 'titulo'])
+      igual(desktop[0][campo] > desktop[1][campo] && desktop[1][campo] > desktop[2][campo], true);
+    await p.setViewportSize({ width: 390, height: 844 });
+    const mobile = await medir();
+    igual(mobile.every(x => x.campo >= 44 && x.botao >= 44), true);
+    await p.setViewportSize({ width: 1200, height: 860 });
+  }],
+  ['theme-provider', 'dense pode ser substituido localmente e restaurado da preferencia salva', async ({ p, montar, esperar, igual }) => {
+    await montar(async () => {
+      const { React: { createElement: h }, componentes: { LaviniThemeProvider: Provider, useLaviniTheme: useTheme }, render } = window.lavini;
+      const { LaviniButton: Button } = await import('/src/components/button/index.ts');
+      const { LaviniThemeScope: Scope } = await import('/src/components/theme-scope/index.ts');
+      function Comandos() {
+        const { density, setDensity } = useTheme();
+        return h(Button, { id: 'alternar-densidade', onClick: () => setDensity('dense') }, density);
+      }
+      localStorage.setItem('lavini-test-density', JSON.stringify({ density: 'dense' }));
+      render(h(Provider, { scoped: true, storageKey: 'lavini-test-density', defaultDensity: 'compact', className: 'densidade-pai' },
+        h(Comandos), h(Button, { id: 'denso-herdado' }, 'Denso'),
+        h(Button, { density: 'comfortable', id: 'confortavel-local' }, 'Confortavel'),
+        h(Scope, { density: 'compact' }, h(Button, { id: 'compacto-local' }, 'Compacto'))));
+    });
+    await esperar(() => p.locator('.densidade-pai').getAttribute('data-lavini-density'), 'dense');
+    const medidas = await p.locator('#denso-herdado, #confortavel-local, #compacto-local').evaluateAll(els => els.map(el => el.getBoundingClientRect().height));
+    igual(medidas[1] > medidas[2] && medidas[2] > medidas[0], true);
+    igual(await p.evaluate(() => JSON.parse(localStorage.getItem('lavini-test-density')).density), 'dense');
+    await p.evaluate(() => localStorage.removeItem('lavini-test-density'));
   }],
   ['theme-provider', 'escopo acompanha o tema em volta até ter escolha própria', async ({ p, montar, esperar }) => {
     await montar(() => {
@@ -180,6 +234,23 @@ export default [
   }],
   ['theme-script', 'tema antes da hidratação', async ({ demo, esperar }) => {
     await esperar(() => demo.locator('.lavini-theme-script-result').first().getAttribute('data-lavini-theme'), 'dark');
+  }],
+  ['theme-script', 'dense salvo antes de hidratar', async ({ p, montar, igual }) => {
+    const resultado = await montar(() => {
+      const { componentes: { laviniGetThemeScript } } = window.lavini;
+      const key = 'lavini-test-density-script';
+      localStorage.setItem(key, JSON.stringify({ density: 'dense' }));
+      const iframe = document.createElement('iframe');
+      document.body.append(iframe);
+      try {
+        iframe.contentWindow.eval(laviniGetThemeScript({ storageKey: key, defaultDensity: 'compact' }));
+        return iframe.contentDocument.documentElement.dataset.laviniDensity;
+      } finally {
+        iframe.remove();
+        localStorage.removeItem(key);
+      }
+    });
+    igual(resultado, 'dense');
   }],
   ['theme-scope', 'temas e densidades isolados', async ({ demo, igual }) => {
     igual(await demo.locator('.lavini-theme-scope-pair [data-lavini-theme]').evaluateAll(els => els.map(el => el.dataset.laviniTheme)), ['light', 'dark']);

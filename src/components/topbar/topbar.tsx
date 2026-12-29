@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { LaviniIconBadge } from '../icon-badge';
@@ -15,7 +16,7 @@ export type LaviniTopbarProps = Omit<ComponentProps<'header'>, 'title'> & {
   startAlign?: LaviniTopbarSectionAlign;
   centerAlign?: LaviniTopbarSectionAlign;
   endAlign?: LaviniTopbarSectionAlign;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   height?: string | number;
   layout?: LaviniTopbarLayout;
   mobileLayout?: LaviniTopbarMobileLayout;

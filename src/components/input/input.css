@@ -3,7 +3,7 @@
   --lavini-icon-size: 1em;
   --lavini-input-height: var(--lavini-control-md);
   --lavini-input-inset: .25rem;
-  --lavini-input-edge: 1.2rem;
+  --lavini-input-edge: calc(1.2rem * var(--lavini-density-scale));
   display: flex;
   align-items: center;
   min-block-size: var(--lavini-input-height);

@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import { createElement, type ComponentProps } from 'react';
 import { cx } from '../../internal/cx';
 import { responsive, space, type LaviniResponsive, type LaviniSpace } from '../box/layout';
@@ -8,7 +9,7 @@ type Options = {
   align?: 'center' | 'start' | 'end' | 'stretch';
   justify?: 'start' | 'end' | 'between';
   gap?: LaviniResponsive<LaviniSpace>;
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   compact?: boolean;
   wrap?: boolean;
   inset?: boolean;

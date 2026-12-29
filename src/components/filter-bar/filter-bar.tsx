@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import { createElement, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { LaviniButton, type LaviniButtonProps } from '../button';
@@ -10,7 +11,7 @@ type Options<T extends Tag> = {
   justify?: 'start' | 'end' | 'between';
   gap?: CSSProperties['gap'];
   compact?: boolean;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   inset?: boolean;
   withinCard?: boolean;
   wrap?: boolean;

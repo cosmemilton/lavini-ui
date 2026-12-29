@@ -1,5 +1,7 @@
 'use client';
 
+import type { LaviniDensity } from '../theme-provider/config';
+
 import type { ComponentProps, ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Blossom } from '../../internal/blossom';
@@ -15,7 +17,7 @@ export type LaviniButtonProps = ComponentProps<'button'> & {
   variant?: LaviniButtonVariant;
   tone?: LaviniButtonTone;
   size?: 'sm' | 'md' | 'lg';
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   shape?: LaviniButtonShape;
   presentation?: LaviniButtonPresentation;
   active?: boolean;

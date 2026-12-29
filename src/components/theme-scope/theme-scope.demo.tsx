@@ -5,7 +5,7 @@ import { LaviniThemeScope } from './theme-scope';
 
 export const props: Prop[] = [
   { nome: 'themeName', tipo: 'string', descricao: 'Paleta fixa, por exemplo light, dark ou system. Herda do provedor quando omitida.' },
-  { nome: 'density', tipo: "'comfortable' | 'compact'", descricao: 'Densidade aplicada apenas aos descendentes.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade aplicada apenas aos descendentes.' },
   { nome: 'customThemes', tipo: 'LaviniCustomThemeInput', descricao: 'Paletas locais. Por padrão usa as registradas no provedor.' },
   { nome: 'skin / chrome', tipo: 'string', descricao: 'Identificadores visuais locais disponíveis nos atributos data-lavini-skin e data-lavini-chrome.' },
 ];

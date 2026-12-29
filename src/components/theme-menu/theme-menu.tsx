@@ -1,13 +1,14 @@
 'use client';
 
 import { useId, type ComponentProps } from 'react';
-import { ChevronDown, List, Rows3 } from 'lucide-react';
+import { ChevronDown, List, Rows3, AlignJustify } from 'lucide-react';
 import { LaviniButton } from '../button';
 import { LaviniPopover } from '../popover';
 import { Blossom } from '../../internal/blossom';
 import { strings } from '../../internal/strings';
 import { cx } from '../../internal/cx';
 import { useLaviniTheme, type LaviniDensity } from '../theme-provider';
+import { densities } from '../theme-provider/config';
 import { choices, Sky, SkyIcon, type LaviniThemeChoiceProps } from '../theme-toggle/sky';
 
 type Options = Omit<LaviniThemeChoiceProps, 'labelVisibility'> & {
@@ -53,11 +54,11 @@ export function ThemeOptions({
       <fieldset>
         <legend className="lavini-kicker">{densityLabel}</legend>
         <div className="lavini-theme-menu-sizes">
-          {(['comfortable', 'compact'] as const).map(option => (
+          {densities.map(option => (
             <label key={option} className="lavini-theme-menu-density">
               <input type="radio" className="lavini-sr-only" name={id + '-density'} value={option}
                 checked={density === option} onChange={() => setDensity(option)} />
-              {option === 'compact' ? <List aria-hidden="true" /> : <Rows3 aria-hidden="true" />}
+              {option === 'dense' ? <AlignJustify aria-hidden="true" /> : option === 'compact' ? <List aria-hidden="true" /> : <Rows3 aria-hidden="true" />}
               {getDensityLabel?.(option) ?? strings[option]}
             </label>
           ))}

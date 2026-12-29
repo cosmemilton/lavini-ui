@@ -18,7 +18,7 @@ export const props: Prop[] = [
   { nome: 'autoCollapse, autoCollapseBelow', tipo: 'boolean, number', padrao: 'true, 768', descricao: 'Recolhe em telas estreitas. Limiar em pixels.' },
   { nome: 'rail', tipo: 'connectors | edge | chip', padrao: 'connectors', descricao: 'Ramos, linha na borda ou trilho com pastilhas.' },
   { nome: 'tone', tipo: 'surface | brand | neutral', padrao: 'surface', descricao: 'Vidro, ameixa com fita ou superfície sólida.' },
-  { nome: 'density', tipo: 'compact | comfortable', descricao: 'Densidade da coluna.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Densidade da coluna.' },
   { nome: 'belowGroups, belowGroupsDivider', tipo: 'ReactNode, boolean', descricao: 'Complemento rolável abaixo dos grupos e fio separador.' },
   { nome: 'footer', tipo: 'ReactNode', descricao: 'Conteúdo preso ao pé da coluna.' },
   { nome: 'width, collapsedWidth, contentPadding', tipo: 'string | number', descricao: 'Larguras aberta e recolhida e recuo do conteúdo.' },

@@ -8,7 +8,7 @@ import { laviniGetThemeScript } from './theme-script';
 export const props: Prop[] = [
   { nome: 'nonce', tipo: 'string', descricao: 'Valor definido pela política CSP da página para autorizar o script.' },
   { nome: 'defaultThemeName', tipo: 'string', padrao: "'light'", descricao: 'Paleta quando ainda não há uma escolha salva.' },
-  { nome: 'defaultDensity', tipo: "'comfortable' | 'compact'", padrao: "'comfortable'", descricao: 'Densidade inicial.' },
+  { nome: 'defaultDensity', tipo: "'comfortable' | 'compact' | 'dense'", padrao: "'comfortable'", descricao: 'Densidade inicial.' },
   { nome: 'storageKey', tipo: 'string | false', padrao: "'lavini-theme'", descricao: 'A mesma chave do provedor, ou false para ignorar o armazenamento.' },
   { nome: 'customThemes', tipo: 'LaviniCustomThemeInput', descricao: 'Registro de paletas do provedor, inclusive tokens personalizados.' },
   { nome: 'skin / defaultChrome', tipo: 'string', descricao: 'Identificadores visuais usados no provedor.' },

@@ -16,5 +16,6 @@ export const strings = {
   system: 'Sistema',
   comfortable: 'Confortável',
   compact: 'Compacto',
+  dense: 'Denso',
   density: 'Densidade',
 } as const;

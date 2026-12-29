@@ -10,7 +10,7 @@ export const props: Prop[] = [
   { nome: 'title', tipo: 'ReactNode', descricao: 'Título do inspetor.' },
   { nome: 'description', tipo: 'ReactNode', descricao: 'Contexto do elemento em edição.' },
   { nome: 'children', tipo: 'ReactNode', descricao: 'Combine LaviniInspectorSection e campos com layout inline.' },
-  { nome: 'density', tipo: 'compact | comfortable', padrao: 'compact', descricao: 'Espaço entre propriedades e altura dos controles.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', padrao: 'herda; compact sem provedor', descricao: 'Espaço entre propriedades e altura dos controles.' },
   { nome: 'height', tipo: 'string | number', descricao: 'Altura do painel. Só a área de edição rola.' },
   { nome: 'footer', tipo: 'ReactNode', descricao: 'Rodapé persistente com ações ou informações.' },
 ];

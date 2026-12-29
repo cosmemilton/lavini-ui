@@ -23,7 +23,7 @@ export function LaviniPanel({
   return (
     <LaviniCard {...props} className={cx('lavini-panel', className)} role={props.role ?? 'region'}
       aria-label={label ?? (labelledBy ? undefined : title)} aria-labelledby={labelledBy}
-      data-lavini-density={density} variant={variant} data-elevated={elevated}
+      density={density} variant={variant} data-elevated={elevated}
       style={{
         '--lavini-panel-pad': space(padding),
         '--lavini-panel-height': coverHeight != null ? length(coverHeight) : 'auto',

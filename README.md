@@ -54,6 +54,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 `LaviniIcon` aceita um SVG seu ou um nome do Iconify; com nome, o navegador busca o desenho na internet. As fotos dos
 exemplos (`/fotos/...`) são só do catálogo.
 
+## Densidade
+
+A densidade define o ritmo dos controles, formulários, tabelas e composições. O valor padrão continua `comfortable`;
+`compact` deixa interfaces administrativas mais enxutas, e `dense` concentra mais dados para ERP e PDV.
+Use `defaultDensity` para a preferência inicial ou `density` para controlar o valor. O escopo local herda o tema e pode
+substituir a densidade sem alterar a aplicação inteira.
+
+```tsx
+<LaviniThemeProvider defaultDensity="dense">
+  <LaviniDataTable {...dados} />
+  <LaviniThemeScope density="comfortable">
+    <LaviniInput label="Nome" />
+  </LaviniThemeScope>
+</LaviniThemeProvider>
+```
+
+`LaviniThemeMenu` permite trocar entre os três níveis; `LaviniThemeScript` aplica a escolha salva antes da hidratação.
+Um componente que recebe `density` explicitamente substitui o nível herdado. `size` permanece independente.
+Os controles de toque mantêm suas dimensões mínimas no mobile.
+
 ## Nomes e isolamento
 
 Os componentes e tipos públicos usam o prefixo Lavini (LaviniButton, LaviniButtonProps, LaviniDialog); hooks usam useLavini, e auxiliares usam lavini. Classes, tokens CSS e atributos de tema usam o namespace lavini-. Assim é possível importar um Button de outra biblioteca e LaviniButton da Lavini UI sem colisão de nomes.

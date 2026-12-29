@@ -12,7 +12,7 @@ export const props: Prop[] = [
   { nome: 'required, disabled', tipo: 'boolean', descricao: 'Exige uma escolha ou bloqueia o controle.' },
   { nome: 'helperText, error', tipo: 'string', descricao: 'Orientação e erro associados ao controle.' },
   { nome: 'validationMessage', tipo: 'string', descricao: 'Texto exibido quando o navegador sinaliza seleção inválida.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Altura e tamanho da letra.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Altura e tamanho da letra.' },
 ];
 
 export const exemplos: Exemplo[] = [

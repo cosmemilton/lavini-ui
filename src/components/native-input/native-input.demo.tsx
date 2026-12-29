@@ -13,7 +13,7 @@ export const props: Prop[] = [
   { nome: 'required, disabled', tipo: 'boolean', descricao: 'Exige o preenchimento ou desabilita o campo.' },
   { nome: 'helperText, error', tipo: 'string', descricao: 'Orientação e mensagem de erro associadas ao campo.' },
   { nome: 'validationMessage', tipo: 'string', descricao: 'Mensagem na folha quando o navegador rejeita o valor.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Densidade do campo.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Densidade do campo.' },
 ];
 
 export const exemplos: Exemplo[] = [

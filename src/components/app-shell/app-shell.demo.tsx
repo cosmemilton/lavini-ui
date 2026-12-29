@@ -20,7 +20,7 @@ export const props: Prop[] = [
   { nome: 'mobileMenuLabel, mobileCloseLabel, skipLinkLabel', tipo: 'string', descricao: 'Nomes acessíveis dos controles e do atalho para pular a navegação.' },
   { nome: 'backdrop', tipo: 'aurora | grid | plain', padrao: 'aurora', descricao: 'Fundo com fitas, grade ou cor lisa.' },
   { nome: 'chrome', tipo: 'floating | flush', padrao: 'floating', descricao: 'Margens da moldura ou encaixe nas bordas.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Densidade da composição.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Densidade da composição.' },
   { nome: 'contentPadding', tipo: 'none | sm | md | lg | number', padrao: 'md', descricao: 'Recuo do conteúdo.' },
   { nome: 'contentId, contentKey', tipo: 'string', descricao: 'Destino do atalho e chave para reiniciar a rolagem ao trocar de página.' },
   { nome: 'contentClassName, mainClassName', tipo: 'string', descricao: 'Classes do conteúdo e da área rolável.' },

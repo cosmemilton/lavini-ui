@@ -17,7 +17,7 @@ export const props: Prop[] = [
   { nome: 'onClear', tipo: '() => void', descricao: 'Avisa após a limpeza.' },
   { nome: 'width', tipo: 'string | number', descricao: 'Largura da composição.' },
   { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura do campo.' },
-  { nome: 'density', tipo: "'comfortable' | 'compact'", descricao: 'Densidade local.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade local.' },
   { nome: 'reserveMessage', tipo: 'boolean', padrao: 'true', descricao: 'Reserva uma linha para a mensagem.' },
 ];
 

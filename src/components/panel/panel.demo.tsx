@@ -13,7 +13,7 @@ export const props: Prop[] = [
   { nome: 'footer, aside', tipo: 'ReactNode', descricao: 'Rodapé na base do painel e complemento lateral do corpo.' },
   { nome: 'cover, coverHeight', tipo: 'ReactNode, string | number', descricao: 'Capa e sua altura em CSS ou pixels.' },
   { nome: 'padding, bodyPadding', tipo: 'LaviniSpace', descricao: 'Recuo geral (lg) e ajuste independente do corpo.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Ritmo do painel.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Ritmo do painel.' },
   { nome: 'variant', tipo: 'surface | soft | outline | ghost | solid | gradient', padrao: 'surface', descricao: 'Superfície de LaviniCard.' },
   { nome: 'tone, pattern', tipo: 'LaviniCardTone, CardPattern', descricao: 'Cor e textura da superfície.' },
   { nome: 'accent', tipo: 'none | top | left', padrao: 'none', descricao: 'Fio curto no topo, ao centro ou à esquerda.' },

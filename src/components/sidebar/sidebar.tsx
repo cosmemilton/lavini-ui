@@ -1,5 +1,7 @@
 'use client';
 
+import type { LaviniDensity } from '../theme-provider/config';
+
 import {
   useEffect, useId, useRef, useState, type ComponentProps, type ComponentType, type ReactElement, type ReactNode,
 } from 'react';
@@ -48,7 +50,7 @@ export type LaviniSidebarProps = ComponentProps<'div'> & {
   linkComponent?: LaviniSidebarLinkComponent;
   standalone?: boolean;
   tone?: 'surface' | 'brand' | 'neutral';
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   rail?: LaviniSidebarRail;
   width?: string | number;
   collapsedWidth?: string | number;

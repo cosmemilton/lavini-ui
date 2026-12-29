@@ -15,7 +15,7 @@ export const props: Prop[] = [
   { nome: 'clear', tipo: 'ReactNode', descricao: 'Ação ao lado do resumo.' },
   { nome: 'align', tipo: "'center' | 'start' | 'end' | 'stretch'", padrao: "'center'", descricao: 'Alinhamento no eixo transversal.' },
   { nome: 'justify', tipo: "'start' | 'end' | 'between'", padrao: "'start'", descricao: 'Distribuição no eixo principal.' },
-  { nome: 'density', tipo: "'compact' | 'comfortable'", descricao: 'Densidade dos filtros e campos.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade dos filtros e campos.' },
   { nome: 'compact', tipo: 'boolean', descricao: 'Atalho para a densidade compacta.' },
   { nome: 'gap', tipo: 'string | number', descricao: 'Distância entre controles.' },
   { nome: 'inset', tipo: 'boolean', descricao: 'Aplica recuo interno.' },

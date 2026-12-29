@@ -15,7 +15,7 @@ export const props: Prop[] = [
   { nome: 'showOptionIcons', tipo: 'boolean', padrao: 'true', descricao: 'Mostra os ícones enviados nas opções.' },
   { nome: 'renderSelected', tipo: '(option: LaviniSelectOption) => string', descricao: 'Formata o valor exibido no gatilho.' },
   { nome: 'startIcon / endIcon / startButton / endButton', tipo: 'ReactNode', descricao: 'Adornos ou ações antes e depois do valor.' },
-  { nome: 'width / density', tipo: "string | number / 'compact' | 'comfortable'", descricao: 'Largura do campo e densidade local.' },
+  { nome: 'width / density', tipo: "string | number / 'comfortable' | 'compact' | 'dense'", descricao: 'Largura do campo e densidade local.' },
   { nome: 'inline / loading', tipo: 'boolean', descricao: 'Mantém a lista no fluxo ou sinaliza que as opções estão chegando.' },
 ];
 

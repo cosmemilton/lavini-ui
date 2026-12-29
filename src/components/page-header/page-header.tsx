@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { LaviniIconBadge } from '../icon-badge';
@@ -12,7 +13,7 @@ export type LaviniPageHeaderProps = Omit<ComponentProps<'header'>, 'title' | 'ch
   actions?: ReactNode;
   align?: 'start' | 'center';
   layout?: 'default' | 'wrap';
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
 };
 
 export function LaviniPageHeader({
@@ -25,8 +26,8 @@ export function LaviniPageHeader({
       {eyebrow && <LaviniText variant="kicker" as="div" className="lavini-page-header-eyebrow">{eyebrow}</LaviniText>}
       <div className="lavini-page-header-line">
         <div className="lavini-page-header-heading">
-          {icon && <LaviniIconBadge aria-hidden="true" icon={icon} size={density === 'compact' ? 'sm' : 'md'} />}
-          <LaviniText as="h1" variant="title" size={density === 'compact' ? 'lg' : 'xl'}
+          {icon && <LaviniIconBadge aria-hidden="true" icon={icon} size="md" />}
+          <LaviniText as="h1" variant="title" size="xl"
             className="lavini-page-header-title">{title}</LaviniText>
         </div>
         {description != null && (

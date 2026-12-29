@@ -256,13 +256,68 @@
   --lavini-gap: 1rem;
   --lavini-text-md: .96rem;
   --lavini-text-sm: .875rem;
+  --lavini-density-scale: 1;
+  --lavini-density-header-icon: 3rem;
+  --lavini-density-page-title: clamp(2.9rem, 5.5vw, 5.2rem);
+  --lavini-density-page-title-small: clamp(2.65rem, 11cqi, 3.45rem);
+  --lavini-density-page-description: clamp(1rem, 2.4cqi, 1.25rem);
+  --lavini-density-page-tools-end: .38rem;
+  --lavini-density-section-title: clamp(1.65rem, 2.35vw, 2.15rem);
+  --lavini-density-form-title: clamp(2.2rem, 3.4vw, 3.2rem);
+  --lavini-density-form-title-small: clamp(1.8rem, 10cqi, 2.1rem);
+  --lavini-density-form-title-art: clamp(2.3rem, 9cqi, 3.2rem);
+  --lavini-density-table-title: clamp(1.7rem, 2.5vw, 2rem);
+  --lavini-density-metric: clamp(3rem, 17cqi, 5rem);
+  --lavini-density-topbar-title: 2rem;
+  --lavini-density-select-row: 2.8rem;
+  --lavini-density-select-pad-y: .55rem;
 }
 
-[data-lavini-density='compact'] {
+[data-lavini-density='compact'],
+:where(.lavini-inspector:not([data-lavini-density], [data-lavini-density] *)) {
   --lavini-control-sm: 1.95rem;
   --lavini-control-md: 2.4rem;
   --lavini-control-lg: 2.9rem;
   --lavini-gap: .75rem;
   --lavini-text-md: .9rem;
   --lavini-text-sm: .82rem;
+  --lavini-density-scale: .8;
+  --lavini-density-header-icon: 2.35rem;
+  --lavini-density-page-title: clamp(2.2rem, 3.4vw, 3.2rem);
+  --lavini-density-page-title-small: clamp(1.9rem, 8cqi, 2.7rem);
+  --lavini-density-page-description: var(--lavini-text-md);
+  --lavini-density-page-tools-end: 0rem;
+  --lavini-density-section-title: 1.4rem;
+  --lavini-density-form-title: clamp(1.6rem, 2vw, 2rem);
+  --lavini-density-form-title-small: clamp(1.5rem, 7cqi, 1.8rem);
+  --lavini-density-form-title-art: clamp(1.75rem, 7cqi, 2.3rem);
+  --lavini-density-table-title: clamp(1.45rem, 2vw, 1.75rem);
+  --lavini-density-metric: clamp(2.6rem, 15cqi, 4rem);
+  --lavini-density-topbar-title: 1.6rem;
+  --lavini-density-select-row: var(--lavini-control-md);
+  --lavini-density-select-pad-y: .4rem;
+}
+
+[data-lavini-density='dense'] {
+  --lavini-control-sm: 1.75rem;
+  --lavini-control-md: 2rem;
+  --lavini-control-lg: 2.5rem;
+  --lavini-gap: .5rem;
+  --lavini-text-md: .875rem;
+  --lavini-text-sm: .82rem;
+  --lavini-density-scale: .62;
+  --lavini-density-header-icon: 1.9rem;
+  --lavini-density-page-title: clamp(1.65rem, 2.5vw, 2.2rem);
+  --lavini-density-page-title-small: clamp(1.5rem, 6.5cqi, 2rem);
+  --lavini-density-page-description: var(--lavini-text-md);
+  --lavini-density-page-tools-end: 0rem;
+  --lavini-density-section-title: 1.25rem;
+  --lavini-density-form-title: clamp(1.35rem, 1.8vw, 1.65rem);
+  --lavini-density-form-title-small: 1.35rem;
+  --lavini-density-form-title-art: clamp(1.45rem, 6cqi, 1.9rem);
+  --lavini-density-table-title: clamp(1.25rem, 1.8vw, 1.5rem);
+  --lavini-density-metric: clamp(2.15rem, 12cqi, 3.2rem);
+  --lavini-density-topbar-title: 1.4rem;
+  --lavini-density-select-row: var(--lavini-control-md);
+  --lavini-density-select-pad-y: .25rem;
 }

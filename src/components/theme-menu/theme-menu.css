@@ -89,7 +89,7 @@
 }
 
 .lavini-theme-menu-density {
-  flex: 1 1 auto;
+  flex: 1 1 5rem;
   min-height: 2.45rem;
   gap: .42rem;
   padding: .4rem .5rem;

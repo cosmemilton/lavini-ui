@@ -1,16 +1,17 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 
 export type LaviniInspectorProps = Omit<ComponentProps<'aside'>, 'title'> & {
   title?: ReactNode;
   description?: ReactNode;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   footer?: ReactNode;
   height?: number | string;
 };
 
 export function LaviniInspector({
-  title, description, children, footer, density = 'compact', height, className, style, ...props
+  title, description, children, footer, density, height, className, style, ...props
 }: LaviniInspectorProps) {
   return (
     <aside className={cx('lavini-inspector', className)} aria-label={typeof title === 'string' ? title : undefined}

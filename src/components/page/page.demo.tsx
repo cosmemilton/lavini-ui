@@ -30,7 +30,7 @@ export const props: Prop[] = [
   { nome: 'fullWidth', tipo: 'boolean', descricao: 'Estende a coluna por toda a largura disponível.' },
   { nome: 'gap', tipo: 'LaviniResponsive<LaviniSpace>', descricao: 'Espaço entre blocos, de lg a xl por padrão.' },
   { nome: 'padding', tipo: 'LaviniResponsive<LaviniSpace>', descricao: 'Recuo de md a xl por padrão. Aceita números em pixels e medidas CSS.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Densidade dos elementos da página.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Densidade dos elementos da página.' },
   { nome: 'ribbons', tipo: 'boolean', padrao: 'true', descricao: 'Ondas translúcidas sobre o fundo.' },
   { nome: 'scrollable', tipo: 'boolean', descricao: 'Habilita rolagem e foco pelo teclado. Defina a altura da área.' },
 ];

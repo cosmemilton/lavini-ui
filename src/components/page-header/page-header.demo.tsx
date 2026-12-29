@@ -16,7 +16,7 @@ export const props: Prop[] = [
   { nome: 'actions', tipo: 'ReactNode', descricao: 'Ações da página alinhadas pela base do título.' },
   { nome: 'layout', tipo: 'default | wrap', padrao: 'default', descricao: 'Com wrap, o grupo passa para a linha seguinte antes de partir o título.' },
   { nome: 'align', tipo: 'start | center', padrao: 'start', descricao: 'Alinhamento do conjunto.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Escala do título e espaçamento.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Escala do título e espaçamento.' },
 ];
 export const exemplos: Exemplo[] = [
   { titulo: 'Destaque da edição', largura: 'cheia', render: Edicao },

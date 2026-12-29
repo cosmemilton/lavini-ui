@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { LaviniBadge } from '../badge';
@@ -25,7 +26,7 @@ export type LaviniMetricCardProps = Omit<LaviniCardProps, 'children' | 'title' |
   valueLabel?: string;
   loading?: boolean;
   loadingLabel?: string;
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   variant?: LaviniMetricCardVariant;
   accent?: LaviniMetricCardAccent;
 };
@@ -95,7 +96,7 @@ export function LaviniMetricCard({
   const saturated = variant === 'solid' || variant === 'gradient';
   const semantic = tone !== 'default' && tone !== 'plum' && tone !== 'primary';
   return (
-    <LaviniCard {...props} className={cx('lavini-metric-card', className)} data-lavini-density={density} data-accent={accent}
+    <LaviniCard {...props} className={cx('lavini-metric-card', className)} density={density} data-accent={accent}
       variant={variant} tone={tone} layout={variant === 'gradient' ? 'deep' : 'vertical'}
       bodyPadding={bodyPadding ?? 'calc(1.4 * var(--lavini-gap))'} aria-busy={loading || undefined} footer={!loading && footer}>
       <div className="lavini-metric-card-heading">

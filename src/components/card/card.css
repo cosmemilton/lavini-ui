@@ -84,13 +84,13 @@
 .lavini-card-body {
   flex: 1;
   gap: var(--lavini-gap);
-  padding: 1.25rem 1.4rem 1.45rem;
+  padding: calc(1.25rem * var(--lavini-density-scale)) calc(1.4rem * var(--lavini-density-scale)) calc(1.45rem * var(--lavini-density-scale));
 }
 .lavini-card-copy {
   flex: 1;
   min-width: 0;
   display: grid;
-  gap: .46rem;
+  gap: calc(.46rem * var(--lavini-density-scale));
 }
 .lavini-card-badges {
   display: flex;
@@ -103,7 +103,7 @@
 .lavini-card-aside {
   flex: none;
   max-width: 45%;
-  padding: 1.25rem 1.5rem 1.25rem 0;
+  padding: calc(1.25rem * var(--lavini-density-scale)) calc(1.5rem * var(--lavini-density-scale)) calc(1.25rem * var(--lavini-density-scale)) 0;
 }
 .lavini-card-arrow {
   display: grid;
@@ -126,11 +126,14 @@
   margin: var(--lavini-card-inset) 0 var(--lavini-card-inset) var(--lavini-card-inset);
 }
 .lavini-card[data-layout='horizontal'] .lavini-card-main { flex: 1; }
-.lavini-card[data-layout='horizontal'] .lavini-card-title { font-size: clamp(1.5rem, 3.8cqi, 1.8rem); }
+.lavini-card[data-layout='horizontal'] .lavini-card-title { font-size: calc(clamp(1.5rem, 3.8cqi, 1.8rem) * var(--lavini-density-scale)); }
+.lavini-card[data-layout='vertical']:not([data-appearance='gallery']) .lavini-card-title.lavini-text[data-size] {
+  font-size: max(1.35rem, calc(clamp(2.2rem, 3.4vw, 3.2rem) * var(--lavini-density-scale)));
+}
 .lavini-card[data-layout='cover'] .lavini-card-title { font-size: clamp(2.2rem, 6.4cqi, 3.2rem); }
 .lavini-card[data-saturated] .lavini-card-title em { color: var(--lavini-ink-on-plum-soft); }
 .lavini-card[data-saturated] .lavini-card-description { font-size: var(--lavini-text-md); }
-.lavini-card[data-layout='horizontal'] .lavini-card-body { padding: .9rem 1.2rem .95rem 1.6rem; }
+.lavini-card[data-layout='horizontal'] .lavini-card-body { padding: calc(.9rem * var(--lavini-density-scale)) calc(1.2rem * var(--lavini-density-scale)) calc(.95rem * var(--lavini-density-scale)) calc(1.6rem * var(--lavini-density-scale)); }
 .lavini-card[data-layout='cover'] .lavini-card-inner {
   --lavini-card-inset: 0rem;
   display: grid;
@@ -153,7 +156,7 @@
     color-mix(in srgb, var(--lavini-deep-solid) 65%, transparent) 43%, transparent 83%);
 }
 .lavini-card[data-layout='cover'] .lavini-card-main { max-width: 64%; }
-.lavini-card:is([data-layout='cover'],[data-layout='deep']) .lavini-card-body { padding: clamp(1.4rem, 5cqi, 2.15rem); }
+.lavini-card:is([data-layout='cover'],[data-layout='deep']) .lavini-card-body { padding: calc(clamp(1.4rem, 5cqi, 2.15rem) * var(--lavini-density-scale)); }
 .lavini-card[data-layout='cover'] .lavini-card-copy { gap: .85rem; }
 .lavini-card[data-layout='cover'] .lavini-badge {
   border-color: transparent;
@@ -176,8 +179,8 @@
 }
 @container lavini-card (max-width: 33.125rem) {
   .lavini-card-main { flex-direction: column; align-items: stretch; }
-  .lavini-card-aside { padding: 0 1.4rem 1.45rem; max-width: 100%; }
-  .lavini-card[data-layout='horizontal'] .lavini-card-body { padding: .9rem; gap: .5rem; }
+  .lavini-card-aside { padding: 0 calc(1.4rem * var(--lavini-density-scale)) calc(1.45rem * var(--lavini-density-scale)); max-width: 100%; }
+  .lavini-card[data-layout='horizontal'] .lavini-card-body { padding: calc(.9rem * var(--lavini-density-scale)); gap: calc(.5rem * var(--lavini-density-scale)); }
   .lavini-card[data-layout='horizontal'] .lavini-card-photo { aspect-ratio: 1; }
   .lavini-card[data-layout='horizontal'] .lavini-card-inner:has(.lavini-card-description, .lavini-card-aside) {
     display: block;
@@ -225,7 +228,7 @@
 }
 .lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main { flex: 1; align-items: stretch; }
 .lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-copy { align-self: stretch; grid-template-rows: auto 1fr auto; }
-.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-body { padding: 1rem 1.28rem 1.25rem; gap: .8rem; }
+.lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-body { padding: calc(1rem * var(--lavini-density-scale)) calc(1.28rem * var(--lavini-density-scale)) calc(1.25rem * var(--lavini-density-scale)); gap: calc(.8rem * var(--lavini-density-scale)); }
 .lavini-card[data-appearance="gallery"] > .lavini-card-inner > .lavini-card-main .lavini-card-title {
   font: var(--lavini-display-md);
   font-size: 2rem;

@@ -2,7 +2,7 @@
   --lavini-metric-subtle: var(--lavini-ink-soft);
   --lavini-metric-title: var(--lavini-plum);
   --lavini-metric-icon: var(--lavini-tint-soft);
-  --lavini-metric-size: clamp(3rem, 17cqi, 5rem);
+  --lavini-metric-size: var(--lavini-density-metric);
 }
 
 .lavini-metric-card[data-saturated] {
@@ -11,7 +11,6 @@
   --lavini-metric-icon: color-mix(in srgb, var(--lavini-ink-on-plum) 15%, transparent);
 }
 
-.lavini-metric-card[data-lavini-density='compact'] { --lavini-metric-size: clamp(2.6rem, 15cqi, 4rem); }
 
 .lavini-metric-card-heading, .lavini-metric-card-line, .lavini-metric-card-trend, .lavini-metric-card-loading {
   display: flex;

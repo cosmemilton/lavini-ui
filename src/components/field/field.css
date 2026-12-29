@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: .43rem var(--lavini-gap);
+  gap: calc(.43rem * var(--lavini-density-scale)) var(--lavini-gap);
   color: var(--lavini-ink);
   font: 400 var(--lavini-text-md) / 1.45 var(--lavini-font-sans);
   min-inline-size: 0;

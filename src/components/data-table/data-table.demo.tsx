@@ -31,7 +31,7 @@ export const props: Prop[] = [
   { nome: 'emptyMessage / emptyActionLabel', tipo: 'string', descricao: 'Mensagem que substitui emptyTitle e rótulo do botão de recuperação.' },
   { nome: 'loading / loadingMessage', tipo: 'boolean / string', descricao: 'Exibe o estado de carregamento.' },
   { nome: 'emptyTitle / emptyDescription / emptyIcon', tipo: 'string / string / ReactNode', descricao: 'Personaliza a ausência de dados. onEmptyAction e emptyActionLabel definem uma ação.' },
-  { nome: 'density / zebra', tipo: "'compact' | 'comfortable' / boolean", descricao: 'Espaçamento e alternância de linhas.' },
+  { nome: 'density / zebra', tipo: "'comfortable' | 'compact' | 'dense' / boolean", descricao: 'Espaçamento e alternância de linhas.' },
   { nome: 'tableMinWidth / scrollAreaLabel', tipo: 'string | number / string', descricao: 'Ativa a rolagem interna com largura mínima e nome acessível. Sem largura mínima as linhas se adaptam ao espaço.' },
 ];
 

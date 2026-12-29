@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { LaviniText } from '../text';
@@ -12,7 +13,7 @@ export type LaviniFormProps = Omit<ComponentProps<'form'>, 'title'> & {
   layout?: 'grid' | 'stack';
   columns?: LaviniFormColumns;
   gap?: number | string;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   surface?: 'card' | 'plain';
   actions?: ReactNode;
   actionsAlign?: 'start' | 'end' | 'stretch' | 'between';

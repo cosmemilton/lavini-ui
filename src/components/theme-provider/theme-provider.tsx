@@ -5,7 +5,7 @@ import {
   type ComponentProps, type CSSProperties,
 } from 'react';
 import { cx } from '../../internal/cx';
-import { themeDefaults, themeList, type LaviniDensity, type LaviniThemeConfig, type LaviniThemeDefaults } from './config';
+import { themeDefaults, themeList, isDensity, type LaviniDensity, type LaviniThemeConfig, type LaviniThemeDefaults } from './config';
 
 type Preferences = { themeName: string; density: LaviniDensity; chrome: string };
 
@@ -42,7 +42,7 @@ function stored(key: string | false): Partial<Preferences> {
     const data = JSON.parse(localStorage.getItem(key) || '{}');
     return {
       themeName: typeof data?.themeName === 'string' ? data.themeName : undefined,
-      density: data?.density === 'compact' || data?.density === 'comfortable' ? data.density : undefined,
+      density: isDensity(data?.density) ? data.density : undefined,
       chrome: typeof data?.chrome === 'string' ? data.chrome : undefined,
     };
   } catch {

@@ -8,7 +8,7 @@ export const props: Prop[] = [
 
   { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda antes do cabeçalho da tabela.' },
   { nome: 'label', tipo: 'string', descricao: 'Nome acessível da tabela e da região rolável.' },
-  { nome: 'density', tipo: "'comfortable' | 'compact'", descricao: 'Ajusta o respiro entre registros.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Ajusta o respiro entre registros.' },
   { nome: 'scrollable', tipo: 'boolean', padrao: 'false', descricao: 'Ativa rolagem local com foco de teclado.' },
   { nome: 'tableMinWidth', tipo: 'string | number', descricao: 'Largura mínima da tabela dentro da região.' },
 ];

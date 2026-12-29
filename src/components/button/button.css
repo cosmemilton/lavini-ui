@@ -2,7 +2,7 @@
   --lavini-icon-color: currentColor;
   --lavini-icon-size: 1em;
   --lavini-btn-height: var(--lavini-control-md);
-  --lavini-btn-padding: 1.5rem;
+  --lavini-btn-padding: calc(1.5rem * var(--lavini-density-scale));
   --lavini-btn-icon: 1.26em;
   --lavini-btn-ink: var(--lavini-plum-strong);
   --lavini-btn-soft: var(--lavini-tint);
@@ -27,12 +27,12 @@
 }
 .lavini-button[data-size='sm'] {
   --lavini-btn-height: var(--lavini-control-sm);
-  --lavini-btn-padding: 1rem;
+  --lavini-btn-padding: calc(1rem * var(--lavini-density-scale));
   font-size: var(--lavini-text-sm);
 }
 .lavini-button[data-size='lg'] {
   --lavini-btn-height: var(--lavini-control-lg);
-  --lavini-btn-padding: 2rem;
+  --lavini-btn-padding: calc(2rem * var(--lavini-density-scale));
   font-size: var(--lavini-text-lg);
 }
 .lavini-button[data-tone='danger'] {

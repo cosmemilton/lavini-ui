@@ -14,7 +14,7 @@ export const props: Prop[] = [
   { nome: 'gap', tipo: 'LaviniResponsive<LaviniSpace>', padrao: 'md', descricao: 'Intervalo entre grupos, de xs a xl ou medida CSS.' },
   { nome: 'wrap', tipo: 'boolean', padrao: 'true', descricao: 'Permite quebrar a barra em mais de uma linha.' },
   { nome: 'inset', tipo: 'boolean', padrao: 'true', descricao: 'Inclui a cápsula com recuo e sombra.' },
-  { nome: 'density, compact', tipo: 'comfortable | compact, boolean', descricao: 'Densidade do conjunto e atalho para o modo compacto.' },
+  { nome: 'density, compact', tipo: 'comfortable | compact | dense, boolean', descricao: 'Densidade do conjunto e atalho para o modo compacto.' },
   { nome: 'ToolbarGroup', tipo: 'divider?: boolean', descricao: 'Agrupa comandos relacionados e aceita um fio vertical antes deles.' },
 ];
 

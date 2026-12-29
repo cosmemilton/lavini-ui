@@ -9,7 +9,7 @@ export const props: Prop[] = [
   { nome: 'required / optional', tipo: 'boolean', descricao: 'Marca o rótulo e repassa required ao filho nativo.' },
   { nome: 'layout', tipo: "'vertical' | 'inline'", padrao: "'vertical'", descricao: 'Rótulo acima ou ao lado.' },
   { nome: 'control', tipo: "'custom' | 'native'", padrao: "'custom'", descricao: 'Native veste e associa um input, textarea ou select.' },
-  { nome: 'density', tipo: "'compact' | 'comfortable'", descricao: 'Ajusta o tamanho dos controles.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Ajusta o tamanho dos controles.' },
   { nome: 'success', tipo: 'boolean', descricao: 'Realça a descrição de sucesso.' },
   { nome: 'reserveMessage', tipo: 'boolean', padrao: 'true', descricao: 'Reserva a altura da primeira linha de retorno.' },
 ];

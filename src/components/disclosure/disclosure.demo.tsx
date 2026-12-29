@@ -13,7 +13,7 @@ export const props: Prop[] = [
   { nome: 'defaultOpen', tipo: 'boolean', padrao: 'false', descricao: 'Começa expandido.' },
   { nome: 'open', tipo: 'boolean', descricao: 'Estado de abertura. Observe onToggle para acompanhá-lo.' },
   { nome: 'summaryProps', tipo: "ComponentProps<'summary'>", descricao: 'Atributos nativos do resumo.' },
-  { nome: 'density', tipo: 'compact | comfortable', descricao: 'Ajusta o recuo e o tamanho do círculo.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Ajusta o recuo e o tamanho do círculo.' },
 ];
 
 export const exemplos: Exemplo[] = [

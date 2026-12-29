@@ -1,9 +1,10 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 
 export type LaviniTableProps = ComponentProps<'table'> & {
   caption?: ReactNode;
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   label?: string;
   scrollable?: boolean;
   appearance?: 'default' | 'reference';

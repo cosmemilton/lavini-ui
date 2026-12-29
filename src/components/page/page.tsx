@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import { createElement, type ComponentProps } from 'react';
 import { cx } from '../../internal/cx';
 import type { LaviniResponsive, LaviniSpace } from '../box/layout';
@@ -8,7 +9,7 @@ type PageElement = 'main' | 'article' | 'div' | 'section';
 
 export type LaviniPageProps<T extends PageElement = 'main'> = ComponentProps<T> & {
   as?: T;
-  density?: 'comfortable' | 'compact';
+  density?: LaviniDensity;
   fullWidth?: boolean;
   gap?: LaviniResponsive<LaviniSpace>;
   maxWidth?: LaviniResponsive<LaviniMaxWidth>;

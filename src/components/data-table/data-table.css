@@ -26,20 +26,20 @@
 .lavini-data-table-heading {
   flex: 1 1 15rem;
   min-width: 0;
-  padding: .55rem .75rem;
+  padding: calc(.55rem * var(--lavini-density-scale)) calc(.75rem * var(--lavini-density-scale));
 }
 
 .lavini-data-table-title {
   margin: 0;
   color: var(--lavini-ink);
   font: var(--lavini-display-md);
-  font-size: clamp(1.7rem, 2.5vw, 2rem);
+  font-size: var(--lavini-density-table-title);
   letter-spacing: -.03em;
 }
 
 .lavini-data-table-title em { color: var(--lavini-emphasis); }
 .lavini-data-table-description { margin-top: .35rem; color: var(--lavini-ink-soft); }
-.lavini-data-table-toolbar { padding: .5rem .6rem; }
+.lavini-data-table-toolbar { padding: calc(.5rem * var(--lavini-density-scale)) calc(.6rem * var(--lavini-density-scale)); }
 
 .lavini-data-table-toolbar,
 .lavini-data-table-state,

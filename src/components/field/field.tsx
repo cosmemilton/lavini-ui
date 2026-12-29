@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import { cloneElement, isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { LaviniLabel, type LaviniLabelProps } from '../label';
@@ -13,7 +14,7 @@ export type LaviniFieldProps = Omit<ComponentProps<'div'>, 'children'> &
     reserveMessage?: boolean;
     layout?: 'vertical' | 'inline';
     control?: 'custom' | 'native';
-    density?: 'comfortable' | 'compact';
+    density?: LaviniDensity;
   };
 
 /** Identificador do texto de apoio para controles compostos que usam Field. */

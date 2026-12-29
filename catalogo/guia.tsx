@@ -1,6 +1,10 @@
 import { Codigo, Leitura } from './leitura';
+import { lazy, Suspense } from 'react';
 import { LaviniArticleSection, LaviniCodeBlock } from 'lavini-ui/client';
 import { LaviniText, LaviniLink, LaviniSummaryList } from 'lavini-ui/server';
+
+const CompararDensidades = lazy(() => import('../src/components/theme-provider/theme-provider.demo')
+  .then(modulo => ({ default: modulo.CompararDensidades })));
 
 const secoes = [
   { id: 'instalar', titulo: 'Instalar' },
@@ -50,9 +54,17 @@ import { LaviniBadge } from 'lavini-ui/server';`} />
         <LaviniSummaryList layout="definitions" divided={false} items={entradas.map(([nome, uso]) => ({ label: <LaviniCodeBlock inline code={'/' + nome} />, value: uso }))} />
       </LaviniArticleSection>
       <LaviniArticleSection id="tema" title="Tema e densidade">
-        <LaviniText tone="soft">Envolva a aplicação com <LaviniLink href="#/c/theme-provider">LaviniThemeProvider</LaviniLink>. Escolha <LaviniCodeBlock inline code="light" />, <LaviniCodeBlock inline code="dark" /> ou <LaviniCodeBlock inline code="system" /> e a densidade <LaviniCodeBlock inline code="comfortable" /> ou <LaviniCodeBlock inline code="compact" />. Use <LaviniLink href="#/c/theme-toggle">LaviniThemeToggle</LaviniLink> para alternar o tema.</LaviniText>
+        <LaviniText tone="soft">Envolva a aplicação com <LaviniLink href="#/c/theme-provider">LaviniThemeProvider</LaviniLink>. Escolha <LaviniCodeBlock inline code="light" />, <LaviniCodeBlock inline code="dark" /> ou <LaviniCodeBlock inline code="system" /> e a densidade <LaviniCodeBlock inline code="comfortable" />, <LaviniCodeBlock inline code="compact" /> ou <LaviniCodeBlock inline code="dense" />. Use <LaviniLink href="#/c/theme-toggle">LaviniThemeToggle</LaviniLink> para alternar o tema.</LaviniText>
         <LaviniText tone="soft">No Next.js, inclua <LaviniCodeBlock inline code="LaviniThemeScript" /> no <LaviniCodeBlock inline code="head" /> de <LaviniCodeBlock inline code="app/layout.tsx" /> com as mesmas opções do provedor. Assim, o navegador aplica as preferências salvas antes da hidratação.</LaviniText>
         <Codigo texto={layout} />
+        <LaviniSummaryList layout="definitions" divided={false} items={[
+          { label: 'comfortable', value: 'Padrão: leitura e aplicações gerais.' },
+          { label: 'compact', value: 'Controles e espaçamentos mais enxutos para interfaces administrativas.' },
+          { label: 'dense', value: 'Maior concentração de campos e registros para ERP, PDV e operações.' },
+        ]} />
+        <LaviniText tone="soft">Use <LaviniCodeBlock inline code="density" /> para controlar toda a aplicação, ou <LaviniCodeBlock inline code="defaultDensity" /> para escolher o valor inicial. Um componente com density explícita ou um <LaviniLink href="#/c/theme-scope">LaviniThemeScope</LaviniLink> pode substituir a densidade apenas naquela região. A propriedade size continua independente. Em telas pequenas e dispositivos de toque, os controles preservam áreas de interação maiores.</LaviniText>
+        <Codigo texto={'<LaviniThemeProvider density="dense">\n  <LaviniDataTable {...dados} />\n  <LaviniThemeScope density="comfortable">\n    <LaviniInput label="Nome" />\n  </LaviniThemeScope>\n</LaviniThemeProvider>'} />
+        <Suspense fallback={<LaviniText tone="soft">Carregando a comparação...</LaviniText>}><CompararDensidades /></Suspense>
       </LaviniArticleSection>
       <LaviniArticleSection id="tokens" title="Trocar tokens">
         <LaviniText tone="soft">Carregue suas regras depois do CSS da biblioteca. Use o seletor do tema para ajustar apenas uma paleta.</LaviniText>

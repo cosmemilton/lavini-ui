@@ -13,7 +13,7 @@ export const props: Prop[] = [
   { nome: 'layout', tipo: 'grid | stack', padrao: 'grid', descricao: 'Grade responsiva ou uma única coluna.' },
   { nome: 'columns', tipo: 'LaviniFormColumns', padrao: '{ sm: 2 }', descricao: 'Colunas por espaço útil. base, sm, md, lg e xl começam em 0, 28, 40, 54 e 68 rem.' },
   { nome: 'gap', tipo: 'string | number', descricao: 'Distância entre campos. Números são pixels.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Densidade do formulário e dos controles.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Densidade do formulário e dos controles.' },
   { nome: 'surface', tipo: 'card | plain', padrao: 'card', descricao: 'Folha de vidro ou conteúdo sem fundo.' },
   { nome: 'actions', tipo: 'ReactNode', descricao: 'Ações no fim do formulário. Para um rodapé externo, use LaviniFormActions com o id deste LaviniForm.' },
   { nome: 'actionsAlign', tipo: 'start | end | stretch | between', padrao: 'end', descricao: 'Alinhamento das ações.' },

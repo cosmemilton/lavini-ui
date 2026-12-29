@@ -106,8 +106,8 @@
   display: flex;
   gap: .75rem;
   align-items: center;
-  min-height: 2.8rem;
-  padding: .55rem 1rem;
+  min-height: var(--lavini-density-select-row);
+  padding: var(--lavini-density-select-pad-y) calc(1rem * var(--lavini-density-scale));
   border-radius: var(--lavini-radius-pill);
   color: var(--lavini-ink);
   font-weight: 550;
@@ -201,6 +201,7 @@
   border-bottom-left-radius: .56rem;
 }
 @media (max-width: 40rem), (pointer: coarse) {
+  .lavini-select-option { min-height: max(44px, var(--lavini-density-select-row)); }
   .lavini-select-shell.lavini-input { gap: .28rem; padding-inline-start: .9rem; }
   .lavini-select .lavini-select-shell:has(> .lavini-select-trigger:first-child) { padding-inline-start: .94rem; }
 }

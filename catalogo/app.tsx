@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Rows3 } from 'lucide-react';
 import { preload } from 'react-dom';
-import { LaviniSiteShell, LaviniSiteHeader, LaviniSiteBrand, LaviniSiteFooter, LaviniEmpty } from 'lavini-ui/client';
-import { LaviniLink, LaviniBox, LaviniBlossom } from 'lavini-ui/server';
+import { LaviniSiteShell, LaviniSiteHeader, LaviniSiteBrand, LaviniSiteFooter, LaviniEmpty, LaviniButton, LaviniPopover, LaviniRadioGroup } from 'lavini-ui/client';
+import { LaviniLink, LaviniBox, LaviniBlossom, LaviniRow } from 'lavini-ui/server';
 import { LaviniThemeProvider, useLaviniTheme, LaviniThemeToggle } from 'lavini-ui/theme';
 import { fichas } from './registro';
 import { Inicio } from './inicio';
@@ -26,9 +26,31 @@ function Casa() {
   ));
 }
 
+const densidades = [
+  { value: 'comfortable', label: 'Confortável', description: 'Aplicações e uso geral' },
+  { value: 'compact', label: 'Compacto', description: 'Interfaces administrativas' },
+  { value: 'dense', label: 'Denso', description: 'ERP e alta densidade de dados' },
+] as const;
+
+function MenuDensidade() {
+  const { density, setDensity } = useLaviniTheme();
+  const atual = densidades.find(item => item.value === density) ?? densidades[0];
+  return (
+    <LaviniPopover aria-label="Densidade do catálogo" align="end" width="17rem"
+      trigger={<LaviniButton variant="soft" shape="square" iconOnly icon={<Rows3 />}
+        density="comfortable" aria-label={'Densidade: ' + atual.label} title={'Densidade: ' + atual.label} />}>
+      <LaviniRadioGroup label="Densidade" value={density} options={densidades}
+        onChange={value => {
+          const escolhida = densidades.find(item => item.value === value);
+          if (escolhida) setDensity(escolhida.value);
+        }} />
+    </LaviniPopover>
+  );
+}
+
 function Cabecalho({ guia }: { guia: boolean }) {
   return <LaviniSiteHeader brand={<Marca />} links={links} activeHref={guia ? '#/como-usar' : '#/'}
-    actions={<LaviniThemeToggle presentation="compact" themes={['light', 'dark']} />} />;
+    actions={<LaviniRow gap="sm" align="center" wrap={false}><MenuDensidade /><LaviniThemeToggle presentation="compact" themes={['light', 'dark']} /></LaviniRow>} />;
 }
 
 function Rodape() {

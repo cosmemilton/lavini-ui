@@ -1,5 +1,7 @@
 'use client';
 
+import type { LaviniDensity } from '../theme-provider/config';
+
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMergeRefs } from '@floating-ui/react';
 import { Menu, X } from 'lucide-react';
@@ -26,7 +28,7 @@ export type LaviniAppShellProps = ComponentProps<'div'> & {
   sidebarWidth?: string | number;
   collapsedSidebarWidth?: string | number;
   height?: string | number;
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   backdrop?: 'aurora' | 'grid' | 'plain';
   chrome?: LaviniAppShellChrome;
   contentPadding?: LaviniAppShellContentPadding;

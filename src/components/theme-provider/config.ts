@@ -2,7 +2,11 @@ import { strings } from '../../internal/strings';
 
 /** O sistema alterna a base de cor sem mudar o nome escolhido. */
 export type LaviniThemeMode = 'light' | 'dark' | 'system';
-export type LaviniDensity = 'comfortable' | 'compact';
+export const densities = ['comfortable', 'compact', 'dense'] as const;
+export type LaviniDensity = typeof densities[number];
+export function isDensity(value: unknown): value is LaviniDensity {
+  return densities.some(option => option === value);
+}
 export type LaviniThemeConfig = {
   name: string;
   label: string;

@@ -7,7 +7,7 @@ export const props: Prop[] = [
   { nome: 'variant', tipo: "'primary' | 'secondary' | 'soft' | 'ghost'", padrao: "'primary'", descricao: 'Peso da ação.' },
   { nome: 'tone', tipo: 'LaviniButtonTone', padrao: "'default'", descricao: 'Tom semântico, inclusive danger para exclusão.' },
   { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura, letra e recuos.' },
-  { nome: 'density', tipo: "'compact' | 'comfortable'", descricao: 'Densidade local. Herda do tema.' },
+  { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade local. Herda do tema.' },
   { nome: 'shape', tipo: "'default' | 'pill' | 'square' | 'circle'", descricao: 'Default e square leem --lavini-radius-button.' },
   { nome: 'presentation', tipo: "'default' | 'icon' | 'arrow'", descricao: 'Conteúdo habitual, ícone avulso ou seta em círculo.' },
   { nome: 'icon / trailingIcon', tipo: 'ReactNode', descricao: 'Símbolos nas pontas da ação.' },

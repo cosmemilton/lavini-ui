@@ -1,3 +1,4 @@
+import type { LaviniDensity } from '../theme-provider/config';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
 export type LaviniDataTableSort = { key: string | null; direction: 'asc' | 'desc' };
@@ -24,7 +25,7 @@ export type LaviniDataTableProps<Row> = Omit<ComponentProps<'div'>, 'title' | 'c
   header?: ReactNode;
   actions?: ReactNode;
   toolbar?: ReactNode;
-  density?: 'compact' | 'comfortable';
+  density?: LaviniDensity;
   fullWidth?: boolean;
   tableClassName?: string;
   tableMinWidth?: CSSProperties['minWidth'];

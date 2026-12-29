@@ -16,7 +16,7 @@ export const props: Prop[] = [
   { nome: 'height', tipo: 'string | number', descricao: 'Altura mínima, respeitando a leitura dos conteúdos.' },
   { nome: 'bordered', tipo: 'boolean', descricao: 'Contorno, visível por padrão nas variantes com fundo.' },
   { nome: 'sticky', tipo: 'boolean', padrao: 'false', descricao: 'Acompanha o topo da região de rolagem.' },
-  { nome: 'density', tipo: 'comfortable | compact', descricao: 'Espaço entre os elementos.' },
+  { nome: 'density', tipo: 'comfortable | compact | dense', descricao: 'Espaço entre os elementos.' },
 ];
 
 export const exemplos: Exemplo[] = [

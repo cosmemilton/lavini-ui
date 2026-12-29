@@ -32,6 +32,22 @@
   line-height: 1.4;
 }
 .lavini-field-message[data-reserve] { min-block-size: calc(1.4em + .38rem); }
+.lavini-field-message[data-reserve='2'] { min-block-size: calc(2.8em + .38rem); }
+.lavini-field-message-text {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+/* Limite visual; o texto integral continua no DOM, no title e no aria-describedby. */
+.lavini-field[data-status='error'] > .lavini-field-body > .lavini-field-message > .lavini-field-message-text,
+.lavini-native-input-field:has(:user-invalid) > .lavini-field-body > .lavini-field-message > .lavini-field-message-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-block-size: 2.8em;
+  overflow: hidden;
+}
 .lavini-field-message > svg {
   flex: none;
   margin-block-start: .2em;

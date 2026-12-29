@@ -11,12 +11,14 @@ export const props: Prop[] = [
   { nome: 'control', tipo: "'custom' | 'native'", padrao: "'custom'", descricao: 'Native veste e associa um input, textarea ou select.' },
   { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Ajusta o tamanho dos controles.' },
   { nome: 'success', tipo: 'boolean', descricao: 'Realça a descrição de sucesso.' },
-  { nome: 'reserveMessage', tipo: 'boolean', padrao: 'true', descricao: 'Reserva a altura da primeira linha de retorno.' },
+  { nome: 'reserveMessage', tipo: 'boolean | 1 | 2', padrao: 'true', descricao: 'true ou 1 reserva uma linha; 2 reserva duas; false não reserva. Erros de validação exibem até duas linhas.' },
 ];
 
 export const exemplos: Exemplo[] = [
   { titulo: 'Inscrição na feira', nota: 'Edite o título para testar a validação.', largura: 'curta', render: Feira },
   { titulo: 'Editor compacto', largura: 'curta', render: Compacto },
+  { titulo: 'Validação com duas linhas reservadas', largura: 'curta', render: MensagemLonga,
+    nota: 'Mesmo erro longo, duas linhas no máximo com reticências. Passe o mouse para ler tudo; preencha o campo para comparar a altura reservada.' },
 ];
 
 export function Miniatura() {
@@ -47,6 +49,16 @@ export function Compacto() {
   return (
     <LaviniField htmlFor="turno" label="Turno" control="native" density="compact" layout="inline" reserveMessage={false}>
       <select><option>Manhã</option><option>Tarde</option></select>
+    </LaviniField>
+  );
+}
+
+export function MensagemLonga() {
+  const [codigo, definirCodigo] = useState('');
+  return (
+    <LaviniField label="Código do produto" control="native" density="dense" reserveMessage={2}
+      error={!codigo && <>Informe o código completo do produto cadastrado, sem espaços nem caracteres especiais. Caso não encontre o código, consulte o cadastro de produtos e tente novamente.</>}>
+      <input id="validacao-codigo-produto" value={codigo} onChange={event => definirCodigo(event.target.value)} />
     </LaviniField>
   );
 }

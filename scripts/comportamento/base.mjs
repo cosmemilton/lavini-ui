@@ -50,6 +50,31 @@ export default [
     await campo.fill('Herbário');
     igual(await mensagem(campo), [null, 'Use o título do cartaz.']);
   }],
+  ['field', 'erros longos respeitam duas linhas e reservam altura', async ({ demo, igual }) => {
+    const campo = demo.last();
+    const input = campo.getByRole('textbox', { name: 'Código do produto' });
+    const mensagem = campo.locator('.lavini-field-message');
+    const texto = mensagem.locator('.lavini-field-message-text');
+    const antes = await mensagem.boundingBox();
+    const dados = await texto.evaluate(el => ({
+      clamp: getComputedStyle(el).webkitLineClamp,
+      altura: el.clientHeight,
+      lineHeight: parseFloat(getComputedStyle(el).lineHeight),
+      scroll: el.scrollHeight,
+      title: el.title,
+      full: el.textContent.trim(),
+    }));
+    igual(dados.clamp, '2');
+    igual(dados.altura <= 2 * dados.lineHeight + 1 && dados.scroll > dados.altura, true);
+    igual(dados.title, dados.full);
+    igual(await input.getAttribute('aria-invalid'), 'true');
+    igual(await input.evaluate(el => document.getElementById(el.getAttribute('aria-describedby'))?.textContent.trim()), dados.full);
+    await input.fill('A123');
+    igual(await mensagem.locator('.lavini-field-message-text').count(), 0);
+    const depois = await mensagem.boundingBox();
+    igual(Math.abs(antes.height - depois.height) <= 1, true);
+  }],
+
   ['input', 'erro associado', async ({ demo, igual }) => {
     igual(await mensagem(demo.locator('input[required]')), ['true', 'Escolha um título para a matéria.']);
   }],
@@ -132,6 +157,83 @@ export default [
       await p.keyboard.press('Escape');
       await esperar(() => p.locator('.lavini-layer').count(), n);
       await esperar(() => emFoco(p.locator('#' + id)), true);
+    }
+  }],
+  ['popover', 'lado horizontal sem espaço busca o eixo vertical no celular', async ({ p, montar, esperar }) => {
+    await p.setViewportSize({ width: 320, height: 568 });
+    try {
+      for (const side of ['left', 'right']) {
+        await montar(side => {
+          const { React: { createElement: h }, componentes: { LaviniPopover: Popover }, render } = window.lavini;
+          render(h('div', { style: { position: 'fixed', top: '35%', left: 0, width: '100%', zIndex: 1 } },
+            h(Popover, {
+              trigger: h('button', { id: 'gatilho-eixo', style: { width: '100%' } }, 'Abrir'), side,
+            }, h('button', { id: 'acao-eixo' }, 'Ação'))));
+        }, side);
+        const gatilho = p.locator('#gatilho-eixo');
+        await gatilho.click();
+        const acao = p.locator('#acao-eixo');
+        await esperar(() => acao.evaluate(el => {
+          const painel = el.closest('.lavini-popover');
+          const rect = painel.getBoundingClientRect();
+          const alvo = el.getBoundingClientRect();
+          return ['top', 'bottom'].includes(painel.dataset.side)
+            && rect.width > 100 && rect.left >= 11 && rect.right <= innerWidth - 11
+            && rect.top >= 11 && rect.bottom <= innerHeight - 11
+            && el.contains(document.elementFromPoint(alvo.x + alvo.width / 2, alvo.y + alvo.height / 2));
+        }), true);
+        await acao.click();
+        await p.keyboard.press('Escape');
+        await acao.waitFor({ state: 'hidden' });
+        await esperar(() => emFoco(gatilho), true);
+        await esperar(() => p.locator('.lavini-popover:has(#acao-eixo)').count(), 0);
+      }
+    } finally {
+      await p.setViewportSize({ width: 1200, height: 860 });
+    }
+  }],
+  ['popover', 'portal acompanha a rolagem e fecha quando a âncora deixa de ser visível', async ({ p, montar, esperar, igual }) => {
+    for (const controlled of [false, true]) {
+      await montar(controlled => {
+        const { React: { createElement: h, useState }, componentes: { LaviniPopover: Popover }, render } = window.lavini;
+        function Ensaio() {
+          const [open, setOpen] = useState(false);
+          const [changes, setChanges] = useState([]);
+          return h('div', {
+            id: 'rolagem-interna', 'data-mudancas': changes.join(','),
+            style: { position: 'fixed', top: 200, left: 80, width: 390, height: 120,
+              overflow: 'auto', transform: 'translateZ(0)', zIndex: 1 },
+          }, h('div', { style: { height: 25 } }, 'Acima'),
+            h(Popover, {
+              trigger: h('button', { id: 'gatilho-rolagem' }, 'Abrir'), align: 'start',
+              ...(controlled ? { open } : {}),
+              onOpenChange: next => { setOpen(next); setChanges(previous => [...previous, next]); },
+            }, h('button', { id: 'acao-rolagem' }, 'Ação')),
+            h('div', { style: { height: 600 } }, 'Abaixo'));
+        }
+        render(h(Ensaio));
+      }, controlled);
+      const gatilho = p.locator('#gatilho-rolagem');
+      const rolagem = p.locator('#rolagem-interna');
+      const acao = p.locator('#acao-rolagem');
+      await gatilho.click();
+      const distancia = () => acao.evaluate(el => {
+        const painel = el.closest('.lavini-popover');
+        const alvo = el.getBoundingClientRect();
+        return Math.abs(painel.getBoundingClientRect().top - document.querySelector('#gatilho-rolagem').getBoundingClientRect().bottom - 20) < 1
+          && el.contains(document.elementFromPoint(alvo.x + alvo.width / 2, alvo.y + alvo.height / 2));
+      });
+      await esperar(distancia, true);
+      await rolagem.evaluate(el => { el.scrollTop = 35; });
+      await esperar(distancia, true);
+      await rolagem.evaluate(el => { el.scrollTop = 90; });
+      await acao.waitFor({ state: 'hidden' });
+      await esperar(() => p.locator('.lavini-popover:has(#acao-rolagem)').count(), 0);
+      igual(await rolagem.evaluate(el => el.scrollTop), 90);
+      igual(await gatilho.getAttribute('aria-expanded'), 'false');
+      await rolagem.evaluate(el => { el.scrollTop = 0; });
+      igual(await acao.count(), 0);
+      igual(await rolagem.getAttribute('data-mudancas'), 'true,false');
     }
   }],
   flutuante('popover', '.lavini-popover'),

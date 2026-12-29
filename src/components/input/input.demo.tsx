@@ -18,7 +18,7 @@ export const props: Prop[] = [
   { nome: 'width', tipo: 'string | number', descricao: 'Largura da composição.' },
   { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura do campo.' },
   { nome: 'density', tipo: "'comfortable' | 'compact' | 'dense'", descricao: 'Densidade local.' },
-  { nome: 'reserveMessage', tipo: 'boolean', padrao: 'true', descricao: 'Reserva uma linha para a mensagem.' },
+  { nome: 'reserveMessage', tipo: 'boolean | 1 | 2', padrao: 'true', descricao: 'true ou 1 reserva uma linha; 2 reserva duas; false não reserva. Erros de validação exibem até duas linhas.' },
 ];
 
 export const exemplos: Exemplo[] = [

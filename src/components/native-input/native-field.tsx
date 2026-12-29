@@ -32,7 +32,7 @@ export function NativeField({
       density={density} error={error} reserveMessage={reserveMessage}
       description={validationMessage ? <>
         {helperText && <span className="lavini-native-input-help">{helperText}</span>}
-        <span className="lavini-native-input-validation">{validationMessage}</span>
+        <span className="lavini-native-input-validation" title={validationMessage}>{validationMessage}</span>
       </> : helperText}>
       <LaviniLabel className="lavini-native-input-label" htmlFor={id} required={required}
         optional={optional} optionalLabel={optionalLabel} requiredLabel={requiredLabel}>

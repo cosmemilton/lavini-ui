@@ -70,11 +70,29 @@
   --lavini-table-pad-y: calc(.73 * var(--lavini-gap));
 }
 
-.lavini-data-table-grid.lavini-table > thead > tr > th { padding-block: .35rem; }
+.lavini-data-table-grid.lavini-table > thead > tr > th {
+  /* O rótulo longo não define a largura da coluna; o mínimo preserva as reticências. */
+  padding-block: .35rem;
+  min-inline-size: 1.5rem;
+  max-inline-size: 0;
+}
+.lavini-data-table-grid.lavini-table > thead > tr > th[data-sortable] { min-inline-size: 2.25rem; }
+.lavini-data-table-header-label {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .lavini-data-table-grid > thead th[aria-sort] { color: var(--lavini-plum-strong); }
 
 .lavini-data-table-sort {
   min-height: var(--lavini-control-sm);
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  text-align: inherit;
   padding: 0;
   border: 0;
   border-radius: var(--lavini-radius-check);
@@ -88,6 +106,8 @@
 
 .lavini-data-table-sort .lavini-button-content {
   display: inline-flex;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   align-items: center;
   gap: .4rem;
 }
@@ -199,6 +219,8 @@
     padding-block: 0;
     border: 0;
     letter-spacing: .09em;
+    max-inline-size: 100%;
+    min-inline-size: 0;
   }
   .lavini-data-table-body[data-stack] :is(tbody, tfoot) tr:not(.lavini-data-table-detail) {
     display: grid;

@@ -63,6 +63,46 @@ export default [
     igual(await tabela.locator('thead th').allTextContents(), ['Espécie', 'Mudas', 'Canteiro']);
     igual(await p.evaluate(() => JSON.parse(localStorage.getItem('jc.columns.horta'))), ['turma']);
   }],
+  ['data-table', 'cabecalhos truncados conservam texto completo e ordenacao', async ({ demo, p, igual, esperar }) => {
+    const tabela = demo.last();
+    const labels = tabela.locator('.lavini-data-table-header-label');
+    await esperar(() => labels.count(), 4);
+    const info = () => labels.evaluateAll(els => els.map(el => ({
+      text: el.textContent.trim(), title: el.getAttribute('title'),
+      clipped: el.scrollWidth > el.clientWidth + 1,
+      wrap: getComputedStyle(el).whiteSpace,
+      ellipsis: getComputedStyle(el).textOverflow,
+    })));
+    await esperar(async () => (await info()).some(x => x.clipped && x.title === x.text), true);
+    let dados = await info();
+    igual(dados.every(x => x.wrap === 'nowrap' && x.ellipsis === 'ellipsis'), true);
+    igual(dados.filter(x => x.clipped).every(x => x.title === x.text), true);
+    igual(dados.filter(x => !x.clipped).every(x => x.title == null), true);
+    const coluna = tabela.getByRole('columnheader', { name: 'Documento fiscal número' });
+    await coluna.getByRole('button').press('Enter');
+    igual(await coluna.getAttribute('aria-sort'), 'ascending');
+    igual(await tabela.locator('tbody tr td:first-child').allTextContents(), ['101', '102', '103']);
+    await p.setViewportSize({ width: 390, height: 844 });
+    await esperar(async () => (await info()).every(x => x.clipped ? x.title === x.text : x.title == null), true);
+    const medidas = await tabela.locator('.lavini-table-scroll').evaluate(el => ({
+      width: el.clientWidth, scroll: el.scrollWidth, viewport: document.documentElement.scrollWidth
+    }));
+    igual(medidas.scroll >= medidas.width && medidas.viewport <= 391, true);
+    await p.setViewportSize({ width: 1200, height: 860 });
+  }],
+  ['data-table', 'coluna sem valores conserva reticencias e icone de ordenacao', async ({ p, montar, igual, esperar }) => {
+    await montar(() => {
+      const { React: { createElement: h }, componentes: { LaviniDataTable: Table }, render } = window.lavini;
+      render(h(Table, { style: { width: 500, maxWidth: '100%' }, pagination: false,
+        title: 'Coluna vazia', data: [{id:'1',a:'',b:'Produto de descrição extensa',c:'Valor significativo'}], rowKey: row => row.id,
+        columns: [{key:'a',header:'Cabeçalho longo sem valores',sortable:true},{key:'b',header:'Produto'},{key:'c',header:'Valor'}] }));
+    });
+    const header = p.locator('#ensaio').getByRole('columnheader', { name: 'Cabeçalho longo sem valores' });
+    const label = header.locator('.lavini-data-table-header-label');
+    await esperar(() => label.getAttribute('title'), 'Cabeçalho longo sem valores');
+    igual(await label.evaluate(el => el.clientWidth >= 12 && el.clientWidth < el.scrollWidth), true);
+    igual(await header.locator('svg').isVisible(), true);
+  }],
   ['data-table-actions', 'contagem bate com as linhas marcadas', async ({ demo, igual }) => {
     const tabela = demo.first();
     const marcados = tabela.getByRole('checkbox', { checked: true });

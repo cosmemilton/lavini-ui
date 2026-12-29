@@ -4,6 +4,7 @@ import { LaviniButton } from '../button';
 import { LaviniNativeInput } from './native-input';
 
 export const props: Prop[] = [
+  { nome: 'reserveMessage', tipo: 'boolean | 1 | 2', padrao: 'false', descricao: 'Reserva uma ou duas linhas de retorno. Erros longos mostram até duas linhas com reticências.' },
   { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'Rótulo ligado ao campo mesmo quando o id é omitido.' },
   { nome: 'type', tipo: 'HTMLInputTypeAttribute', padrao: 'text', descricao: 'Tipo do controle nativo, por exemplo date, time ou number.' },
   { nome: 'name, id', tipo: 'string', descricao: 'Chave no envio e identificador opcional do input.' },

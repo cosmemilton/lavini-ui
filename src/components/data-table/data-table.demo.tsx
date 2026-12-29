@@ -6,7 +6,7 @@ import { LaviniInput } from '../input';
 import { LaviniDataTable, type LaviniDataTableColumn, type LaviniDataTableSort } from '../data-table';
 
 export const props: Prop[] = [
-  { nome: 'data / columns', tipo: 'LaviniRow[] / LaviniDataTableColumn<LaviniRow>[]', descricao: 'Registros e definição de cabeçalhos, células, ordenação e rodapés.' },
+  { nome: 'data / columns', tipo: 'LaviniRow[] / LaviniDataTableColumn<LaviniRow>[]', descricao: 'Registros e definição das colunas. Cabeçalhos longos terminam em reticências e mostram o texto completo ao passar o mouse; células e ordenação permanecem independentes.' },
   { nome: 'rowKey', tipo: '(row, index) => string', descricao: 'Identificador estável de cada registro.' },
   { nome: 'title / description / header', tipo: 'ReactNode', descricao: 'Título, descrição e conteúdo acima do título.' },
   { nome: 'actions / toolbar', tipo: 'ReactNode', descricao: 'Ações ao lado do título e barra de busca ou filtros.' },
@@ -101,8 +101,26 @@ export function ComMoeda() {
   );
 }
 
+export function CabecalhosLongos() {
+  const registros = [
+    { id: '103', cliente: 'Maria Silva', vencimento: '28/12/2026', total: 152.5 },
+    { id: '101', cliente: 'João Santos', vencimento: '05/01/2027', total: 42 },
+    { id: '102', cliente: 'Ana Costa', vencimento: '09/01/2027', total: 98.7 },
+  ];
+  return <LaviniDataTable title="Contas a receber" density="dense" pagination={false}
+    data={registros} rowKey={row => row.id} tableMinWidth="25rem" columns={[
+      { key: 'id', header: 'Documento fiscal número', sortable: true },
+      { key: 'cliente', header: 'Nome completo do cliente' },
+      { key: 'vencimento', header: <>Data de <strong>vencimento</strong> do título</>, sortable: true },
+      { key: 'total', header: 'Total', align: 'right', sortable: true,
+        render: row => row.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) },
+    ]} />;
+}
+
 export const exemplos: Exemplo[] = [
   { titulo: 'Canteiros com detalhe e escolha de colunas', largura: 'cheia', render: ComDetalhe },
   { titulo: 'Busca com recuperação do estado vazio', largura: 'media', render: ComBusca },
   { titulo: 'Ordenação controlada por valor em centavos', largura: 'media', render: ComMoeda },
+  { titulo: 'Cabeçalhos longos em uma linha', largura: 'media', render: CabecalhosLongos,
+    nota: 'O texto que não cabe termina em reticências. Passe o mouse sobre o rótulo truncado para ler o texto completo; os controles de ordenação continuam acessíveis.' },
 ];

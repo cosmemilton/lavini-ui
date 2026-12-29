@@ -11,11 +11,20 @@ export type LaviniFieldProps = Omit<ComponentProps<'div'>, 'children'> &
     description?: ReactNode;
     error?: ReactNode;
     success?: boolean;
-    reserveMessage?: boolean;
+    /** true/1 reserva uma linha, 2 reserva duas, false não reserva. */
+    reserveMessage?: boolean | 1 | 2;
     layout?: 'vertical' | 'inline';
     control?: 'custom' | 'native';
     density?: LaviniDensity;
   };
+
+/** O atributo title mantém o texto original nos erros simples e formatados. */
+function messageText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number' || typeof node === 'bigint') return String(node);
+  if (Array.isArray(node)) return node.map(messageText).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) return messageText(node.props.children);
+  return '';
+}
 
 /** Identificador do texto de apoio para controles compostos que usam Field. */
 export function laviniFieldMessageId(id: string) {
@@ -65,14 +74,17 @@ export function LaviniField({
           </svg>
         )}
         {hasMessage && (
-          <div className="lavini-field-message" data-reserve={reserveMessage || undefined}
+          <div className="lavini-field-message" data-reserve={reserveMessage === 2 ? 2 : reserveMessage || undefined}
             id={messageId} aria-live="polite" aria-atomic="true">
             {error && (
               <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M4 21C1 14 3 6 10 3c5-2 10 0 11 5 1 6-7 12-17 13Z" />
               </svg>
             )}
-            {(error || description) && <span>{error || description}</span>}
+            {(error || description) && (
+              <span className="lavini-field-message-text"
+                title={error ? messageText(error).trim() || undefined : undefined}>{error || description}</span>
+            )}
           </div>
         )}
       </div>

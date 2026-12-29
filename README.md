@@ -74,6 +74,14 @@ substituir a densidade sem alterar a aplicação inteira.
 Um componente que recebe `density` explicitamente substitui o nível herdado. `size` permanece independente.
 Os controles de toque mantêm suas dimensões mínimas no mobile.
 
+## Mensagens de validação
+
+O `LaviniField` e os controles que o utilizam exibem erros em até duas linhas, com reticências quando o texto
+não cabe. A mensagem integral permanece associada ao controle e disponível para leitores de tela; erros com
+texto simples ou formatação textual têm também uma dica nativa ao passar o mouse.
+`reserveMessage={false}` não reserva espaço; `true` ou `1` reserva uma linha e `2` reserva duas.
+A validação de dados continua a cargo da aplicação.
+
 ## Nomes e isolamento
 
 Os componentes e tipos públicos usam o prefixo Lavini (LaviniButton, LaviniButtonProps, LaviniDialog); hooks usam useLavini, e auxiliares usam lavini. Classes, tokens CSS e atributos de tema usam o namespace lavini-. Assim é possível importar um Button de outra biblioteca e LaviniButton da Lavini UI sem colisão de nomes.

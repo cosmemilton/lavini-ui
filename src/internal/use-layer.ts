@@ -1,11 +1,11 @@
 'use client';
 
 import {
-  arrow, autoUpdate, flip, offset, safePolygon, shift, size, useClick, useDismiss,
+  arrow, autoUpdate, flip, hide, offset, safePolygon, shift, size, useClick, useDismiss,
   useFloating, useFloatingNodeId, useFocus, useHover, useInteractions, useRole,
   useTransitionStatus, type Placement, type UseDismissProps, type UseRoleProps,
 } from '@floating-ui/react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useControllable } from './use-controllable';
 
 /** Opções comuns de abertura, semântica e posicionamento. */
@@ -31,11 +31,13 @@ export function useLayer({
   const [open, setOpen] = useControllable(controlled, defaultOpen, onOpenChange);
   const nodeId = useFloatingNodeId();
   const stem = useRef<HTMLSpanElement>(null);
+  const notifiedHidden = useRef(false);
   const floating = useFloating<HTMLElement>({
     nodeId, open, onOpenChange: setOpen, placement, strategy: 'fixed', transform: false,
     whileElementsMounted: centered ? undefined : autoUpdate,
     middleware: centered ? [] : [
-      offset(gap), flip({ padding: 12 }), shift({ padding: 12 }),
+      // Se os dois lados do eixo pedido não couberem, tente o eixo perpendicular.
+      offset(gap), flip({ padding: 12, fallbackAxisSideDirection: 'end' }), shift({ padding: 12 }),
       size({
         padding: 12,
         apply({ availableHeight, availableWidth, elements, rects, placement }) {
@@ -49,9 +51,21 @@ export function useLayer({
         },
       }),
       arrow({ element: stem, padding: 16 }),
+      hide({ strategy: 'referenceHidden' }),
     ],
   });
-  const { context } = floating;
+  const { context, isPositioned, middlewareData } = floating;
+  const referenceHidden = middlewareData.hide?.referenceHidden;
+  // O portal não pode continuar interativo se a âncora sair completamente
+  // da região visível de um ancestral com rolagem.
+  useEffect(() => {
+    if (!open || !isPositioned || !referenceHidden) {
+      notifiedHidden.current = false;
+    } else if (!notifiedHidden.current) {
+      notifiedHidden.current = true;
+      setOpen(false);
+    }
+  }, [open, isPositioned, referenceHidden, setOpen]);
   const interactions = [
     useRole(context, { role }),
     useClick(context, { enabled: mode === 'click' }),

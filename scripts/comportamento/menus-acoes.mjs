@@ -88,6 +88,28 @@ export default [
     await p.getByRole('tooltip').waitFor({ state: 'hidden' });
     igual(await demo.first().locator('[data-abrir]:focus').count(), 1);
   }],
+  ['hover-card', 'tooltip fecha ao ocultar a âncora sem puxar a rolagem', async ({ p, montar, esperar, igual }) => {
+    await montar(() => {
+      const { React: { createElement: h }, componentes: { LaviniHoverCard: HoverCard }, render } = window.lavini;
+      render(h('div', { id: 'rolagem-atalho', style: { position: 'fixed', top: 200, left: 80,
+        width: 390, height: 120, overflow: 'auto', transform: 'translateZ(0)', zIndex: 1 } },
+        h('div', { style: { height: 25 } }, 'Acima'),
+        h(HoverCard, { trigger: h('button', { id: 'gatilho-atalho' }, 'Detalhes'), title: 'Detalhe da âncora' }),
+        h('div', { style: { height: 600 } }, 'Abaixo')));
+    });
+    const gatilho = p.locator('#gatilho-atalho');
+    const rolagem = p.locator('#rolagem-atalho');
+    const tooltip = p.getByRole('tooltip').filter({ hasText: 'Detalhe da âncora' });
+    await gatilho.focus();
+    await tooltip.waitFor();
+    await rolagem.evaluate(el => { el.scrollTop = 90; });
+    await tooltip.waitFor({ state: 'hidden' });
+    await esperar(() => tooltip.count(), 0);
+    igual(await rolagem.evaluate(el => el.scrollTop), 90);
+    igual(await gatilho.evaluate(el => el === document.activeElement), true);
+    await rolagem.evaluate(el => { el.scrollTop = 0; });
+    igual(await tooltip.count(), 0);
+  }],
   ['hover-card', 'Tab entra no cartão e Escape retorna', async ({ p, demo, esperar }) => {
     const botao = demo.nth(1).locator('[data-abrir]');
     await botao.focus();

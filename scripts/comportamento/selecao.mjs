@@ -153,6 +153,31 @@ async function assinatura({ p, montar }) {
 
 export default [
   ...casos,
+  ...Object.entries(seletores).map(([slug, nome]) => [
+    slug, 'lista fecha quando o campo sai da região de rolagem', async ({ p, montar, esperar, igual }) => {
+      await montar(([nome, pesquisa]) => {
+        const { React: { createElement: h }, componentes, render } = window.lavini;
+        render(h('div', { id: 'rolagem-campo', style: { position: 'fixed', top: 200, left: 80, width: 390,
+          height: 120, overflow: 'auto', transform: 'translateZ(0)', zIndex: 1 } },
+          h('div', { style: { height: 25 } }, 'Acima'),
+          h(componentes[nome], { label: 'Escolha', [pesquisa ? 'items' : 'options']: [{ value: 'a', label: 'Árvore' }] }),
+          h('div', { style: { height: 600 } }, 'Abaixo')));
+      }, [nome, slug.startsWith('combobox')]);
+      const rolagem = p.locator('#rolagem-campo');
+      const campo = rolagem.getByRole('combobox');
+      await campo.click();
+      await esperar(() => campo.getAttribute('aria-expanded'), 'true');
+      const lista = p.locator('[id=' + JSON.stringify(await campo.getAttribute('aria-controls')) + ']');
+      await lista.waitFor();
+      await rolagem.evaluate(el => { el.scrollTop = 140; });
+      await esperar(() => campo.getAttribute('aria-expanded'), 'false');
+      await lista.waitFor({ state: 'hidden' });
+      igual(await rolagem.evaluate(el => el.scrollTop), 140);
+      await rolagem.evaluate(el => { el.scrollTop = 0; });
+      igual(await campo.getAttribute('aria-expanded'), 'false');
+      igual(await campo.evaluate(el => el === document.activeElement), true);
+    },
+  ]),
   ['calendar', 'sem today, marca o dia do navegador', async ({ p, montar, esperar }) => {
     await montar(() => {
       const { React, componentes, render } = window.lavini;

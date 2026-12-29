@@ -4,6 +4,7 @@ import { LaviniButton } from '../button';
 import { LaviniNativeSelect } from './native-select';
 
 export const props: Prop[] = [
+  { nome: 'reserveMessage', tipo: 'boolean | 1 | 2', padrao: 'false', descricao: 'Reserva uma ou duas linhas de retorno. Erros longos mostram até duas linhas com reticências.' },
   { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'Nome visível ligado ao seletor.' },
   { nome: 'options', tipo: 'LaviniNativeSelectOption[]', obrigatoria: true, descricao: 'Opções com value único, label e disabled opcional.' },
   { nome: 'value, defaultValue', tipo: 'string | string[]', descricao: 'Seleção controlada ou inicial. Passe um vetor para multiple.' },

@@ -11,6 +11,7 @@ import { LaviniPagination } from '../pagination';
 import { LaviniSelect } from '../select';
 import { LaviniTable } from '../table';
 import { ColumnPicker, useColumns } from './columns';
+import { HeaderLabel } from './header-label';
 import type { LaviniDataTableColumn, LaviniDataTableProps } from './model';
 
 const collator = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
@@ -96,9 +97,9 @@ export function LaviniDataTable<Row>({
         aria-sort={active ? direction === 'asc' ? 'ascending' : 'descending' : undefined}>
         {column.sortable
           ? <LaviniButton unstyled className="lavini-data-table-sort" onClick={() => order(column.key)}>
-              {column.header}<Mark size={14} aria-hidden />
+              <HeaderLabel>{column.header}</HeaderLabel><Mark size={14} aria-hidden />
             </LaviniButton>
-          : column.header}
+          : <HeaderLabel>{column.header}</HeaderLabel>}
       </th>
     );
   }

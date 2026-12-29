@@ -124,6 +124,26 @@ export default [
     ctx.igual(await entradas(form).getAttribute('aria-description'), 'Revise a escolha');
     ctx.igual(await entradas(form).getAttribute('aria-invalid'), 'true');
   }]),
+  ...['native-input', 'native-select'].map(slug => [slug, 'validacao nativa longa exibe duas linhas', async ctx => {
+    const texto = 'Informe um valor válido para o cadastro. Confira o documento original e verifique se os dados informados estão completos antes de tentar novamente.';
+    const form = await formulario(ctx, slug, { id: 'validacao-nativa-longa', required: true, reserveMessage: 2, validationMessage: texto });
+    await form.evaluate(el => { el.style.width = '260px'; el.requestSubmit(); });
+    const controle = entradas(form);
+    await ctx.esperar(() => controle.evaluate(el => el.matches(':user-invalid')), true);
+    const mensagem = form.locator('.lavini-field-message-text');
+    const info = await mensagem.evaluate(el => ({
+      clamp: getComputedStyle(el).webkitLineClamp,
+      altura: el.clientHeight, linha: parseFloat(getComputedStyle(el).lineHeight),
+      scroll: el.scrollHeight, title: el.querySelector('.lavini-native-input-validation').title,
+    }));
+    ctx.igual(info.clamp, '2');
+    ctx.igual(info.altura <= 2 * info.linha + 1 && info.scroll > info.altura, true);
+    ctx.igual(info.title, texto);
+    ctx.igual(await controle.evaluate(el => document.getElementById(el.getAttribute('aria-describedby'))?.textContent.includes('Confira o documento original')), true);
+    if (slug === 'native-select') await controle.selectOption('c'); else await controle.fill('23');
+    ctx.igual(await valido(form), true);
+    await form.locator('.lavini-native-input-validation').waitFor({ state: 'hidden' });
+  }]),
   ['choice-card-group', 'múltipla exige uma e envia na ordem', async ctx => {
     const form = await formulario(ctx, 'choice-card-group', { required: true, multiple: true });
     ctx.igual(await valido(form), false);

@@ -18,13 +18,19 @@ export function Editorial() {
   return <LaviniSiteShell mainAs="section" contentId="site-demo-content" skipLink={false} contentWidth="64rem" style={{ minHeight: '26rem' }}
     header={<LaviniSiteHeader brand={brand} links={links} activeHref="#inicio-exemplo" />}
     footer={<LaviniSiteFooter brand={brand} links={links} />}>
-    <LaviniSiteRegion id="inicio-exemplo"><LaviniText as="h2" variant="title" size="xl">Objetos de amanhã.</LaviniText></LaviniSiteRegion>
-    <LaviniSiteRegion id="colecao-exemplo"><LaviniText tone="soft">Uma coleção feita para o cotidiano.</LaviniText></LaviniSiteRegion>
+    <LaviniSiteRegion id="inicio-exemplo" marginBlock="1.5rem .6rem"><LaviniText as="h2" variant="title" size="lg" spacing="tight">Objetos de amanhã.</LaviniText></LaviniSiteRegion>
+    <LaviniSiteRegion id="colecao-exemplo" marginBlock="0 1.5rem"><LaviniText tone="soft">Uma coleção feita para o cotidiano.</LaviniText></LaviniSiteRegion>
   </LaviniSiteShell>;
 }
 export function Miniatura() {
-  return <LaviniSiteShell mainAs="div" skipLink={false} style={{ minHeight: 170 }} header={<LaviniSiteHeader
-    brand={<LaviniSiteBrand href="#demo" name="Estúdio" icon={<LaviniBlossom />} />} />}>
-    <LaviniSiteRegion><LaviniText variant="title" as="h2">Bem-vindo.</LaviniText></LaviniSiteRegion>
+  const brand = <LaviniSiteBrand href="#demo" name="Estúdio" icon={<LaviniBlossom />} />;
+  return <LaviniSiteShell mainAs="div" skipLink={false}
+    style={{ maxWidth: 300, minHeight: 188, borderRadius: 'var(--lavini-radius-card)', overflow: 'hidden' }}
+    header={<LaviniSiteHeader brand={brand} />}
+    footer={<LaviniSiteFooter brand={<LaviniText tone="inherit" size="sm">Coleção editorial</LaviniText>} />}>
+    <LaviniSiteRegion marginBlock=".55rem .5rem">
+      <LaviniText variant="title" size="sm" spacing="tight" as="h2">Bem-vindo.</LaviniText>
+      <LaviniText size="xs" tone="soft">Objetos de amanhã.</LaviniText>
+    </LaviniSiteRegion>
   </LaviniSiteShell>;
 }

@@ -47,7 +47,58 @@ async function geometry(page) {
   assert.equal(q.input, 'flex'); assert.ok(q.image > 0); assert.equal(q.overflow, false); assert.equal(q.dropped, '""'); assert.equal(q.svg, true);
   cases++;
 }
+async function siteShellGeometry(page, selector, miniature) {
+  const shell = page.locator(selector);
+  await shell.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const result = await shell.evaluate((el, mini) => {
+    const box = node => node.getBoundingClientRect();
+    const header = box(el.querySelector('.lavini-site-header'));
+    const title = el.querySelector('h2');
+    const description = el.querySelector('.lavini-site-main p');
+    const footer = box(el.querySelector('.lavini-site-footer'));
+    const titleRange = document.createRange();
+    titleRange.selectNodeContents(title);
+    const titleRects = Array.from(titleRange.getClientRects());
+    const bounds = box(el);
+    const parent = box(el.parentElement);
+    return {
+      width: bounds.width, height: bounds.height,
+      inside: bounds.left >= parent.left - 1 && bounds.right <= parent.right + 1 &&
+        (!mini || bounds.top >= parent.top - 1 && bounds.bottom <= parent.bottom + 1),
+      titleLines: titleRects.length,
+      titleInside: titleRects.every(r => r.left >= bounds.left - 1 && r.right <= bounds.right + 1 && r.top >= header.bottom - 1 && r.bottom <= footer.top + 1),
+      headerGap: box(title).top - header.bottom,
+      descriptionGap: box(description).top - box(title).bottom,
+      footerGap: footer.top - box(description).bottom,
+      overflow: el.scrollWidth > el.clientWidth + 1,
+      pageOverflow: document.documentElement.scrollWidth > innerWidth,
+    };
+  }, miniature);
+  assert.ok(result.width >= (miniature ? 200 : 180), JSON.stringify(result));
+  assert.ok(result.inside && result.titleInside && !result.overflow && !result.pageOverflow, JSON.stringify(result));
+  assert.ok(result.headerGap >= (miniature ? 4 : 16) && result.descriptionGap >= 0 && result.footerGap >= 0, JSON.stringify(result));
+  if (miniature) {
+    assert.equal(result.titleLines, 1, JSON.stringify(result));
+    // A miniatura aplica apenas maxWidth: a largura da shell deve vir da biblioteca.
+    const fillsContainer = await shell.evaluate(el =>
+      el.style.width === '' && Math.abs(el.offsetWidth - Math.min(el.parentElement.clientWidth, 300)) <= 1);
+    assert.equal(fillsContainer, true, 'SiteShell sem largura inline deve preencher o container até maxWidth');
+  }
+  cases++;
+}
 try {
+  for (const width of [320, 390, 768, 1536]) for (const theme of ['light', 'dark']) {
+    const {page, context, errors} = await open(width, theme, '#/?q=shell');
+    const card = page.locator('article').filter({ has: page.locator('#cartao-site-shell') });
+    await card.scrollIntoViewIfNeeded();
+    await siteShellGeometry(page, 'article:has(#cartao-site-shell) .lavini-site-shell', true);
+    await card.locator('#cartao-site-shell').click();
+    await page.waitForURL('**/#/c/site-shell');
+    await siteShellGeometry(page, '#exemplo-1 .lavini-site-shell', false);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
   for (const width of [320, 390, 768, 1024, 1280, 1376, 1920]) for (const theme of ['light', 'dark']) {
     const {page, context, errors} = await open(width, theme);
     await geometry(page);
